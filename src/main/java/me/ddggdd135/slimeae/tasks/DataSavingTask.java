@@ -49,7 +49,7 @@ public class DataSavingTask implements Runnable {
 
                 SlimeAEPlugin.getV3DatabaseManager().saveAllAsync();
                 SlimeAEPlugin.getReskinDataController().saveAllAsync();
-                SlimeAEPlugin.getInstance().getLogger().info("开始保存ME存储元件数据");
+                SlimeAEPlugin.getInstance().getLogger().info("開始保存ME存儲元件數據");
 
                 AEPostTaskEvent postTaskEvent = new AEPostTaskEvent(AETaskType.DATA_SAVING);
                 Bukkit.getPluginManager().callEvent(postTaskEvent);

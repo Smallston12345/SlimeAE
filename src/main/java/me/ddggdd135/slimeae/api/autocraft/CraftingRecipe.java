@@ -60,9 +60,9 @@ public class CraftingRecipe {
     }
 
     /**
-     * 将 CraftItemStack 数组转换为纯 Bukkit ItemStack 数组。
-     * 避免 ItemKey 内部持有 CraftItemStack 的 NMS 引用，
-     * 防止 NMS 对象被外部操作修改导致 ItemKey.equals() 失效。
+     * 將 CraftItemStack 數組轉換為純 Bukkit ItemStack 數組。
+     * 避免 ItemKey 內部持有 CraftItemStack 的 NMS 引用，
+     * 防止 NMS 對象被外部操作修改導致 ItemKey.equals() 失效。
      */
     private static ItemStack[] toBukkitCopy(ItemStack[] craftStacks) {
         ItemStack[] result = new ItemStack[craftStacks.length];
@@ -71,8 +71,8 @@ public class CraftingRecipe {
             if (cs == null || cs.getType().isAir()) {
                 result[i] = new ItemStack(Material.AIR);
             } else {
-                // 使用 new ItemStack(cs) 创建纯 Bukkit ItemStack 副本，
-                // 与 CraftItemStack 完全解耦
+                // 使用 new ItemStack(cs) 創建純 Bukkit ItemStack 副本，
+                // 與 CraftItemStack 完全解耦
                 result[i] = new ItemStack(cs);
             }
         }
@@ -98,16 +98,16 @@ public class CraftingRecipe {
     }
 
     /**
-     * 计算 ItemStack 数组的稳定 hashCode。
-     * 对 AIR 类型统一使用固定 hashCode（与 equals 中 AIR amount=0 的处理保持一致），
-     * 避免因 CraftItemStack 的可变 amount 导致 hashCode 不稳定。
+     * 計算 ItemStack 數組的穩定 hashCode。
+     * 對 AIR 類型統一使用固定 hashCode（與 equals 中 AIR amount=0 的處理保持一致），
+     * 避免因 CraftItemStack 的可變 amount 導致 hashCode 不穩定。
      */
     private static int stableArrayHashCode(ItemStack[] array) {
         if (array == null) return 0;
         int h = 1;
         for (ItemStack item : array) {
             if (item == null || item.getType().isAir()) {
-                h = 31 * h; // AIR/null 统一为 0
+                h = 31 * h; // AIR/null 統一為 0
             } else {
                 h = 31 * h + item.hashCode();
             }

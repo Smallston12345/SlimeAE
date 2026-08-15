@@ -26,7 +26,7 @@ public class ApplyUUIDCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "修改存储元件的UUID";
+        return "修改存儲元件的UUID";
     }
 
     @Override
@@ -39,7 +39,7 @@ public class ApplyUUIDCommand extends SubCommand {
     public boolean onCommand(
             @Nonnull CommandSender commandSender, @Nonnull Command command, @Nonnull String s, @Nonnull String[] args) {
         if (!commandSender.hasPermission("slimeae.applyuuid")) {
-            commandSender.sendMessage(CMIChatColor.translate("&a你没有权限使用这个命令"));
+            commandSender.sendMessage(CMIChatColor.translate("&a你沒有權限使用這個命令"));
             return false;
         }
         if (args.length != 2) {
@@ -47,18 +47,18 @@ public class ApplyUUIDCommand extends SubCommand {
             return false;
         }
         if (!(commandSender instanceof Player player)) {
-            commandSender.sendMessage(CMIChatColor.translate("&e只能由玩家运行这个命令"));
+            commandSender.sendMessage(CMIChatColor.translate("&e只能由玩家運行這個命令"));
             return false;
         } else {
             ItemStack itemStack = player.getInventory().getItemInMainHand();
             if (itemStack.getType().isAir()) {
-                commandSender.sendMessage(CMIChatColor.translate("&e你是要修改空气吗？"));
+                commandSender.sendMessage(CMIChatColor.translate("&e你是要修改空氣嗎？"));
                 return false;
             }
 
             MEStorageCellCache data = MEItemStorageCell.getStorage(itemStack);
             if (data == null) {
-                commandSender.sendMessage(CMIChatColor.translate("&e你确定你拿着存储元件？"));
+                commandSender.sendMessage(CMIChatColor.translate("&e你確定你拿着存儲元件？"));
                 return false;
             }
 
@@ -66,7 +66,7 @@ public class ApplyUUIDCommand extends SubCommand {
             try {
                 uuid = UUID.fromString(args[1]);
             } catch (IllegalArgumentException e) {
-                commandSender.sendMessage("UUID错误");
+                commandSender.sendMessage("UUID錯誤");
                 return false;
             }
 

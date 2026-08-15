@@ -110,10 +110,10 @@ public class NetworkUtils {
     }
 
     public static void doCraft(@Nonnull NetworkInfo networkInfo, @Nonnull ItemStack itemStack, long amount) {
-        // 检查是否已有相同的合成任务
+        // 檢查是否已有相同的合成任務
         boolean hasExistingTask = false;
         for (AutoCraftingTask task : networkInfo.getAutoCraftingSessions()) {
-            // 检查配方的所有输出物品
+            // 檢查配方的所有輸出物品
             for (ItemStack output : task.getRecipe().getOutput()) {
                 if (SlimefunUtils.isItemSimilar(output, itemStack, true, false)) {
                     hasExistingTask = true;
@@ -123,11 +123,11 @@ public class NetworkUtils {
             if (hasExistingTask) break;
         }
 
-        // 如果没有现有任务且未达到最大任务数，则创建新的合成任务
+        // 如果沒有現有任務且未達到最大任務數，則創建新的合成任務
         if (!hasExistingTask && networkInfo.getAutoCraftingSessions().size() < NetworkInfo.getMaxCraftingSessions()) {
             CraftingRecipe recipe = networkInfo.getRecipeFor(itemStack);
             if (recipe != null) {
-                // 检查配方输出是否包含目标物品
+                // 檢查配方輸出是否包含目標物品
                 boolean hasMatchingOutput = false;
                 int onceAmount = 1;
 
@@ -141,11 +141,11 @@ public class NetworkUtils {
 
                 if (hasMatchingOutput) {
                     try {
-                        // 创建并启动新的合成任务
+                        // 創建並啓動新的合成任務
                         AutoCraftingTask task = new AutoCraftingTask(networkInfo, recipe, amount / onceAmount);
                         if (!task.start()) task.dispose();
                     } catch (Exception e) {
-                        // 忽略合成失败的情况，等待下一次尝试
+                        // 忽略合成失敗的情況，等待下一次嘗試
                     }
                 }
             }

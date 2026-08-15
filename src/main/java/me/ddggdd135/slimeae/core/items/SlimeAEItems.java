@@ -38,31 +38,31 @@ public class SlimeAEItems {
     public static final SlimefunItemStack CONTRIBUTOR1 = new SlimefunItemStack(
             "AE_CONTRIBUTOR1",
             "85fffd0a33794006c5bacfc3082e70d59e96153f247ea3f787b559004515a02",
-            "&e开发者 &bJWJUN233233");
+            "&e開發者 &bJWJUN233233");
 
     public static final SlimefunItemStack DEBUGGER1 = new SlimefunItemStack(
-            "AE_DEBUGGER1", "6e3818350104939ea10e184c25c60193e6d409c431ea92b6af3a91a745112bbc", "&e测试者 &cZombie_2333");
+            "AE_DEBUGGER1", "6e3818350104939ea10e184c25c60193e6d409c431ea92b6af3a91a745112bbc", "&e測試者 &cZombie_2333");
 
     public static final SlimefunItemStack DEBUGGER2 = new SlimefunItemStack(
-            "AE_DEBUGGER2", "73112785f64d814103931505ace00048c087337785550c99a67449c392b39772", "&e测试者 &6balugaq");
+            "AE_DEBUGGER2", "73112785f64d814103931505ace00048c087337785550c99a67449c392b39772", "&e測試者 &6balugaq");
 
     // CABLE
     public static final SlimefunItemStack ME_GLASS_CABLE = new SlimefunItemStack(
             "ME_GLASS_CABLE",
-            new AdvancedCustomItemStack(Material.GLASS, "{#Vanilla_Ice}ME玻璃线缆", "", "{#3366ff>}用于连接AE设备{#33ccf3<}"));
+            new AdvancedCustomItemStack(Material.GLASS, "{#Vanilla_Ice}ME玻璃線纜", "", "{#3366ff>}用於連接AE設備{#33ccf3<}"));
     public static final SlimefunItemStack ME_DENSE_CABLE = new SlimefunItemStack(
             "ME_DENSE_CABLE",
             new AdvancedCustomItemStack(
-                    SlimefunItems.ENERGY_CONNECTOR, "{#Vanilla_Ice}ME致密线缆", "", "&e用于连接AE设备", "&e和ME玻璃线缆相比 仅仅是外观不同"));
+                    SlimefunItems.ENERGY_CONNECTOR, "{#Vanilla_Ice}ME緻密線纜", "", "&e用於連接AE設備", "&e和ME玻璃線纜相比 僅僅是外觀不同"));
     // MACHINE
     public static final SlimefunItemStack ME_CONTROLLER = new SlimefunItemStack(
             "ME_CONTROLLER",
             new AdvancedCustomItemStack(
-                    Material.BLACK_STAINED_GLASS, "{#Bright_Gray}ME控制器", "", "&e&lAE网络的核心", "&eAE不允许同一个网络中存在多个控制器"));
+                    Material.BLACK_STAINED_GLASS, "{#Bright_Gray}ME控制器", "", "&e&lAE網絡的核心", "&eAE不允許同一個網絡中存在多個控制器"));
     public static final SlimefunItemStack ME_UNIT = new SlimefunItemStack(
             "ME_UNIT",
             new AdvancedCustomItemStack(
-                    Material.BLACK_STAINED_GLASS, "{#Starship}ME单元", "", "{#Bright_Red}此物品性能极差 仅供测试使用"));
+                    Material.BLACK_STAINED_GLASS, "{#Starship}ME單元", "", "{#Bright_Red}此物品性能極差 僅供測試使用"));
     public static final SlimefunItemStack ME_INTERFACE = new SlimefunItemStack(
             "ME_INTERFACE",
             new AdvancedCustomItemStack(
@@ -71,31 +71,31 @@ public class SlimeAEItems {
                             : Material.CHISELED_STONE_BRICKS,
                     "{#Vanilla_Ice}ME接口",
                     "",
-                    "{#3366ff>}用它来与货运网络交互{#33ccf3<}",
-                    "{#3366ff>}合成设备需要放在它旁边运行{#33ccf3<}",
-                    "{#3366ff>}在里面放入样板 就可以在合成计划终端中自动合成{#33ccf3<}"));
+                    "{#3366ff>}用它來與貨運網絡交互{#33ccf3<}",
+                    "{#3366ff>}合成設備需要放在它旁邊運行{#33ccf3<}",
+                    "{#3366ff>}在裏面放入樣板 就可以在合成計劃終端中自動合成{#33ccf3<}"));
     public static final SlimefunItemStack ME_PATTERN_INTERFACE = new SlimefunItemStack(
             "ME_PATTERN_INTERFACE",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1)
                             ? Material.TARGET
                             : Material.CHISELED_STONE_BRICKS,
-                    "{#Vanilla_Ice}ME样板接口",
+                    "{#Vanilla_Ice}ME樣板接口",
                     "",
-                    "{#3366ff>}只能在里面放入样板{#33ccf3<}"));
+                    "{#3366ff>}只能在裏面放入樣板{#33ccf3<}"));
     public static final SlimefunItemStack ME_DRIVE = new SlimefunItemStack(
             "ME_DRIVE",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                             ? Material.CHISELED_BOOKSHELF
                             : Material.BOOKSHELF,
-                    "&fME驱动器",
+                    "&fME驅動器",
                     "",
-                    "{#3366ff>}用于放置ME存储元件{#33ccf3<}"));
+                    "{#3366ff>}用於放置ME存儲元件{#33ccf3<}"));
     public static final SlimefunItemStack ME_CELL_WORKBENCH = new SlimefunItemStack(
             "ME_CELL_WORKBENCH",
             new AdvancedCustomItemStack(
-                    Material.CRAFTING_TABLE, "&dME元件工作台", "", "{#3366ff>}用于修改存储元件的 黑/白 名单等{#33ccf3<}"));
+                    Material.CRAFTING_TABLE, "&dME元件工作台", "", "{#3366ff>}用於修改存儲元件的 黑/白 名單等{#33ccf3<}"));
     public static final SlimefunItemStack ME_IO_PORT = new SlimefunItemStack(
             "ME_IO_PORT",
             new AdvancedCustomItemStack(
@@ -104,346 +104,346 @@ public class SlimeAEItems {
                             : Material.BOOKSHELF,
                     "&fME IO端口",
                     "",
-                    "{#3366ff>}将物品存储元件里的物品输入至ME网络{#33ccf3<}",
-                    "{#3366ff>}或者将ME网络里的物品输出至物品元件{#33ccf3<}"));
+                    "{#3366ff>}將物品存儲元件裏的物品輸入至ME網絡{#33ccf3<}",
+                    "{#3366ff>}或者將ME網絡裏的物品輸出至物品元件{#33ccf3<}"));
     public static final SlimefunItemStack MOLECULAR_ASSEMBLER = new SlimefunItemStack(
             "MOLECULAR_ASSEMBLER",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1) ? Material.TINTED_GLASS : Material.GLASS,
-                    "&f分子装配室",
+                    "&f分子裝配室",
                     "",
-                    "{#3366ff>}在自动合成中充当粘液合成台{#33ccf3<}",
-                    "{#3366ff>}需要放在ME接口旁边 且只能用于AE的自动合成{#33ccf3<}",
-                    "&a每个AE网络中 每个合成任务最多只会使用16384个合成设备"));
+                    "{#3366ff>}在自動合成中充當粘液合成台{#33ccf3<}",
+                    "{#3366ff>}需要放在ME接口旁邊 且只能用於AE的自動合成{#33ccf3<}",
+                    "&a每個AE網絡中 每個合成任務最多隻會使用16384個合成設備"));
     public static final SlimefunItemStack ADVANCED_MOLECULAR_ASSEMBLER_1 = new SlimefunItemStack(
             "ADVANCED_MOLECULAR_ASSEMBLER_1",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1) ? Material.TINTED_GLASS : Material.GLASS,
-                    "&c高级分子装配室 - Ⅰ",
+                    "&c高級分子裝配室 - Ⅰ",
                     "",
-                    "{#3366ff>}放满加速卡的分子装配室{#33ccf3<}"));
+                    "{#3366ff>}放滿加速卡的分子裝配室{#33ccf3<}"));
     public static final SlimefunItemStack ADVANCED_MOLECULAR_ASSEMBLER_2 = new SlimefunItemStack(
             "ADVANCED_MOLECULAR_ASSEMBLER_2",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1) ? Material.TINTED_GLASS : Material.GLASS,
-                    "&c高级分子装配室 - Ⅱ",
+                    "&c高級分子裝配室 - Ⅱ",
                     "",
-                    "{#3366ff>}套娃分子装配室{#33ccf3<}"));
+                    "{#3366ff>}套娃分子裝配室{#33ccf3<}"));
     public static final SlimefunItemStack LARGE_MOLECULAR_ASSEMBLER = new SlimefunItemStack(
             "LARGE_MOLECULAR_ASSEMBLER",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1) ? Material.TINTED_GLASS : Material.GLASS,
-                    "&f大型分子装配室",
+                    "&f大型分子裝配室",
                     "",
                     "{#3366ff>}合成大型配方{#33ccf3<}"));
     public static final SlimefunItemStack ADVANCED_LARGE_MOLECULAR_ASSEMBLER_1 = new SlimefunItemStack(
             "ADVANCED_LARGE_MOLECULAR_ASSEMBLER_1",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1) ? Material.TINTED_GLASS : Material.GLASS,
-                    "&c高级大型分子装配室 - Ⅰ",
+                    "&c高級大型分子裝配室 - Ⅰ",
                     "",
-                    "{#3366ff>}放满加速卡的大型分子装配室{#33ccf3<}"));
+                    "{#3366ff>}放滿加速卡的大型分子裝配室{#33ccf3<}"));
     public static final SlimefunItemStack ADVANCED_LARGE_MOLECULAR_ASSEMBLER_2 = new SlimefunItemStack(
             "ADVANCED_LARGE_MOLECULAR_ASSEMBLER_2",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1) ? Material.TINTED_GLASS : Material.GLASS,
-                    "&c高级大型分子装配室 - Ⅱ",
+                    "&c高級大型分子裝配室 - Ⅱ",
                     "",
-                    "{#3366ff>}套娃大型分子装配室{#33ccf3<}"));
+                    "{#3366ff>}套娃大型分子裝配室{#33ccf3<}"));
     public static final SlimefunItemStack COOKING_ALLOCATOR = new SlimefunItemStack(
             "COOKING_ALLOCATOR",
-            new AdvancedCustomItemStack(Material.OAK_WOOD, "&f流程分配器", "", "{#3366ff>}自动合成时将物品放于指定的容器{#33ccf3<}"));
+            new AdvancedCustomItemStack(Material.OAK_WOOD, "&f流程分配器", "", "{#3366ff>}自動合成時將物品放於指定的容器{#33ccf3<}"));
     public static final SlimefunItemStack VANILLA_MOLECULAR_ASSEMBLER = new SlimefunItemStack(
             "VANILLA_MOLECULAR_ASSEMBLER",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1) ? Material.TINTED_GLASS : Material.GLASS,
-                    "&f原版分子装配室",
+                    "&f原版分子裝配室",
                     "",
-                    "{#3366ff>}在自动合成中充当原版合成设备{#33ccf3<}",
-                    "{#3366ff>}支持工作台/熔炉/高炉/烟熏炉/切石机{#33ccf3<}"));
+                    "{#3366ff>}在自動合成中充當原版合成設備{#33ccf3<}",
+                    "{#3366ff>}支持工作台/熔爐/高爐/煙燻爐/切石機{#33ccf3<}"));
     public static final SlimefunItemStack ADVANCED_VANILLA_MOLECULAR_ASSEMBLER_1 = new SlimefunItemStack(
             "ADVANCED_VANILLA_MOLECULAR_ASSEMBLER_1",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1) ? Material.TINTED_GLASS : Material.GLASS,
-                    "&c高级原版分子装配室 - Ⅰ",
+                    "&c高級原版分子裝配室 - Ⅰ",
                     "",
-                    "{#3366ff>}放满加速卡的原版分子装配室{#33ccf3<}"));
+                    "{#3366ff>}放滿加速卡的原版分子裝配室{#33ccf3<}"));
     public static final SlimefunItemStack ADVANCED_VANILLA_MOLECULAR_ASSEMBLER_2 = new SlimefunItemStack(
             "ADVANCED_VANILLA_MOLECULAR_ASSEMBLER_2",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1) ? Material.TINTED_GLASS : Material.GLASS,
-                    "&c高级原版分子装配室 - Ⅱ",
+                    "&c高級原版分子裝配室 - Ⅱ",
                     "",
-                    "{#3366ff>}套娃原版分子装配室{#33ccf3<}"));
+                    "{#3366ff>}套娃原版分子裝配室{#33ccf3<}"));
     public static final SlimefunItemStack CRAFTING_MONITOR = new SlimefunItemStack(
             "ME_CRAFTING_MONITOR",
-            new AdvancedCustomItemStack(Material.SEA_LANTERN, "&f合成监视器", "", "{#3366ff>}右键它就能管理进行的自动合成任务{#33ccf3<}"));
+            new AdvancedCustomItemStack(Material.SEA_LANTERN, "&f合成監視器", "", "{#3366ff>}右鍵它就能管理進行的自動合成任務{#33ccf3<}"));
     public static final SlimefunItemStack ENERGY_CELL =
             new SlimefunItemStack("ME_ENERGY_CELL", new AdvancedCustomItemStack(Material.AMETHYST_BLOCK, "&f能源元件"));
     public static final SlimefunItemStack INSCRIBER = new SlimefunItemStack(
-            "ME_INSCRIBER", new AdvancedCustomItemStack(Material.LODESTONE, "&f压印机", "", "{#3366ff>}用于生产板材{#33ccf3<}"));
+            "ME_INSCRIBER", new AdvancedCustomItemStack(Material.LODESTONE, "&f壓印機", "", "{#3366ff>}用於生產板材{#33ccf3<}"));
     public static final SlimefunItemStack CHARGER = new SlimefunItemStack(
-            "ME_CHARGER", new AdvancedCustomItemStack(Material.LECTERN, "&f充能器", "", "{#3366ff>}用于制造赛特斯石英{#33ccf3<}"));
+            "ME_CHARGER", new AdvancedCustomItemStack(Material.LECTERN, "&f充能器", "", "{#3366ff>}用於製造賽特斯石英{#33ccf3<}"));
     public static final SlimefunItemStack ME_IMPORT_BUS = new SlimefunItemStack(
             "ME_IMPORT_BUS",
             new AdvancedCustomItemStack(
                     Material.LIME_STAINED_GLASS,
-                    "{#Bright_Green}&lME输入总线",
+                    "{#Bright_Green}&lME輸入總線",
                     "",
                     "{#3366ff>}抽取指定容器中的物品 不支持原版容器{#33ccf3<}"));
     public static final SlimefunItemStack ME_VANILLA_IMPORT_BUS = new SlimefunItemStack(
             "ME_VANILLA_IMPORT_BUS",
             new AdvancedCustomItemStack(
                     Material.LIME_STAINED_GLASS,
-                    "{#Bright_Green}&lME原版输入总线",
+                    "{#Bright_Green}&lME原版輸入總線",
                     "",
                     "{#3366ff>}抽取指定容器中的物品 支持原版容器{#33ccf3<}"));
     public static final SlimefunItemStack ME_ADVANCED_IMPORT_BUS = new SlimefunItemStack(
             "ME_ADVANCED_IMPORT_BUS",
             new AdvancedCustomItemStack(
                             Material.LIME_STAINED_GLASS,
-                            "{#Bright_Green}&lME高级输入总线",
+                            "{#Bright_Green}&lME高級輸入總線",
                             "",
-                            "{#3366ff>}可选择多方向进行输入{#33ccf3<}",
+                            "{#3366ff>}可選擇多方向進行輸入{#33ccf3<}",
                             "{#3366ff>}抽取指定容器中的物品 不支持原版容器{#33ccf3<}")
                     .doGlow());
     public static final SlimefunItemStack ME_ADVANCED_VANILLA_IMPORT_BUS = new SlimefunItemStack(
             "ME_ADVANCED_VANILLA_IMPORT_BUS",
             new AdvancedCustomItemStack(
                             Material.LIME_STAINED_GLASS,
-                            "{#Bright_Green}&lME高级原版输入总线",
+                            "{#Bright_Green}&lME高級原版輸入總線",
                             "",
-                            "{#3366ff>}可选择多方向进行输入{#33ccf3<}",
+                            "{#3366ff>}可選擇多方向進行輸入{#33ccf3<}",
                             "{#3366ff>}抽取指定容器中的物品 支持原版容器{#33ccf3<}")
                     .doGlow());
     public static final SlimefunItemStack ME_CHAINED_IMPORT_BUS = new SlimefunItemStack(
             "ME_CHAINED_IMPORT_BUS",
             new AdvancedCustomItemStack(
                     Material.LIME_STAINED_GLASS,
-                    "{#Bright_Green}&lME链式输入总线",
+                    "{#Bright_Green}&lME鏈式輸入總線",
                     "",
-                    "{#3366ff>}工作方向：选择的方向{#33ccf3<}",
-                    "{#3366ff>}检测范围：1-64格[可配置]{#33ccf3<}",
+                    "{#3366ff>}工作方向：選擇的方向{#33ccf3<}",
+                    "{#3366ff>}檢測範圍：1-64格[可配置]{#33ccf3<}",
                     "{#3366ff>}抽取指定容器中的物品 ❗不支持原版容器{#33ccf3<}",
                     "",
-                    "{#FF5555>}❗ 严格链式连接：{#FF8888<}",
-                    "{#FF5555>}若路径中有阻断/非机器方块{#FF8888<}",
-                    "{#FF5555>}阻断点之后的容器将失效{#FF8888<}"));
+                    "{#FF5555>}❗ 嚴格鏈式連接：{#FF8888<}",
+                    "{#FF5555>}若路徑中有阻斷/非機器方塊{#FF8888<}",
+                    "{#FF5555>}阻斷點之後的容器將失效{#FF8888<}"));
     public static final SlimefunItemStack ME_EXPORT_BUS = new SlimefunItemStack(
             "ME_EXPORT_BUS",
             new AdvancedCustomItemStack(
                     Material.RED_STAINED_GLASS,
-                    "{#Bright_Red}&lME输出总线",
+                    "{#Bright_Red}&lME輸出總線",
                     "",
-                    "{#3366ff>}输出指定的物品到指定的容器中 不支持原版容器{#33ccf3<}"));
+                    "{#3366ff>}輸出指定的物品到指定的容器中 不支持原版容器{#33ccf3<}"));
     public static final SlimefunItemStack ME_VANILLA_EXPORT_BUS = new SlimefunItemStack(
             "ME_VANILLA_EXPORT_BUS",
             new AdvancedCustomItemStack(
                     Material.RED_STAINED_GLASS,
-                    "{#Bright_Red}&lME原版输出总线",
+                    "{#Bright_Red}&lME原版輸出總線",
                     "",
-                    "{#3366ff>}输出指定的物品到指定的容器中 支持原版容器{#33ccf3<}"));
+                    "{#3366ff>}輸出指定的物品到指定的容器中 支持原版容器{#33ccf3<}"));
     public static final SlimefunItemStack ME_ADVANCED_EXPORT_BUS = new SlimefunItemStack(
             "ME_ADVANCED_EXPORT_BUS",
             new AdvancedCustomItemStack(
                             Material.RED_STAINED_GLASS,
-                            "{#Bright_Red}&lME高级输出总线",
+                            "{#Bright_Red}&lME高級輸出總線",
                             "",
-                            "{#3366ff>}可选择多方向进行输出{#33ccf3<}",
-                            "{#3366ff>}输出指定的物品到指定的容器中 不支持原版容器{#33ccf3<}")
+                            "{#3366ff>}可選擇多方向進行輸出{#33ccf3<}",
+                            "{#3366ff>}輸出指定的物品到指定的容器中 不支持原版容器{#33ccf3<}")
                     .doGlow());
     public static final SlimefunItemStack ME_ADVANCED_VANILLA_EXPORT_BUS = new SlimefunItemStack(
             "ME_ADVANCED_VANILLA_EXPORT_BUS",
             new AdvancedCustomItemStack(
                             Material.RED_STAINED_GLASS,
-                            "{#Bright_Red}&lME高级原版输出总线",
+                            "{#Bright_Red}&lME高級原版輸出總線",
                             "",
-                            "{#3366ff>}可选择多方向进行输出{#33ccf3<}",
-                            "{#3366ff>}输出指定的物品到指定的容器中 支持原版容器{#33ccf3<}")
+                            "{#3366ff>}可選擇多方向進行輸出{#33ccf3<}",
+                            "{#3366ff>}輸出指定的物品到指定的容器中 支持原版容器{#33ccf3<}")
                     .doGlow());
     public static final SlimefunItemStack ME_CHAINED_EXPORT_BUS = new SlimefunItemStack(
             "ME_CHAINED_EXPORT_BUS",
             new AdvancedCustomItemStack(
                     Material.RED_STAINED_GLASS,
-                    "{#Bright_Red}&lME链式输出总线",
+                    "{#Bright_Red}&lME鏈式輸出總線",
                     "",
-                    "{#3366ff>}工作方向：选择的方向{#33ccf3<}",
-                    "{#3366ff>}检测范围：1-64格[可配置]{#33ccf3<}",
+                    "{#3366ff>}工作方向：選擇的方向{#33ccf3<}",
+                    "{#3366ff>}檢測範圍：1-64格[可配置]{#33ccf3<}",
                     "{#3366ff>}抽取指定容器中的物品 ❗不支持原版容器{#33ccf3<}",
                     "",
-                    "{#FF5555>}❗ 严格链式连接：{#FF8888<}",
-                    "{#FF5555>}若路径中有阻断/非机器方块{#FF8888<}",
-                    "{#FF5555>}阻断点之后的容器将失效{#FF8888<}"));
+                    "{#FF5555>}❗ 嚴格鏈式連接：{#FF8888<}",
+                    "{#FF5555>}若路徑中有阻斷/非機器方塊{#FF8888<}",
+                    "{#FF5555>}阻斷點之後的容器將失效{#FF8888<}"));
     public static final SlimefunItemStack ME_IE_BUS = new SlimefunItemStack(
             "ME_IE_BUS",
             new AdvancedCustomItemStack(
                     Material.YELLOW_STAINED_GLASS,
-                    "{#Starship}&lME输入输出总线",
+                    "{#Starship}&lME輸入輸出總線",
                     "",
-                    "{#3366ff>}同时抽取和输出物品到指定的容器中 不支持原版容器{#33ccf3<}"));
+                    "{#3366ff>}同時抽取和輸出物品到指定的容器中 不支持原版容器{#33ccf3<}"));
     public static final SlimefunItemStack ME_VANILLA_IE_BUS = new SlimefunItemStack(
             "ME_VANILLA_IE_BUS",
             new AdvancedCustomItemStack(
                     Material.YELLOW_STAINED_GLASS,
-                    "{#Starship}&lME原版输入输出总线",
+                    "{#Starship}&lME原版輸入輸出總線",
                     "",
-                    "{#3366ff>}同时抽取和输出物品到指定的容器中 支持原版容器{#33ccf3<}"));
+                    "{#3366ff>}同時抽取和輸出物品到指定的容器中 支持原版容器{#33ccf3<}"));
     public static final SlimefunItemStack ME_ADVANCED_IE_BUS = new SlimefunItemStack(
             "ME_ADVANCED_IE_BUS",
             new AdvancedCustomItemStack(
                             Material.YELLOW_STAINED_GLASS,
-                            "{#Starship}&lME高级输入输出总线",
+                            "{#Starship}&lME高級輸入輸出總線",
                             "",
-                            "{#3366ff>}可选择多方向进行输入输出{#33ccf3<}",
-                            "{#3366ff>}同时抽取和输出物品到指定的容器中 不支持原版容器{#33ccf3<}")
+                            "{#3366ff>}可選擇多方向進行輸入輸出{#33ccf3<}",
+                            "{#3366ff>}同時抽取和輸出物品到指定的容器中 不支持原版容器{#33ccf3<}")
                     .doGlow());
     public static final SlimefunItemStack ME_ADVANCED_VANILLA_IE_BUS = new SlimefunItemStack(
             "ME_ADVANCED_VANILLA_IE_BUS",
             new AdvancedCustomItemStack(
                             Material.YELLOW_STAINED_GLASS,
-                            "{#Starship}&lME高级原版输入输出总线",
+                            "{#Starship}&lME高級原版輸入輸出總線",
                             "",
-                            "{#3366ff>}可选择多方向进行输入输出{#33ccf3<}",
-                            "{#3366ff>}同时抽取和输出物品到指定的容器中 支持原版容器{#33ccf3<}")
+                            "{#3366ff>}可選擇多方向進行輸入輸出{#33ccf3<}",
+                            "{#3366ff>}同時抽取和輸出物品到指定的容器中 支持原版容器{#33ccf3<}")
                     .doGlow());
     public static final SlimefunItemStack ME_CHAINED_IE_BUS = new SlimefunItemStack(
             "ME_CHAINED_IE_BUS",
             new AdvancedCustomItemStack(
                     Material.YELLOW_STAINED_GLASS,
-                    "{#Starship}&lME链式输入输出总线",
+                    "{#Starship}&lME鏈式輸入輸出總線",
                     "",
-                    "{#3366ff>}工作方向：选择的方向{#33ccf3<}",
-                    "{#3366ff>}检测范围：1-64格[可配置]{#33ccf3<}",
+                    "{#3366ff>}工作方向：選擇的方向{#33ccf3<}",
+                    "{#3366ff>}檢測範圍：1-64格[可配置]{#33ccf3<}",
                     "{#3366ff>}抽取指定容器中的物品 ❗不支持原版容器{#33ccf3<}",
                     "",
-                    "{#FF5555>}❗ 严格链式连接：{#FF8888<}",
-                    "{#FF5555>}若路径中有阻断/非机器方块{#FF8888<}",
-                    "{#FF5555>}阻断点之后的容器将失效{#FF8888<}"));
+                    "{#FF5555>}❗ 嚴格鏈式連接：{#FF8888<}",
+                    "{#FF5555>}若路徑中有阻斷/非機器方塊{#FF8888<}",
+                    "{#FF5555>}阻斷點之後的容器將失效{#FF8888<}"));
     public static final SlimefunItemStack ME_STORAGE_BUS = new SlimefunItemStack(
             "ME_STORAGE_BUS",
             new AdvancedCustomItemStack(
                     Material.WHITE_STAINED_GLASS,
-                    "&f&lME存储总线",
+                    "&f&lME存儲總線",
                     "",
-                    "{#3366ff>}将方块的存储接入AE网络{#33ccf3<}",
-                    "&e支持蓬松桶和无尽存储单元",
-                    "&e支持网络量子存储和网络抽屉",
+                    "{#3366ff>}將方塊的存儲接入AE網絡{#33ccf3<}",
+                    "&e支持蓬鬆桶和無盡存儲單元",
+                    "&e支持網絡量子存儲和網絡抽屜",
                     "&e不支持原版容器"));
     public static final SlimefunItemStack ME_LEVEL_EMITTER = new SlimefunItemStack(
             "ME_LEVEL_EMITTER",
             new AdvancedCustomItemStack(
-                    Material.TARGET, "&f&lME标准发信器", "", "{#3366ff>}当AE网络中 设定物品大于设定的数量 发出红石信号{#33ccf3<}"));
+                    Material.TARGET, "&f&lME標準發信器", "", "{#3366ff>}當AE網絡中 設定物品大於設定的數量 發出紅石信號{#33ccf3<}"));
     public static final SlimefunItemStack ME_TERMINAL = new SlimefunItemStack(
             "ME_TERMINAL",
-            new AdvancedCustomItemStack(Material.SHROOMLIGHT, "&fME终端", "", "{#3366ff>}管理AE网络中的物品{#33ccf3<}"));
+            new AdvancedCustomItemStack(Material.SHROOMLIGHT, "&fME終端", "", "{#3366ff>}管理AE網絡中的物品{#33ccf3<}"));
     public static final SlimefunItemStack ME_CRAFTING_TERMINAL = new SlimefunItemStack(
-            "ME_CRAFTING_TERMINAL", new AdvancedCustomItemStack(Material.CRAFTING_TABLE, "&fME合成终端"));
+            "ME_CRAFTING_TERMINAL", new AdvancedCustomItemStack(Material.CRAFTING_TABLE, "&fME合成終端"));
     public static final SlimefunItemStack ME_CRAFT_PLANNING_TERMINAL = new SlimefunItemStack(
-            "ME_CRAFT_PLANNING_TERMINAL", new AdvancedCustomItemStack(Material.SEA_LANTERN, "&fME合成计划终端"));
+            "ME_CRAFT_PLANNING_TERMINAL", new AdvancedCustomItemStack(Material.SEA_LANTERN, "&fME合成計劃終端"));
     public static final SlimefunItemStack ME_ALL_IN_ONE_TERMINAL = new SlimefunItemStack(
             "ME_ALL_IN_ONE_TERMINAL",
-            new AdvancedCustomItemStack(Material.SEA_LANTERN, "&fME综合终端", "", "{#3366ff>}左键/右键存取物品 中键下单合成{#33ccf3<}"));
+            new AdvancedCustomItemStack(Material.SEA_LANTERN, "&fME綜合終端", "", "{#3366ff>}左鍵/右鍵存取物品 中鍵下單合成{#33ccf3<}"));
     public static final SlimefunItemStack ME_PATTERN_TERMINAL = new SlimefunItemStack(
             "ME_PATTERN_TERMINAL",
-            new AdvancedCustomItemStack(Material.LOOM, "&fME样板终端", "", "{#3366ff>}可以制作编码样板{#33ccf3<}"));
+            new AdvancedCustomItemStack(Material.LOOM, "&fME樣板終端", "", "{#3366ff>}可以製作編碼樣板{#33ccf3<}"));
     public static final SlimefunItemStack ME_VANILLA_PATTERN_TERMINAL = new SlimefunItemStack(
             "ME_VANILLA_PATTERN_TERMINAL",
             new AdvancedCustomItemStack(
                     Material.LOOM,
-                    "&fME原版样板终端",
+                    "&fME原版樣板終端",
                     "",
-                    "{#3366ff>}可以制作原版配方的编码样板{#33ccf3<}",
-                    "{#3366ff>}支持工作台/熔炉/高炉/烟熏炉/切石机{#33ccf3<}"));
+                    "{#3366ff>}可以製作原版配方的編碼樣板{#33ccf3<}",
+                    "{#3366ff>}支持工作台/熔爐/高爐/煙燻爐/切石機{#33ccf3<}"));
     public static final SlimefunItemStack ME_SECURITY_TERMINAL = new SlimefunItemStack(
             "ME_SECURITY_TERMINAL",
-            new AdvancedCustomItemStack(Material.ENDER_CHEST, "&fME安全终端", "", "{#3366ff>}用于连接无线终端{#33ccf3<}"));
+            new AdvancedCustomItemStack(Material.ENDER_CHEST, "&fME安全終端", "", "{#3366ff>}用於連接無線終端{#33ccf3<}"));
     public static final SlimefunItemStack ME_PATTERN_MANAGEMENT_TERMINAL = new SlimefunItemStack(
             "ME_PATTERN_MANAGEMENT_TERMINAL",
             new AdvancedCustomItemStack(
                     Material.LOOM,
-                    "&fME样板管理终端",
+                    "&fME樣板管理終端",
                     "",
-                    "{#3366ff>}统一管理网络中所有样板{#33ccf3<}",
-                    "{#3366ff>}放入编码样板自动分发到接口{#33ccf3<}",
-                    "{#3366ff>}无法放入旁有流程分配器的接口{#33ccf3<}"));
+                    "{#3366ff>}統一管理網絡中所有樣板{#33ccf3<}",
+                    "{#3366ff>}放入編碼樣板自動分發到接口{#33ccf3<}",
+                    "{#3366ff>}無法放入旁有流程分配器的接口{#33ccf3<}"));
     public static final SlimefunItemStack ME_CONVERSATION_MONITOR = new SlimefunItemStack(
             "ME_CONVERSATION_MONITOR",
             new AdvancedCustomItemStack(
                     Material.GLASS,
-                    "&eME交换监控器",
+                    "&eME交換監控器",
                     "",
-                    "{#3366ff>}可以直接存取其显示的物品{#33ccf3<}",
-                    "{#3366ff>}锁定设定后 左键取出物品 右键放回物品{#33ccf3<}"));
+                    "{#3366ff>}可以直接存取其顯示的物品{#33ccf3<}",
+                    "{#3366ff>}鎖定設定後 左鍵取出物品 右鍵放回物品{#33ccf3<}"));
     public static final SlimefunItemStack ME_CLEANER = new SlimefunItemStack(
             "ME_CLEANER",
-            new AdvancedCustomItemStack(Material.OBSERVER, "&fME清除器", "", "{#3366ff>}用于清除ME存储元件中多余的物品{#33ccf3<}"));
+            new AdvancedCustomItemStack(Material.OBSERVER, "&fME清除器", "", "{#3366ff>}用於清除ME存儲元件中多餘的物品{#33ccf3<}"));
     public static final SlimefunItemStack ME_CRAFTING_TRIGGER = new SlimefunItemStack(
             "ME_CRAFTING_TRIGGER",
             new AdvancedCustomItemStack(
-                    Material.CRAFTING_TABLE, "&fME合成触发器", "", "{#3366ff>}当AE中物品缺少时, 下发自动合成任务{#33ccf3<}"));
+                    Material.CRAFTING_TABLE, "&fME合成觸發器", "", "{#3366ff>}當AE中物品缺少時, 下發自動合成任務{#33ccf3<}"));
     public static final SlimefunItemStack ENERGY_ACCEPTOR = new SlimefunItemStack(
             "ME_ENERGY_ACCEPTOR",
-            new AdvancedCustomItemStack(Material.WHITE_STAINED_GLASS, "&f能源接收器", "", "&c现在它还没用 敬请期待"));
+            new AdvancedCustomItemStack(Material.WHITE_STAINED_GLASS, "&f能源接收器", "", "&c現在它還沒用 敬請期待"));
     public static final SlimefunItemStack NETWORKS_EXPANSION_SWITCH = new SlimefunItemStack(
             "NETWORKS_EXPANSION_SWITCH",
-            new AdvancedCustomItemStack(Material.MAGENTA_GLAZED_TERRACOTTA, "&a网络交换机", "", "&c用它将AE网络和网络拓展连接"));
+            new AdvancedCustomItemStack(Material.MAGENTA_GLAZED_TERRACOTTA, "&a網絡交換機", "", "&c用它將AE網絡和網絡拓展連接"));
     public static final SlimefunItemStack PATTERN_WORKBENCH = new SlimefunItemStack(
             "PATTERN_WORKBENCH",
             new AdvancedCustomItemStack(
-                    Material.PRISMARINE_BRICKS, "&e样板工作台", "", "&a在里面放入数量对应的配方所需物品和输出 就可以合成样板", "&a支持超大型配方 不支持原版配方"));
+                    Material.PRISMARINE_BRICKS, "&e樣板工作台", "", "&a在裏面放入數量對應的配方所需物品和輸出 就可以合成樣板", "&a支持超大型配方 不支持原版配方"));
     public static final SlimefunItemStack ME_RESKIN_MACHINE = new SlimefunItemStack(
             "ME_RESKIN_MACHINE",
             new AdvancedCustomItemStack(
                     Material.SMITHING_TABLE,
-                    "{#Vanilla_Ice}ME材质转换机",
+                    "{#Vanilla_Ice}ME材質轉換機",
                     "",
-                    "{#3366ff>}将SlimeAE机器的外观更换为其他材质{#33ccf3<}",
-                    "{#3366ff>}支持普通方块和头颅{#33ccf3<}"));
+                    "{#3366ff>}將SlimeAE機器的外觀更換為其他材質{#33ccf3<}",
+                    "{#3366ff>}支持普通方塊和頭顱{#33ccf3<}"));
     public static final SlimefunItemStack PATTERN_RESET_MACHINE = new SlimefunItemStack(
             "PATTERN_RESET_MACHINE",
             new AdvancedCustomItemStack(
-                    Material.GRINDSTONE, "{#Vanilla_Ice}样板重置机", "", "{#3366ff>}将任意样板还原为空白样板{#33ccf3<}"));
+                    Material.GRINDSTONE, "{#Vanilla_Ice}樣板重置機", "", "{#3366ff>}將任意樣板還原為空白樣板{#33ccf3<}"));
 
     // MATERIAL
     public static final SlimefunItemStack CRYSTAL_CERTUS_QUARTZ = new SlimefunItemStack(
-            "CRYSTAL_CERTUS_QUARTZ", new AdvancedCustomItemStack(Material.QUARTZ, "{#Zumthor}赛特斯石英水晶"));
+            "CRYSTAL_CERTUS_QUARTZ", new AdvancedCustomItemStack(Material.QUARTZ, "{#Zumthor}賽特斯石英水晶"));
 
     public static final SlimefunItemStack CERTUS_QUARTZ_ORE = new SlimefunItemStack(
-            "CERTUS_QUARTZ_ORE", new AdvancedCustomItemStack(Material.NETHER_QUARTZ_ORE, "{#Zumthor}赛特斯石英矿石"));
+            "CERTUS_QUARTZ_ORE", new AdvancedCustomItemStack(Material.NETHER_QUARTZ_ORE, "{#Zumthor}賽特斯石英礦石"));
     public static final SlimefunItemStack CHARGED_CRYSTAL_CERTUS_QUARTZ = new SlimefunItemStack(
-            "CHARGED_CRYSTAL_CERTUS_QUARTZ", new AdvancedCustomItemStack(Material.QUARTZ, "{#Zumthor}充能赛特斯石英水晶"));
+            "CHARGED_CRYSTAL_CERTUS_QUARTZ", new AdvancedCustomItemStack(Material.QUARTZ, "{#Zumthor}充能賽特斯石英水晶"));
     public static final SlimefunItemStack CRYSTAL_FLUIX = new SlimefunItemStack(
             "CRYSTAL_FLUIX",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_17_R1)
                             ? Material.AMETHYST_CLUSTER
                             : Material.QUARTZ,
-                    "{#Fuchsia_Pink}福鲁伊克斯水晶"));
+                    "{#Fuchsia_Pink}福魯伊克斯水晶"));
     public static final SlimefunItemStack CERTUS_QUARTZ_DUST = new SlimefunItemStack(
-            "CERTUS_QUARTZ_DUST", new AdvancedCustomItemStack(Material.GLOWSTONE_DUST, "{#Zumthor}赛特斯石英粉"));
+            "CERTUS_QUARTZ_DUST", new AdvancedCustomItemStack(Material.GLOWSTONE_DUST, "{#Zumthor}賽特斯石英粉"));
     public static final SlimefunItemStack FLUIX_DUST = new SlimefunItemStack(
-            "FLUIX_DUST", new AdvancedCustomItemStack(Material.BLAZE_POWDER, "{#Fuchsia_Pink}福鲁伊克斯粉"));
+            "FLUIX_DUST", new AdvancedCustomItemStack(Material.BLAZE_POWDER, "{#Fuchsia_Pink}福魯伊克斯粉"));
     public static final SlimefunItemStack QUARTZ_DUST =
             new SlimefunItemStack("QUARTZ_DUST", new AdvancedCustomItemStack(Material.SUGAR, "{#ffffff}下界石英粉"));
     public static final SlimefunItemStack SKY_STONE_DUST = new SlimefunItemStack(
-            "SKY_STONE_DUST", new AdvancedCustomItemStack(Material.GUNPOWDER, "{#Bright_Gray}陨石粉"));
+            "SKY_STONE_DUST", new AdvancedCustomItemStack(Material.GUNPOWDER, "{#Bright_Gray}隕石粉"));
     public static final SlimefunItemStack FLUIX_PEARL =
-            new SlimefunItemStack("FLUIX_PEARL", new AdvancedCustomItemStack(Material.ENDER_EYE, "&d福鲁伊克斯珍珠"));
+            new SlimefunItemStack("FLUIX_PEARL", new AdvancedCustomItemStack(Material.ENDER_EYE, "&d福魯伊克斯珍珠"));
     public static final SlimefunItemStack PRINTED_SILICON =
             new SlimefunItemStack("PRINTED_SILICON", new AdvancedCustomItemStack(Material.ORANGE_DYE, "{#Sky_Blue}硅板"));
     public static final SlimefunItemStack PRINTED_LOGIC_CIRCUIT = new SlimefunItemStack(
-            "PRINTED_LOGIC_CIRCUIT", new AdvancedCustomItemStack(Material.ORANGE_DYE, "{#Sky_Blue}逻辑电路板"));
+            "PRINTED_LOGIC_CIRCUIT", new AdvancedCustomItemStack(Material.ORANGE_DYE, "{#Sky_Blue}邏輯電路板"));
     public static final SlimefunItemStack PRINTED_CALCULATION_CIRCUIT = new SlimefunItemStack(
-            "PRINTED_CALCULATION_CIRCUIT", new AdvancedCustomItemStack(Material.LIGHT_BLUE_DYE, "{#Sky_Blue}运算电路板"));
+            "PRINTED_CALCULATION_CIRCUIT", new AdvancedCustomItemStack(Material.LIGHT_BLUE_DYE, "{#Sky_Blue}運算電路板"));
     public static final SlimefunItemStack PRINTED_ENGINEERING_CIRCUIT = new SlimefunItemStack(
-            "PRINTED_ENGINEERING_CIRCUIT", new AdvancedCustomItemStack(Material.BLUE_DYE, "{#Sky_Blue}工程电路板"));
+            "PRINTED_ENGINEERING_CIRCUIT", new AdvancedCustomItemStack(Material.BLUE_DYE, "{#Sky_Blue}工程電路板"));
     public static final SlimefunItemStack LOGIC_PROCESSOR = new SlimefunItemStack(
             "LOGIC_PROCESSOR",
             new AdvancedCustomItemStack(
                             Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                                     ? Material.DUNE_ARMOR_TRIM_SMITHING_TEMPLATE
                                     : Material.SHULKER_SHELL,
-                            "{#Sky_Blue}逻辑处理器")
+                            "{#Sky_Blue}邏輯處理器")
                     .addFlags(ItemFlag.values()));
     public static final SlimefunItemStack CALCULATION_PROCESSOR = new SlimefunItemStack(
             "CALCULATION_PROCESSOR",
@@ -451,7 +451,7 @@ public class SlimeAEItems {
                             Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                                     ? Material.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE
                                     : Material.SHULKER_SHELL,
-                            "{#Sky_Blue}运算处理器")
+                            "{#Sky_Blue}運算處理器")
                     .addFlags(ItemFlag.values()));
     public static final SlimefunItemStack ENGINEERING_PROCESSOR = new SlimefunItemStack(
             "ENGINEERING_PROCESSOR",
@@ -459,134 +459,134 @@ public class SlimeAEItems {
                             Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                                     ? Material.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE
                                     : Material.SHULKER_SHELL,
-                            "{#Sky_Blue}工程处理器")
+                            "{#Sky_Blue}工程處理器")
                     .addFlags(ItemFlag.values()));
     public static final SlimefunItemStack PARALLEL_PROCESSOR = new SlimefunItemStack(
-            "PARALLEL_PROCESSOR", new AdvancedCustomItemStack(Material.ECHO_SHARD, "{#FFD700}并行处理器"));
+            "PARALLEL_PROCESSOR", new AdvancedCustomItemStack(Material.ECHO_SHARD, "{#FFD700}並行處理器"));
     public static final SlimefunItemStack PARALLEL_DRIVER = new SlimefunItemStack(
-            "PARALLEL_DRIVER", new AdvancedCustomItemStack(Material.RESPAWN_ANCHOR, "{#FFD700}并行驱动器"));
+            "PARALLEL_DRIVER", new AdvancedCustomItemStack(Material.RESPAWN_ANCHOR, "{#FFD700}並行驅動器"));
     public static final SlimefunItemStack WIRELESS_RECEIVER =
-            new SlimefunItemStack("WIRELESS_RECEIVER", new AdvancedCustomItemStack(Material.REDSTONE_TORCH, "&d无线接收器"));
+            new SlimefunItemStack("WIRELESS_RECEIVER", new AdvancedCustomItemStack(Material.REDSTONE_TORCH, "&d無線接收器"));
     public static final SlimefunItemStack ME_STORAGE_HOUSING = new SlimefunItemStack(
             "ME_STORAGE_HOUSING",
             new AdvancedCustomItemStack(
                             Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                                     ? Material.SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE
                                     : Material.SHULKER_SHELL,
-                            "{#Bright_Gray}ME存储外壳")
+                            "{#Bright_Gray}ME存儲外殼")
                     .addFlags(ItemFlag.values()));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_1K = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_1K", new AdvancedCustomItemStack(Material.SLIME_BALL, "{#3366ff}1k-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_1K", new AdvancedCustomItemStack(Material.SLIME_BALL, "{#3366ff}1k-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_4K = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_4K", new AdvancedCustomItemStack(Material.FIREWORK_STAR, "{#3388fb}4k-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_4K", new AdvancedCustomItemStack(Material.FIREWORK_STAR, "{#3388fb}4k-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_16K = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_16K", new AdvancedCustomItemStack(Material.FIRE_CHARGE, "{#33aaf7}16k-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_16K", new AdvancedCustomItemStack(Material.FIRE_CHARGE, "{#33aaf7}16k-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_64K = new SlimefunItemStack(
             "ME_ITEM_STORAGE_COMPONENT_64K",
-            new AdvancedCustomItemStack(Material.POPPED_CHORUS_FRUIT, "{#33ccf3}64k-ME存储组件"));
+            new AdvancedCustomItemStack(Material.POPPED_CHORUS_FRUIT, "{#33ccf3}64k-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_256K = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_256K", new AdvancedCustomItemStack(Material.GRAY_DYE, "{#33aaf7}256k-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_256K", new AdvancedCustomItemStack(Material.GRAY_DYE, "{#33aaf7}256k-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_1M = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_1M", new AdvancedCustomItemStack(Material.ENDER_PEARL, "{#3388fb}1m-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_1M", new AdvancedCustomItemStack(Material.ENDER_PEARL, "{#3388fb}1m-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_4M = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_4M", new AdvancedCustomItemStack(Material.ENDER_EYE, "{#3366ff}4m-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_4M", new AdvancedCustomItemStack(Material.ENDER_EYE, "{#3366ff}4m-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_16M = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_16M", new AdvancedCustomItemStack(Material.GUNPOWDER, "{#3388fb}16m-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_16M", new AdvancedCustomItemStack(Material.GUNPOWDER, "{#3388fb}16m-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_64M = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_64M", new AdvancedCustomItemStack(Material.BLAZE_POWDER, "{#3366ff}64m-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_64M", new AdvancedCustomItemStack(Material.BLAZE_POWDER, "{#3366ff}64m-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_256M = new SlimefunItemStack(
             "ME_ITEM_STORAGE_COMPONENT_256M",
-            new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}256m-ME存储组件"));
+            new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}256m-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_1G = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_1G", new AdvancedCustomItemStack(Material.FIRE_CHARGE, "{#33aaf7}1g-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_1G", new AdvancedCustomItemStack(Material.FIRE_CHARGE, "{#33aaf7}1g-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_4G = new SlimefunItemStack(
             "ME_ITEM_STORAGE_COMPONENT_4G",
-            new AdvancedCustomItemStack(Material.POPPED_CHORUS_FRUIT, "{#33ccf3}4g-ME存储组件"));
+            new AdvancedCustomItemStack(Material.POPPED_CHORUS_FRUIT, "{#33ccf3}4g-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_16G = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_16G", new AdvancedCustomItemStack(Material.GRAY_DYE, "{#33aaf7}16g-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_16G", new AdvancedCustomItemStack(Material.GRAY_DYE, "{#33aaf7}16g-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_64G = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_64G", new AdvancedCustomItemStack(Material.ENDER_PEARL, "{#3388fb}64g-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_64G", new AdvancedCustomItemStack(Material.ENDER_PEARL, "{#3388fb}64g-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_256G = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_256G", new AdvancedCustomItemStack(Material.ENDER_EYE, "{#3366ff}256g-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_256G", new AdvancedCustomItemStack(Material.ENDER_EYE, "{#3366ff}256g-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_1T = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_1T", new AdvancedCustomItemStack(Material.GUNPOWDER, "{#3388fb}1t-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_1T", new AdvancedCustomItemStack(Material.GUNPOWDER, "{#3388fb}1t-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_4T = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_4T", new AdvancedCustomItemStack(Material.BLAZE_POWDER, "{#3366ff}4t-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_4T", new AdvancedCustomItemStack(Material.BLAZE_POWDER, "{#3366ff}4t-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_16T = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_16T", new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}16t-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_16T", new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}16t-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_64T = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_64T", new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}64t-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_64T", new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}64t-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_256T = new SlimefunItemStack(
             "ME_ITEM_STORAGE_COMPONENT_256T",
-            new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}256t-ME存储组件"));
+            new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}256t-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_1P = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_COMPONENT_1P", new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}1p-ME存储组件"));
+            "ME_ITEM_STORAGE_COMPONENT_1P", new AdvancedCustomItemStack(Material.NETHER_STAR, "{#33aaf7}1p-ME存儲組件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_COMPONENT_INFINITY = new SlimefunItemStack(
             "ME_ITEM_STORAGE_COMPONENT_INFINITY",
-            new AdvancedCustomItemStack(Material.NETHERITE_BLOCK, "&c无&6尽&eME&a存&9储&c组&6件"));
+            new AdvancedCustomItemStack(Material.NETHERITE_BLOCK, "&c無&6盡&eME&a存&9儲&c組&6件"));
 
     // CELL
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_1K = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_1K", new AdvancedCustomItemStack(Material.MUSIC_DISC_13, "{#3366ff}1k-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_1K", new AdvancedCustomItemStack(Material.MUSIC_DISC_13, "{#3366ff}1k-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_4K = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_4K", new AdvancedCustomItemStack(Material.MUSIC_DISC_CAT, "{#3388fb}4k-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_4K", new AdvancedCustomItemStack(Material.MUSIC_DISC_CAT, "{#3388fb}4k-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_16K = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_16K", new AdvancedCustomItemStack(Material.MUSIC_DISC_BLOCKS, "{#33aaf7}16k-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_16K", new AdvancedCustomItemStack(Material.MUSIC_DISC_BLOCKS, "{#33aaf7}16k-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_64K = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_64K", new AdvancedCustomItemStack(Material.MUSIC_DISC_CHIRP, "{#33ccf3}64k-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_64K", new AdvancedCustomItemStack(Material.MUSIC_DISC_CHIRP, "{#33ccf3}64k-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_256K = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_256K", new AdvancedCustomItemStack(Material.MUSIC_DISC_FAR, "{#33aaf7}256k-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_256K", new AdvancedCustomItemStack(Material.MUSIC_DISC_FAR, "{#33aaf7}256k-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_1M = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_1M", new AdvancedCustomItemStack(Material.MUSIC_DISC_MALL, "{#3388fb}1m-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_1M", new AdvancedCustomItemStack(Material.MUSIC_DISC_MALL, "{#3388fb}1m-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_4M = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_4M", new AdvancedCustomItemStack(Material.MUSIC_DISC_RELIC, "{#3366ff}4m-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_4M", new AdvancedCustomItemStack(Material.MUSIC_DISC_RELIC, "{#3366ff}4m-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_16M = new SlimefunItemStack(
             "ME_ITEM_STORAGE_CELL_16M",
-            new AdvancedCustomItemStack(Material.MUSIC_DISC_OTHERSIDE, "{#3388fb}16m-ME存储元件"));
+            new AdvancedCustomItemStack(Material.MUSIC_DISC_OTHERSIDE, "{#3388fb}16m-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_64M = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_64M", new AdvancedCustomItemStack(Material.MUSIC_DISC_13, "{#3366ff}64m-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_64M", new AdvancedCustomItemStack(Material.MUSIC_DISC_13, "{#3366ff}64m-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_256M = new SlimefunItemStack(
             "ME_ITEM_STORAGE_CELL_256M",
-            new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}256m-ME存储元件"));
+            new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}256m-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_1G = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_1G", new AdvancedCustomItemStack(Material.MUSIC_DISC_BLOCKS, "{#33aaf7}1g-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_1G", new AdvancedCustomItemStack(Material.MUSIC_DISC_BLOCKS, "{#33aaf7}1g-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_4G = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_4G", new AdvancedCustomItemStack(Material.MUSIC_DISC_CHIRP, "{#33ccf3}4g-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_4G", new AdvancedCustomItemStack(Material.MUSIC_DISC_CHIRP, "{#33ccf3}4g-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_16G = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_16G", new AdvancedCustomItemStack(Material.MUSIC_DISC_FAR, "{#33aaf7}16g-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_16G", new AdvancedCustomItemStack(Material.MUSIC_DISC_FAR, "{#33aaf7}16g-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_64G = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_64G", new AdvancedCustomItemStack(Material.MUSIC_DISC_MALL, "{#3388fb}64g-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_64G", new AdvancedCustomItemStack(Material.MUSIC_DISC_MALL, "{#3388fb}64g-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_256G = new SlimefunItemStack(
             "ME_ITEM_STORAGE_CELL_256G",
-            new AdvancedCustomItemStack(Material.MUSIC_DISC_RELIC, "{#3366ff}256g-ME存储元件"));
+            new AdvancedCustomItemStack(Material.MUSIC_DISC_RELIC, "{#3366ff}256g-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_1T = new SlimefunItemStack(
             "ME_ITEM_STORAGE_CELL_1T",
-            new AdvancedCustomItemStack(Material.MUSIC_DISC_OTHERSIDE, "{#3388fb}1t-ME存储元件"));
+            new AdvancedCustomItemStack(Material.MUSIC_DISC_OTHERSIDE, "{#3388fb}1t-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_4T = new SlimefunItemStack(
             "ME_ITEM_STORAGE_CELL_4T",
-            new AdvancedCustomItemStack(Material.MUSIC_DISC_OTHERSIDE, "{#3366ff}4t-ME存储元件"));
+            new AdvancedCustomItemStack(Material.MUSIC_DISC_OTHERSIDE, "{#3366ff}4t-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_16T = new SlimefunItemStack(
             "ME_ITEM_STORAGE_CELL_16T",
-            new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}16t-ME存储元件"));
+            new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}16t-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_64T = new SlimefunItemStack(
             "ME_ITEM_STORAGE_CELL_64T",
-            new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}64t-ME存储元件"));
+            new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}64t-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_256T = new SlimefunItemStack(
             "ME_ITEM_STORAGE_CELL_256T",
-            new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}256t-ME存储元件"));
+            new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}256t-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_1P = new SlimefunItemStack(
-            "ME_ITEM_STORAGE_CELL_1P", new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}1p-ME存储元件"));
+            "ME_ITEM_STORAGE_CELL_1P", new AdvancedCustomItemStack(Material.MUSIC_DISC_PIGSTEP, "{#33aaf7}1p-ME存儲元件"));
     public static final SlimefunItemStack ME_ITEM_STORAGE_CELL_INFINITY = new SlimefunItemStack(
             "ME_ITEM_STORAGE_CELL_INFINITY",
-            new AdvancedCustomItemStack(Material.MUSIC_DISC_5, "&c无&6尽&eME&a存&9储&c元&6件"));
+            new AdvancedCustomItemStack(Material.MUSIC_DISC_5, "&c無&6盡&eME&a存&9儲&c元&6件"));
     public static final SlimefunItemStack ME_CREATIVE_ITEM_STORAGE_CELL = new SlimefunItemStack(
             "ME_CREATIVE_ITEM_STORAGE_CELL",
             new AdvancedCustomItemStack(
-                    Material.MUSIC_DISC_PIGSTEP, "{#3366ff>}创造存储元件{#33ccf3<}", "", "&c&l可以从中拿取任意物品"));
+                    Material.MUSIC_DISC_PIGSTEP, "{#3366ff>}創造存儲元件{#33ccf3<}", "", "&c&l可以從中拿取任意物品"));
     public static final SlimefunItemStack FORMATION_CORE =
             new SlimefunItemStack("FORMATION_CORE", new AdvancedCustomItemStack(Material.GOLD_NUGGET, "{#33ccf3}成型核心"));
     public static final SlimefunItemStack ANNIHILATION_CORE = new SlimefunItemStack(
-            "ANNIHILATION_CORE", new AdvancedCustomItemStack(Material.IRON_NUGGET, "{#33ccf3}破坏核心"));
+            "ANNIHILATION_CORE", new AdvancedCustomItemStack(Material.IRON_NUGGET, "{#33ccf3}破壞核心"));
     // CARD
     public static final SlimefunItemStack BASIC_CARD = new SlimefunItemStack(
             "BASIC_CARD",
@@ -594,14 +594,14 @@ public class SlimeAEItems {
                     Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                             ? Material.MINER_POTTERY_SHERD
                             : Material.PAPER,
-                    "{#33ccf3}基础卡"));
+                    "{#33ccf3}基礎卡"));
     public static final SlimefunItemStack ADVANCED_CARD = new SlimefunItemStack(
             "ADVANCED_CARD",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                             ? Material.BLADE_POTTERY_SHERD
                             : Material.PAPER,
-                    "{#33ccf3}高级卡"));
+                    "{#33ccf3}高級卡"));
     public static final SlimefunItemStack ACCELERATION_CARD = new SlimefunItemStack(
             "ACCELERATION_CARD",
             new AdvancedCustomItemStack(
@@ -616,7 +616,7 @@ public class SlimeAEItems {
                             Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                                     ? Material.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE
                                     : Material.SHULKER_SHELL,
-                            "{#33aaf7}高级加速卡")
+                            "{#33aaf7}高級加速卡")
                     .addFlags(ItemFlag.values()));
     public static final SlimefunItemStack ULTIMATE_ACCELERATION_CARD = new SlimefunItemStack(
             "ULTIMATE_ACCELERATION_CARD",
@@ -624,7 +624,7 @@ public class SlimeAEItems {
                             Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                                     ? Material.VEX_ARMOR_TRIM_SMITHING_TEMPLATE
                                     : Material.SHULKER_SHELL,
-                            "{#3388fb}终极加速卡")
+                            "{#3388fb}終極加速卡")
                     .addFlags(ItemFlag.values()));
     public static final SlimefunItemStack CRAFTING_CARD = new SlimefunItemStack(
             "CRAFTING_CARD",
@@ -640,7 +640,7 @@ public class SlimeAEItems {
                             Version.getCurrent().isEqualOrHigher(Version.v1_20_R1)
                                     ? Material.RIB_ARMOR_TRIM_SMITHING_TEMPLATE
                                     : Material.SHULKER_SHELL,
-                            "&c红石卡")
+                            "&c紅石卡")
                     .addFlags(ItemFlag.values()));
     //    public static final SlimefunItemStack CAPACITY_CARD = new SlimefunItemStack(
     //            "CAPACITY_CARD",
@@ -655,55 +655,55 @@ public class SlimeAEItems {
     public static final SlimefunItemStack BLANK_PATTERN = new SlimefunItemStack(
             "BLANK_PATTERN",
             new AdvancedCustomItemStack(
-                    Material.PAPER, "{#33ccf3}空白样板", "", "{#3366ff>}在ME样板终端中用它制造编码样板 用于自动合成{#33ccf3<}"));
+                    Material.PAPER, "{#33ccf3}空白樣板", "", "{#3366ff>}在ME樣板終端中用它製造編碼樣板 用於自動合成{#33ccf3<}"));
     public static final SlimefunItemStack ENCODED_PATTERN = new SlimefunItemStack(
             "ENCODED_PATTERN",
             new AdvancedCustomItemStack(
                     Version.getCurrent().isEqualOrHigher(Version.v1_20_R1) ? Material.PRISMARINE_SHARD : Material.PAPER,
-                    "{#33ccf3}编码样板"));
+                    "{#33ccf3}編碼樣板"));
 
     // TOOLS
     public static final SlimefunItemStack MEMORY_CARD = new SlimefunItemStack(
             "MEMORY_CARD",
-            new AdvancedCustomItemStack(Material.PAPER, "&e内存卡", "", "&e复制ME设备的设置", "", "&eShift右键 复制设置", "&e右键 应用设置"));
+            new AdvancedCustomItemStack(Material.PAPER, "&e內存卡", "", "&e複製ME設備的設置", "", "&eShift右鍵 複製設置", "&e右鍵 應用設置"));
     public static final SlimefunItemStack CARD_REPLICATOR = new SlimefunItemStack(
             "CARD_REPLICATOR",
             new AdvancedCustomItemStack(
-                    Material.PAPER, "&e升级卡复制器", "", "&e复制ME设备的升级卡设置", "", "&eShift右键 复制设置", "&e右键 应用设置"));
+                    Material.PAPER, "&e升級卡複製器", "", "&e複製ME設備的升級卡設置", "", "&eShift右鍵 複製設置", "&e右鍵 應用設置"));
     public static final SlimefunItemStack CARD_INSERTER = new SlimefunItemStack(
             "CARD_INSERTER",
-            new AdvancedCustomItemStack(Material.DISPENSER, "&e塞卡器", "", "&e自动/手动为AE内机器插入升级卡", "&e支持从AE网络读取卡"));
+            new AdvancedCustomItemStack(Material.DISPENSER, "&e塞卡器", "", "&e自動/手動為AE內機器插入升級卡", "&e支持從AE網絡讀取卡"));
     public static final SlimefunItemStack WIRELESS_TERMINAL = new SlimefunItemStack(
             "WIRELESS_TERMINAL",
-            new AdvancedCustomItemStack(Material.ITEM_FRAME, "{#Sky_Blue}无线终端", "", "&e便捷的访问AE网络", "&e需要使用ME安全终端进行绑定"));
+            new AdvancedCustomItemStack(Material.ITEM_FRAME, "{#Sky_Blue}無線終端", "", "&e便捷的訪問AE網絡", "&e需要使用ME安全終端進行綁定"));
     public static final SlimefunItemStack CERTUS_QUARTZ_WRENCH = new SlimefunItemStack(
             "CERTUS_QUARTZ_WRENCH",
-            new AdvancedCustomItemStack(Material.DIAMOND_HOE, "{#Zumthor}赛特斯石英扳手", "", "&e右键可将大部分AE设备拆卸为掉落物形式"));
+            new AdvancedCustomItemStack(Material.DIAMOND_HOE, "{#Zumthor}賽特斯石英扳手", "", "&e右鍵可將大部分AE設備拆卸為掉落物形式"));
     public static final SlimefunItemStack QUARTZ_WRENCH = new SlimefunItemStack(
             "QUARTZ_WRENCH",
-            new AdvancedCustomItemStack(Material.IRON_HOE, "&f下界石英扳手", "", "&e手持扳手右键可将大部分AE设备拆卸为掉落物形式"));
+            new AdvancedCustomItemStack(Material.IRON_HOE, "&f下界石英扳手", "", "&e手持扳手右鍵可將大部分AE設備拆卸為掉落物形式"));
     public static final SlimefunItemStack NETWORK_TOOL = new SlimefunItemStack(
             "NETWORK_TOOL",
             new AdvancedCustomItemStack(
                     Material.NETHERITE_HOE,
-                    "{#Fuchsia_Pink}网络工具",
+                    "{#Fuchsia_Pink}網絡工具",
                     "",
-                    "&e右键可查看整个AE网络的各个网络元件",
-                    "&eShift右键可将大部分AE设备拆卸为掉落物形式"));
+                    "&e右鍵可查看整個AE網絡的各個網絡元件",
+                    "&eShift右鍵可將大部分AE設備拆卸為掉落物形式"));
     public static final SlimefunItemStack AE_TERMINAL_TOPPER = new SlimefunItemStack(
             "AE_TERMINAL_TOPPER",
-            new AdvancedCustomItemStack(Material.ENDER_EYE, "&e置顶器", "", "&2&l用于在终端中置顶物品", "&6用法: 在终端中拿起此物品，在显示物品上点击"));
+            new AdvancedCustomItemStack(Material.ENDER_EYE, "&e置頂器", "", "&2&l用於在終端中置頂物品", "&6用法: 在終端中拿起此物品，在顯示物品上點擊"));
     public static final SlimefunItemStack ENTROPY_MANIPULATOR = new SlimefunItemStack(
             "ENTROPY_MANIPULATOR",
             new AdvancedCustomItemStack(
                     Material.IRON_HOE,
-                    "&6熵变机械臂",
+                    "&6熵變機械臂",
                     "",
-                    "{#3366ff>}充满电可处理125个方块{#33ccf3<}",
+                    "{#3366ff>}充滿電可處理125個方塊{#33ccf3<}",
                     "",
-                    "&a右键 &7- {#3366ff>}产生高温效应{#33ccf3<}",
-                    "&aShift+右键 &7- {#3366ff>}产生低温效应{#33ccf3<}",
-                    "&c攻击命中 &7- {#3366ff>}点燃目标生物{#3366ff<}",
+                    "&a右鍵 &7- {#3366ff>}產生高温效應{#33ccf3<}",
+                    "&aShift+右鍵 &7- {#3366ff>}產生低温效應{#33ccf3<}",
+                    "&c攻擊命中 &7- {#3366ff>}點燃目標生物{#3366ff<}",
                     "",
                     "&c&o&8\u21E8 &e\u26A1 &70 / 200000 J"));
 
@@ -713,18 +713,18 @@ public class SlimeAEItems {
                     Material.BLAZE_ROD,
                     "{#33ccf3}&l充能法杖",
                     "",
-                    "{#3366ff>}⚡ 储能容量: &b8000J{#33aaf7<}",
-                    "{#33aaf7>}❖ 单次消耗: &c300J{#3388ff<}",
+                    "{#3366ff>}⚡ 儲能容量: &b8000J{#33aaf7<}",
+                    "{#33aaf7>}❖ 單次消耗: &c300J{#3388ff<}",
                     "",
-                    "{#ffd700>}⚔ 攻击属性:{#ffa500<}",
-                    "&8➥ {#ff6b6b}3.5❤ &7真实伤害 &8(无视防御)",
-                    "&8➥ {#4ecdc4}10格穿透射线",
-                    "&8➥ {#a855f7}击退",
+                    "{#ffd700>}⚔ 攻擊屬性:{#ffa500<}",
+                    "&8➥ {#ff6b6b}3.5❤ &7真實傷害 &8(無視防禦)",
+                    "&8➥ {#4ecdc4}10格穿透射線",
+                    "&8➥ {#a855f7}擊退",
                     "",
                     "{#00cec9>}✦ 使用方式:{#0984e3<}",
-                    "&8➥ {#dfe6e9}右键发射能量束",
+                    "&8➥ {#dfe6e9}右鍵發射能量束",
                     "&8➥ {#fd79a8}命中生成粒子",
-                    "&8➥ {#ff7675}电力消耗提示",
+                    "&8➥ {#ff7675}電力消耗提示",
                     "",
                     "&c&o&8\u21E8 &e\u26A1 &70 / 8000 J"));
 
@@ -762,7 +762,7 @@ public class SlimeAEItems {
                 })
                 .register(plugin);
         new MEUnit(SlimeAEItemGroups.MACHINE, ME_UNIT, RecipeType.NULL, new ItemStack[] {
-                    null, null, null, new AdvancedCustomItemStack(Material.BARRIER, "&c&l调试物品")
+                    null, null, null, new AdvancedCustomItemStack(Material.BARRIER, "&c&l調試物品")
                 })
                 .register(plugin);
         new MEInterface(SlimeAEItemGroups.MACHINE, ME_INTERFACE, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[] {

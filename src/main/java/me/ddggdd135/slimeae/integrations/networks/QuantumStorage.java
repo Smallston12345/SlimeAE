@@ -91,7 +91,7 @@ public class QuantumStorage implements IStorage {
                 int batch = (int) Math.min(remaining, Integer.MAX_VALUE);
                 int leftover = quantumCache.increaseAmount(batch);
                 remaining = remaining - batch + leftover;
-                // 如果有放不下的，说明已满，停止推入
+                // 如果有放不下的，説明已滿，停止推入
                 if (leftover > 0) {
                     break;
                 }

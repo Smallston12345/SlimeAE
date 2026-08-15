@@ -99,7 +99,7 @@ public class MaterialReskinMachine extends SlimefunItem implements InventoryBloc
                             inv.setItem(slot, cursor.clone());
                             player.setItemOnCursor(null);
                         } else {
-                            player.sendMessage(ChatColor.RED + "该物品不是有效的SlimeAE方块物品！");
+                            player.sendMessage(ChatColor.RED + "該物品不是有效的SlimeAE方塊物品！");
                         }
                     }
                 } else {
@@ -134,7 +134,7 @@ public class MaterialReskinMachine extends SlimefunItem implements InventoryBloc
                             inv.setItem(slot, cursor.clone());
                             player.setItemOnCursor(null);
                         } else {
-                            player.sendMessage(ChatColor.RED + "该物品不是有效的材质方块！");
+                            player.sendMessage(ChatColor.RED + "該物品不是有效的材質方塊！");
                         }
                     }
                 } else {
@@ -223,23 +223,23 @@ public class MaterialReskinMachine extends SlimefunItem implements InventoryBloc
         ItemStack skinItem = menu.getItemInSlot(SKIN_SLOT);
 
         if (targetItem == null || targetItem.getType().isAir()) {
-            player.sendMessage(ChatColor.RED + "请放入需要转换外观的SlimeAE方块物品！");
+            player.sendMessage(ChatColor.RED + "請放入需要轉換外觀的SlimeAE方塊物品！");
             return;
         }
         if (skinItem == null || skinItem.getType().isAir()) {
-            player.sendMessage(ChatColor.RED + "请放入材质方块作为外观源！");
+            player.sendMessage(ChatColor.RED + "請放入材質方塊作為外觀源！");
             return;
         }
 
         SlimefunItem sfItem = SlimefunItem.getByItem(targetItem);
         if (sfItem == null || !MaterialValidator.isValidTarget(sfItem.getId())) {
-            player.sendMessage(ChatColor.RED + "该物品不支持材质转换！");
+            player.sendMessage(ChatColor.RED + "該物品不支持材質轉換！");
             return;
         }
 
         String[] skinInfo = ReskinApplier.extractSkinInfo(skinItem);
         if (skinInfo == null) {
-            player.sendMessage(ChatColor.RED + "无法从该物品提取材质信息！");
+            player.sendMessage(ChatColor.RED + "無法從該物品提取材質信息！");
             return;
         }
 
@@ -247,26 +247,26 @@ public class MaterialReskinMachine extends SlimefunItem implements InventoryBloc
 
         updatePreview(menu);
 
-        player.sendMessage(ChatColor.GREEN + "材质转换成功！取出物品后放置即可看到新外观。");
+        player.sendMessage(ChatColor.GREEN + "材質轉換成功！取出物品後放置即可看到新外觀。");
     }
 
     private void onResetClick(@Nonnull BlockMenu menu, @Nonnull Player player) {
         ItemStack targetItem = menu.getItemInSlot(TARGET_SLOT);
 
         if (targetItem == null || targetItem.getType().isAir()) {
-            player.sendMessage(ChatColor.RED + "请放入需要重置外观的物品！");
+            player.sendMessage(ChatColor.RED + "請放入需要重置外觀的物品！");
             return;
         }
 
         if (!ReskinDataManager.hasReskinData(targetItem)) {
-            player.sendMessage(ChatColor.RED + "该物品没有自定义外观数据！");
+            player.sendMessage(ChatColor.RED + "該物品沒有自定義外觀數據！");
             return;
         }
 
         ReskinDataManager.removeReskinData(targetItem);
         updatePreview(menu);
 
-        player.sendMessage(ChatColor.GREEN + "材质已重置为默认外观。");
+        player.sendMessage(ChatColor.GREEN + "材質已重置為默認外觀。");
     }
 
     private void updatePreview(@Nonnull BlockMenu menu) {
@@ -355,7 +355,7 @@ public class MaterialReskinMachine extends SlimefunItem implements InventoryBloc
             java.util.List<String> lore =
                     meta.getLore() != null ? new java.util.ArrayList<>(meta.getLore()) : new java.util.ArrayList<>();
             lore.add("");
-            lore.add(ChatColor.YELLOW + "预览物品");
+            lore.add(ChatColor.YELLOW + "預覽物品");
             meta.setLore(lore);
             item.setItemMeta(meta);
         }
@@ -365,14 +365,14 @@ public class MaterialReskinMachine extends SlimefunItem implements InventoryBloc
         ItemStack item = new ItemStack(Material.BOOK);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.YELLOW + "ME材质转换机");
+            meta.setDisplayName(ChatColor.YELLOW + "ME材質轉換機");
             meta.setLore(java.util.List.of(
                     "",
-                    ChatColor.GRAY + "左侧放入SlimeAE机器",
-                    ChatColor.GRAY + "右侧放入材质方块或头颅",
-                    ChatColor.GRAY + "点击确认按钮进行转换",
+                    ChatColor.GRAY + "左側放入SlimeAE機器",
+                    ChatColor.GRAY + "右側放入材質方塊或頭顱",
+                    ChatColor.GRAY + "點擊確認按鈕進行轉換",
                     "",
-                    ChatColor.GRAY + "转换后的物品放置后会显示新外观"));
+                    ChatColor.GRAY + "轉換後的物品放置後會顯示新外觀"));
             item.setItemMeta(meta);
         }
         return item;
@@ -392,8 +392,8 @@ public class MaterialReskinMachine extends SlimefunItem implements InventoryBloc
         ItemStack item = new ItemStack(Material.LIME_STAINED_GLASS_PANE);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.GREEN + "" + ChatColor.BOLD + "确认转换");
-            meta.setLore(java.util.List.of("", ChatColor.GRAY + "点击将材质应用到目标物品"));
+            meta.setDisplayName(ChatColor.GREEN + "" + ChatColor.BOLD + "確認轉換");
+            meta.setLore(java.util.List.of("", ChatColor.GRAY + "點擊將材質應用到目標物品"));
             item.setItemMeta(meta);
         }
         return item;
@@ -403,8 +403,8 @@ public class MaterialReskinMachine extends SlimefunItem implements InventoryBloc
         ItemStack item = new ItemStack(Material.RED_STAINED_GLASS_PANE);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.RED + "" + ChatColor.BOLD + "重置外观");
-            meta.setLore(java.util.List.of("", ChatColor.GRAY + "点击清除目标物品的自定义外观"));
+            meta.setDisplayName(ChatColor.RED + "" + ChatColor.BOLD + "重置外觀");
+            meta.setLore(java.util.List.of("", ChatColor.GRAY + "點擊清除目標物品的自定義外觀"));
             item.setItemMeta(meta);
         }
         return item;
@@ -414,8 +414,8 @@ public class MaterialReskinMachine extends SlimefunItem implements InventoryBloc
         ItemStack item = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.GRAY + "预览");
-            meta.setLore(java.util.List.of("", ChatColor.GRAY + "放入物品后显示转换效果"));
+            meta.setDisplayName(ChatColor.GRAY + "預覽");
+            meta.setLore(java.util.List.of("", ChatColor.GRAY + "放入物品後顯示轉換效果"));
             item.setItemMeta(meta);
         }
         return item;

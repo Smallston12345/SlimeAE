@@ -18,8 +18,8 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * ME存储总线类
- * 用于连接外部存储设备到ME网络
+ * ME存儲總線類
+ * 用於連接外部存儲設備到ME網絡
  */
 public class MEStorageBus extends MEBus implements IMEStorageObject {
     @Override
@@ -28,11 +28,11 @@ public class MEStorageBus extends MEBus implements IMEStorageObject {
     }
 
     /**
-     * 构造一个新的ME存储总线
+     * 構造一個新的ME存儲總線
      *
-     * @param itemGroup 物品所属的组
+     * @param itemGroup 物品所屬的組
      * @param item 物品堆
-     * @param recipeType 合成配方类型
+     * @param recipeType 合成配方類型
      * @param recipe 合成配方
      */
     public MEStorageBus(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
@@ -43,9 +43,9 @@ public class MEStorageBus extends MEBus implements IMEStorageObject {
     public void onNetworkUpdate(Block block, NetworkInfo networkInfo) {}
 
     /**
-     * 获取输入槽位
+     * 獲取輸入槽位
      *
-     * @return 输入槽位数组
+     * @return 輸入槽位數組
      */
     @Override
     public int[] getInputSlots() {
@@ -53,9 +53,9 @@ public class MEStorageBus extends MEBus implements IMEStorageObject {
     }
 
     /**
-     * 获取输出槽位
+     * 獲取輸出槽位
      *
-     * @return 输出槽位数组
+     * @return 輸出槽位數組
      */
     @Override
     public int[] getOutputSlots() {
@@ -63,10 +63,10 @@ public class MEStorageBus extends MEBus implements IMEStorageObject {
     }
 
     /**
-     * 获取连接的外部存储
+     * 獲取連接的外部存儲
      *
-     * @param block 方块
-     * @return 外部存储接口，如果无法获取则返回null
+     * @param block 方塊
+     * @return 外部存儲接口，如果無法獲取則返回null
      */
     @Override
     @Nullable public IStorage getStorage(Block block) {

@@ -22,7 +22,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Range;
 
 /*
- * 感谢大香蕉的代码 :)))
+ * 感謝大香蕉的代碼 :)))
  */
 public interface IRecipeCompletableWithGuide {
     default void addJEGRecipeButton(@Nonnull BlockMenu blockMenu, @Range(from = 0, to = 53) int slot) {

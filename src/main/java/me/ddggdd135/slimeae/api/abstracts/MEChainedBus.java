@@ -155,7 +155,7 @@ public abstract class MEChainedBus extends MEBus {
             50,
             51,
             52,
-            53 // 移除45,46,47用于卡槽
+            53 // 移除45,46,47用於卡槽
         };
     }
 

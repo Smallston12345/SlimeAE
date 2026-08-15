@@ -39,10 +39,10 @@ public class NetworkInfo implements IDisposable {
     private volatile StorageCollection storage = new StorageCollection();
     private volatile IStorage storageNoNetworks = new StorageCollection();
     private final ConcurrentHashSet<AutoCraftingTask> autoCraftingTasks = new ConcurrentHashSet<>();
-    private final AEMenu autoCraftingMenu = new AEMenu("&e自动合成任务");
+    private final AEMenu autoCraftingMenu = new AEMenu("&e自動合成任務");
     private final ItemStorage tempStorage = new ItemStorage();
 
-    // === F9: 配方缓存 ===
+    // === F9: 配方緩存 ===
     private volatile Set<CraftingRecipe> cachedRecipes = null;
 
     private volatile Map<ItemKey, CraftingRecipe> outputIndex = new ConcurrentHashMap<>();
@@ -87,7 +87,7 @@ public class NetworkInfo implements IDisposable {
         return maxParallelism;
     }
 
-    // 重载配置
+    // 重載配置
     public static void reloadConfig() {
         maxCraftingSessions = SlimeAEPlugin.getInstance().getConfig().getInt("auto-crafting.max-tasks", 32);
         maxCraftingAmount = SlimeAEPlugin.getInstance().getConfig().getInt("auto-crafting.max-amount", 100000);
@@ -96,7 +96,7 @@ public class NetworkInfo implements IDisposable {
         maxParallelism = SlimeAEPlugin.getInstance().getConfig().getInt("auto-crafting.parallel.max-parallelism", 16);
     }
 
-    // 静态初始化块,在类加载时加载配置
+    // 靜態初始化塊,在類加載時加載配置
     static {
         reloadConfig();
     }
@@ -273,7 +273,7 @@ public class NetworkInfo implements IDisposable {
 
     @Nonnull
     public Set<CraftingRecipe> getRecipes() {
-        // F9: 使用缓存的配方集合
+        // F9: 使用緩存的配方集合
         Set<CraftingRecipe> cached = cachedRecipes;
         if (cached != null) return cached;
 
@@ -291,16 +291,16 @@ public class NetworkInfo implements IDisposable {
     }
 
     /**
-     * 使配方缓存失效，当 recipeMap 或 craftingHolders 发生变化时调用
+     * 使配方緩存失效，當 recipeMap 或 craftingHolders 發生變化時調用
      */
     public void invalidateRecipeCache() {
         cachedRecipes = null;
     }
 
     /**
-     * 直接设置配方缓存快照。
-     * 用于在 updateAutoCraft() 中原子替换底层数据时，先设置新缓存，
-     * 确保 getRecipes() 在 clear()+putAll() 之间不会返回空集合。
+     * 直接設置配方緩存快照。
+     * 用於在 updateAutoCraft() 中原子替換底層數據時，先設置新緩存，
+     * 確保 getRecipes() 在 clear()+putAll() 之間不會返回空集合。
      */
     public void setRecipeCache(@Nonnull Set<CraftingRecipe> cache) {
         cachedRecipes = cache;
@@ -387,7 +387,7 @@ public class NetworkInfo implements IDisposable {
             List<String> lore = itemStack.getLore();
             if (lore == null) lore = new ArrayList<>();
             lore.add("");
-            lore.add("&e点击查看");
+            lore.add("&e點擊查看");
             itemStack.setLore(CMIChatColor.translate(lore));
 
             autoCraftingMenu.replaceExistingItem(i, itemStack);

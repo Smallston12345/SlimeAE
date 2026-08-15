@@ -19,7 +19,7 @@ public class MigrateCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "手动触发v2到v3数据迁移";
+        return "手動觸發v2到v3數據遷移";
     }
 
     @Override
@@ -32,16 +32,16 @@ public class MigrateCommand extends SubCommand {
     public boolean onCommand(
             @Nonnull CommandSender sender, @Nonnull Command command, @Nonnull String s, @Nonnull String[] args) {
         if (!sender.hasPermission("slimeae.admin")) {
-            sender.sendMessage(CMIChatColor.translate("&c你没有权限使用这个命令"));
+            sender.sendMessage(CMIChatColor.translate("&c你沒有權限使用這個命令"));
             return false;
         }
-        sender.sendMessage(CMIChatColor.translate("&e开始执行v2→v3迁移..."));
+        sender.sendMessage(CMIChatColor.translate("&e開始執行v2→v3遷移..."));
         try {
             SlimeAEPlugin.getV3DatabaseManager().getMigration().migrate();
             SlimeAEPlugin.getV3DatabaseManager().getSchemaManager().markSchemaVersion3();
-            sender.sendMessage(CMIChatColor.translate("&a迁移完成!"));
+            sender.sendMessage(CMIChatColor.translate("&a遷移完成!"));
         } catch (Exception e) {
-            sender.sendMessage(CMIChatColor.translate("&c迁移失败: " + e.getMessage()));
+            sender.sendMessage(CMIChatColor.translate("&c遷移失敗: " + e.getMessage()));
         }
         return true;
     }

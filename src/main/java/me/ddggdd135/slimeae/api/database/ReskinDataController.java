@@ -55,12 +55,12 @@ public class ReskinDataController extends DatabaseController<String> {
         });
 
         if (!diff.isEmpty()) {
-            logger.log(Level.INFO, "正在同步保存 {0} 个皮肤数据...", diff.size());
+            logger.log(Level.INFO, "正在同步保存 {0} 個皮膚數據...", diff.size());
             for (String key : diff) {
                 try {
                     update(key);
                 } catch (Exception e) {
-                    logger.log(Level.WARNING, "无法同步保存皮肤数据 (" + key + "): " + e.getMessage(), e);
+                    logger.log(Level.WARNING, "無法同步保存皮膚數據 (" + key + "): " + e.getMessage(), e);
                 }
             }
         }
@@ -73,7 +73,7 @@ public class ReskinDataController extends DatabaseController<String> {
     }
 
     /**
-     * 从缓存获取 reskin 数据（优先内存，未命中则从 DB 加载）
+     * 從緩存獲取 reskin 數據（優先內存，未命中則從 DB 加載）
      * @return [type, value] 或 null
      */
     @Nullable public String[] getReskinData(@Nonnull Location location) {
@@ -81,7 +81,7 @@ public class ReskinDataController extends DatabaseController<String> {
         String[] cached = cache.get(key);
         if (cached != null) return cached;
 
-        // 从数据库加载
+        // 從數據庫加載
         String[] loaded = loadFromDb(location);
         if (loaded != null) {
             cache.put(key, loaded);
@@ -102,7 +102,7 @@ public class ReskinDataController extends DatabaseController<String> {
     }
 
     /**
-     * 设置 reskin 数据（写入缓存 + 标脏）
+     * 設置 reskin 數據（寫入緩存 + 標髒）
      */
     public void setReskinData(@Nonnull Location location, @Nonnull String type, @Nonnull String value) {
         String key = toKey(location);
@@ -111,7 +111,7 @@ public class ReskinDataController extends DatabaseController<String> {
     }
 
     /**
-     * 移除 reskin 数据
+     * 移除 reskin 數據
      */
     public void removeReskinData(@Nonnull Location location) {
         String key = toKey(location);

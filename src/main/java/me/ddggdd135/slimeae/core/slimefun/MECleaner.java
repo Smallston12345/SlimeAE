@@ -114,18 +114,18 @@ public class MECleaner extends TickingBlock implements IMEObject, InventoryBlock
     public void newInstance(@Nonnull BlockMenu menu, @Nonnull Block block) {
         menu.addMenuClickHandler(getInfoSlot(), (player, i, itemStack, clickAction) -> {
             player.closeInventory();
-            player.sendMessage(ChatColor.YELLOW + "请输入你想要设置的数量");
+            player.sendMessage(ChatColor.YELLOW + "請輸入你想要設置的數量");
             ChatUtils.awaitInput(player, msg -> {
                 try {
                     long amount = Long.parseLong(msg);
                     if (amount <= 0) {
-                        player.sendMessage(CMIChatColor.translate("&c&l请输入大于0的数字"));
+                        player.sendMessage(CMIChatColor.translate("&c&l請輸入大於0的數字"));
                         return;
                     }
 
                     setAmount(block.getLocation(), amount);
                 } catch (NumberFormatException e) {
-                    player.sendMessage(CMIChatColor.translate("&c&l无效的数字"));
+                    player.sendMessage(CMIChatColor.translate("&c&l無效的數字"));
                 }
 
                 updateGUI(block);
@@ -161,9 +161,9 @@ public class MECleaner extends TickingBlock implements IMEObject, InventoryBlock
 
         ItemStack info = new AdvancedCustomItemStack(
                 Material.LIME_STAINED_GLASS_PANE,
-                "&c已设置数量" + getAmount(block.getLocation()),
+                "&c已設置數量" + getAmount(block.getLocation()),
                 "",
-                "&eAE网络中 存储元件中设定物品不会超过这个数量");
+                "&eAE網絡中 存儲元件中設定物品不會超過這個數量");
         blockMenu.replaceExistingItem(getInfoSlot(), info);
     }
 

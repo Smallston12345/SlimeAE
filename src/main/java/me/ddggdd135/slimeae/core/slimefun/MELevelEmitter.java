@@ -108,18 +108,18 @@ public class MELevelEmitter extends TickingBlock implements IMEObject, Inventory
         initSettingSlots(menu);
         menu.addMenuClickHandler(getInfoSlot(), (player, i, itemStack, clickAction) -> {
             player.closeInventory();
-            player.sendMessage(ChatColor.YELLOW + "请输入你想要设置的数量");
+            player.sendMessage(ChatColor.YELLOW + "請輸入你想要設置的數量");
             ChatUtils.awaitInput(player, msg -> {
                 try {
                     long amount = Long.parseLong(msg);
                     if (amount <= 0) {
-                        player.sendMessage(CMIChatColor.translate("&c&l请输入大于0的数字"));
+                        player.sendMessage(CMIChatColor.translate("&c&l請輸入大於0的數字"));
                         return;
                     }
 
                     setAmount(block.getLocation(), amount);
                 } catch (NumberFormatException e) {
-                    player.sendMessage(CMIChatColor.translate("&c&l无效的数字"));
+                    player.sendMessage(CMIChatColor.translate("&c&l無效的數字"));
                 }
 
                 updateGUI(block);
@@ -157,9 +157,9 @@ public class MELevelEmitter extends TickingBlock implements IMEObject, Inventory
 
         ItemStack info = new AdvancedCustomItemStack(
                 Material.LIME_STAINED_GLASS_PANE,
-                "&c已设置数量" + getAmount(block.getLocation()),
+                "&c已設置數量" + getAmount(block.getLocation()),
                 "",
-                "&eAE网络中 设定物品大于这个数量 将发出强度为15的红石信号");
+                "&eAE網絡中 設定物品大於這個數量 將發出強度為15的紅石信號");
         blockMenu.replaceExistingItem(getInfoSlot(), info);
     }
 

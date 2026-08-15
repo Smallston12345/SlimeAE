@@ -20,7 +20,7 @@ public class HelpCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "获取SlimeAE命令帮助";
+        return "獲取SlimeAE命令幫助";
     }
 
     @Override

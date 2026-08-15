@@ -6,9 +6,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nonnull;
 
 /**
- * 拼音转换结果全局缓存
- * 物品名称 → 拼音结果映射是确定性的，可以永久缓存。
- * 在 Minecraft 场景下，物品名称是有限集合，缓存命中率接近 100%。
+ * 拼音轉換結果全局緩存
+ * 物品名稱 → 拼音結果映射是確定性的，可以永久緩存。
+ * 在 Minecraft 場景下，物品名稱是有限集合，緩存命中率接近 100%。
  */
 public final class PinyinCache {
     private static final ConcurrentHashMap<String, String> pinyinFullCache = new ConcurrentHashMap<>(512);
@@ -17,9 +17,9 @@ public final class PinyinCache {
     private PinyinCache() {}
 
     /**
-     * 获取完整拼音（带缓存）
+     * 獲取完整拼音（帶緩存）
      *
-     * @param text 要转换的文本
+     * @param text 要轉換的文本
      * @return 完整拼音字符串
      */
     @Nonnull
@@ -28,9 +28,9 @@ public final class PinyinCache {
     }
 
     /**
-     * 获取拼音首字母（带缓存）
+     * 獲取拼音首字母（帶緩存）
      *
-     * @param text 要转换的文本
+     * @param text 要轉換的文本
      * @return 拼音首字母字符串
      */
     @Nonnull
@@ -40,7 +40,7 @@ public final class PinyinCache {
     }
 
     /**
-     * 清除所有缓存
+     * 清除所有緩存
      */
     public static void clearCache() {
         pinyinFullCache.clear();

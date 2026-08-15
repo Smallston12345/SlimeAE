@@ -89,14 +89,14 @@ public class StorageCollection implements IStorage {
         List<IStorage> tmp = new ArrayList<>(storages);
         List<ObjectIntImmutablePair<IStorage>> sorted = new ArrayList<>(tmp.size());
 
-        // 计算每个 storage 的 tier 并缓存结果
+        // 計算每個 storage 的 tier 並緩存結果
         for (IStorage storage : tmp) {
             int totalTier = storage.getTier(key);
             if (totalTier < 0) continue;
             sorted.add(new ObjectIntImmutablePair<>(storage, totalTier));
         }
 
-        // 根据缓存的 tier 排序
+        // 根據緩存的 tier 排序
         sorted.sort(Comparator.<ObjectIntImmutablePair<IStorage>>comparingInt(ObjectIntImmutablePair::rightInt)
                 .reversed());
 
@@ -128,14 +128,14 @@ public class StorageCollection implements IStorage {
         List<IStorage> tmp = new ArrayList<>(storages);
         List<ObjectIntImmutablePair<IStorage>> sorted = new ArrayList<>(tmp.size());
 
-        // 计算每个 storage 的 tier 并缓存结果
+        // 計算每個 storage 的 tier 並緩存結果
         for (IStorage storage : tmp) {
             int totalTier = storage.getTier(key);
             if (totalTier < 0) continue;
             sorted.add(new ObjectIntImmutablePair<>(storage, totalTier));
         }
 
-        // 根据缓存的 tier 排序
+        // 根據緩存的 tier 排序
         sorted.sort(Comparator.<ObjectIntImmutablePair<IStorage>>comparingInt(ObjectIntImmutablePair::rightInt)
                 .reversed());
 

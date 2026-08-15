@@ -21,12 +21,12 @@ import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * ME单元类，相当于AE版本的原版大箱子
- * 实现了基本的物品存储功能
+ * ME單元類，相當於AE版本的原版大箱子
+ * 實現了基本的物品存儲功能
  */
 public class MEUnit extends SlimefunItem implements IMEStorageObject, InventoryBlock {
     /**
-     * ME单元的所有可用槽位
+     * ME單元的所有可用槽位
      */
     private static final int[] Slots = new int[] {
         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
@@ -34,11 +34,11 @@ public class MEUnit extends SlimefunItem implements IMEStorageObject, InventoryB
     };
 
     /**
-     * 构造一个新的ME单元
+     * 構造一個新的ME單元
      *
-     * @param itemGroup 物品所属的组
+     * @param itemGroup 物品所屬的組
      * @param item 物品堆
-     * @param recipeType 合成配方类型
+     * @param recipeType 合成配方類型
      * @param recipe 合成配方
      */
     public MEUnit(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
@@ -48,18 +48,18 @@ public class MEUnit extends SlimefunItem implements IMEStorageObject, InventoryB
     }
 
     /**
-     * 当网络更新时调用的方法
+     * 當網絡更新時調用的方法
      *
-     * @param block 方块
-     * @param networkInfo 网络信息
+     * @param block 方塊
+     * @param networkInfo 網絡信息
      */
     @Override
     public void onNetworkUpdate(Block block, NetworkInfo networkInfo) {}
 
     /**
-     * 获取方块破坏处理器
+     * 獲取方塊破壞處理器
      *
-     * @return 方块破坏处理器
+     * @return 方塊破壞處理器
      */
     @Nonnull
     private BlockBreakHandler onBlockBreak() {

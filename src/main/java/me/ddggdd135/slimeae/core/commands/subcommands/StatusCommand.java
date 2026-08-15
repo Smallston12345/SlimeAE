@@ -23,7 +23,7 @@ public class StatusCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "查看存储系统状态";
+        return "查看存儲系統狀態";
     }
 
     @Override
@@ -36,49 +36,49 @@ public class StatusCommand extends SubCommand {
     public boolean onCommand(
             @Nonnull CommandSender sender, @Nonnull Command command, @Nonnull String s, @Nonnull String[] args) {
         if (!sender.hasPermission("slimeae.admin")) {
-            sender.sendMessage(CMIChatColor.translate("&c你没有权限使用这个命令"));
+            sender.sendMessage(CMIChatColor.translate("&c你沒有權限使用這個命令"));
             return false;
         }
         V3DatabaseManager mgr = SlimeAEPlugin.getV3DatabaseManager();
-        sender.sendMessage(CMIChatColor.translate("&6========== SlimeAE 存储状态 =========="));
+        sender.sendMessage(CMIChatColor.translate("&6========== SlimeAE 存儲狀態 =========="));
         sender.sendMessage(
-                CMIChatColor.translate("&e后端: &f" + mgr.getStorageConfig().getBackend()));
+                CMIChatColor.translate("&e後端: &f" + mgr.getStorageConfig().getBackend()));
         try (Connection conn = mgr.getConnectionManager().getReadConnection()) {
             try (Statement stmt = conn.createStatement()) {
                 try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM ae_v3_cell_meta")) {
                     if (rs.next()) {
-                        sender.sendMessage(CMIChatColor.translate("&e存储元件总数: &f" + rs.getInt(1)));
+                        sender.sendMessage(CMIChatColor.translate("&e存儲元件總數: &f" + rs.getInt(1)));
                     }
                 }
                 try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM ae_v3_item_templates")) {
                     if (rs.next()) {
-                        sender.sendMessage(CMIChatColor.translate("&e物品模板总数: &f" + rs.getInt(1)));
+                        sender.sendMessage(CMIChatColor.translate("&e物品模板總數: &f" + rs.getInt(1)));
                     }
                 }
                 try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM ae_v3_cell_items")) {
                     if (rs.next()) {
-                        sender.sendMessage(CMIChatColor.translate("&e物品存储行数: &f" + rs.getInt(1)));
+                        sender.sendMessage(CMIChatColor.translate("&e物品存儲行數: &f" + rs.getInt(1)));
                     }
                 }
                 try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM ae_v3_journal WHERE applied = 0")) {
                     if (rs.next()) {
-                        sender.sendMessage(CMIChatColor.translate("&e待处理日志数: &f" + rs.getInt(1)));
+                        sender.sendMessage(CMIChatColor.translate("&e待處理日誌數: &f" + rs.getInt(1)));
                     }
                 }
                 try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM ae_v3_journal_archive")) {
                     if (rs.next()) {
-                        sender.sendMessage(CMIChatColor.translate("&e归档日志行数: &f" + rs.getInt(1)));
+                        sender.sendMessage(CMIChatColor.translate("&e歸檔日誌行數: &f" + rs.getInt(1)));
                     }
                 }
                 try (ResultSet rs = stmt.executeQuery(
                         "SELECT config_value FROM ae_v3_schema_info WHERE config_key = 'schema_version'")) {
                     if (rs.next()) {
-                        sender.sendMessage(CMIChatColor.translate("&e数据库版本: &fv" + rs.getString("config_value")));
+                        sender.sendMessage(CMIChatColor.translate("&e數據庫版本: &fv" + rs.getString("config_value")));
                     }
                 }
             }
         } catch (Exception e) {
-            sender.sendMessage(CMIChatColor.translate("&c获取状态失败: " + e.getMessage()));
+            sender.sendMessage(CMIChatColor.translate("&c獲取狀態失敗: " + e.getMessage()));
         }
         sender.sendMessage(CMIChatColor.translate("&6======================================"));
         return true;

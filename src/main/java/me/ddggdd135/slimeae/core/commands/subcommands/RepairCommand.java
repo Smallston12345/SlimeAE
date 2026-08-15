@@ -20,7 +20,7 @@ public class RepairCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "检测并修复数据库损坏";
+        return "檢測並修復數據庫損壞";
     }
 
     @Override
@@ -33,7 +33,7 @@ public class RepairCommand extends SubCommand {
     public boolean onCommand(
             @Nonnull CommandSender sender, @Nonnull Command command, @Nonnull String s, @Nonnull String[] args) {
         if (!sender.hasPermission("slimeae.admin")) {
-            sender.sendMessage(CMIChatColor.translate("&c你没有权限使用这个命令"));
+            sender.sendMessage(CMIChatColor.translate("&c你沒有權限使用這個命令"));
             return false;
         }
         int level = 4;
@@ -48,7 +48,7 @@ public class RepairCommand extends SubCommand {
                 dryRun = true;
             }
         }
-        sender.sendMessage(CMIChatColor.translate("&e开始修复检查 (level=" + level + ", dry-run=" + dryRun + ")..."));
+        sender.sendMessage(CMIChatColor.translate("&e開始修復檢查 (level=" + level + ", dry-run=" + dryRun + ")..."));
         var mgr = SlimeAEPlugin.getV3DatabaseManager();
         RepairTask task = new RepairTask(
                 mgr.getConnectionManager(), mgr.getSchemaManager().getDDL(), level, dryRun);
@@ -56,7 +56,7 @@ public class RepairCommand extends SubCommand {
         for (String line : report) {
             sender.sendMessage(CMIChatColor.translate("&7" + line));
         }
-        sender.sendMessage(CMIChatColor.translate("&a修复检查完成"));
+        sender.sendMessage(CMIChatColor.translate("&a修復檢查完成"));
         return true;
     }
 

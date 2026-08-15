@@ -78,15 +78,15 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
     private static final int AUTO_COOLDOWN_MAX = 10;
 
     private static final ItemStack MODE_MANUAL =
-            new AdvancedCustomItemStack(Material.REDSTONE_TORCH, "&e手动模式", "", "&7点击执行按钮插入一张卡", "&7点击切换为自动模式");
+            new AdvancedCustomItemStack(Material.REDSTONE_TORCH, "&e手動模式", "", "&7點擊執行按鈕插入一張卡", "&7點擊切換為自動模式");
     private static final ItemStack MODE_AUTO =
-            new AdvancedCustomItemStack(Material.LEVER, "&a自动模式", "", "&7自动补卡至设定数量上限", "&7点击切换为手动模式");
+            new AdvancedCustomItemStack(Material.LEVER, "&a自動模式", "", "&7自動補卡至設定數量上限", "&7點擊切換為手動模式");
     private static final ItemStack TMODE_SINGLE_ITEM =
-            new AdvancedCustomItemStack(Material.COMPASS, "&e目标模式: &f单目标", "", "&7对选中的单个机器塞卡", "&7点击切换为按类型模式");
+            new AdvancedCustomItemStack(Material.COMPASS, "&e目標模式: &f單目標", "", "&7對選中的單個機器塞卡", "&7點擊切換為按類型模式");
     private static final ItemStack TMODE_TYPE_ITEM =
-            new AdvancedCustomItemStack(Material.ENDER_EYE, "&a目标模式: &f按类型", "", "&7对网络中所有同类型机器塞卡", "&7点击切换为单目标模式");
+            new AdvancedCustomItemStack(Material.ENDER_EYE, "&a目標模式: &f按類型", "", "&7對網絡中所有同類型機器塞卡", "&7點擊切換為單目標模式");
     private static final ItemStack NO_TARGET =
-            new AdvancedCustomItemStack(Material.BARRIER, "&c&l无目标", "", "&7左键执行插入 &8| &7右键打开选择界面");
+            new AdvancedCustomItemStack(Material.BARRIER, "&c&l無目標", "", "&7左鍵執行插入 &8| &7右鍵打開選擇界面");
 
     @Override
     public boolean isSynchronized() {
@@ -194,16 +194,16 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
         ItemStack display;
         if (cards.isEmpty()) {
             display =
-                    new AdvancedCustomItemStack(Material.GRAY_STAINED_GLASS_PANE, "&7无可用卡", "", "&7请在左侧放入升级卡或连接到AE网络");
+                    new AdvancedCustomItemStack(Material.GRAY_STAINED_GLASS_PANE, "&7無可用卡", "", "&7請在左側放入升級卡或連接到AE網絡");
         } else {
             int idx = sel % cards.size();
             CardEntry entry = cards.get(idx);
             display = new AdvancedCustomItemStack(
                     entry.template.getType(),
-                    "&e当前选择: &f" + ItemUtils.getItemName(entry.template),
+                    "&e當前選擇: &f" + ItemUtils.getItemName(entry.template),
                     "",
-                    "&7可用数量: " + entry.count,
-                    "&7点击切换下一张卡");
+                    "&7可用數量: " + entry.count,
+                    "&7點擊切換下一張卡");
         }
         menu.replaceExistingItem(SELECT_SLOT, display);
         menu.addMenuClickHandler(SELECT_SLOT, (p, s, item, action) -> {
@@ -216,7 +216,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
     private void initCount(BlockMenu menu, Block block) {
         int count = getInsertCount(block);
         ItemStack display = new AdvancedCustomItemStack(
-                Material.PAPER, "&e卡数量上限: &f" + count, "", "&7配置目标机器中该卡不超过此数量(不会自动取出)", "&7点击切换 (1-3)");
+                Material.PAPER, "&e卡數量上限: &f" + count, "", "&7配置目標機器中該卡不超過此數量(不會自動取出)", "&7點擊切換 (1-3)");
         display.setAmount(count);
         menu.replaceExistingItem(COUNT_SLOT, display);
         menu.addMenuClickHandler(COUNT_SLOT, (p, s, item, action) -> {
@@ -274,7 +274,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
         if (typeId == null || typeId.isEmpty()) {
             menu.replaceExistingItem(
                     TARGET_SLOT,
-                    new AdvancedCustomItemStack(Material.BARRIER, "&c&l未选择类型", "", "&7左键执行插入 &8| &7右键打开类型选择"));
+                    new AdvancedCustomItemStack(Material.BARRIER, "&c&l未選擇類型", "", "&7左鍵執行插入 &8| &7右鍵打開類型選擇"));
         } else {
             SlimefunItem sfItem = SlimefunItem.getById(typeId);
             String name = sfItem != null ? sfItem.getItemName() : typeId;
@@ -290,12 +290,12 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
                     TARGET_SLOT,
                     new AdvancedCustomItemStack(
                             mat,
-                            "&a类型: &f" + CMIChatColor.stripColor(name),
+                            "&a類型: &f" + CMIChatColor.stripColor(name),
                             "",
-                            "&7网络中共 &e" + total + " &7台",
-                            "&7已满(≥" + maxCount + "卡): &e" + fullCount + " &7台",
+                            "&7網絡中共 &e" + total + " &7台",
+                            "&7已滿(≥" + maxCount + "卡): &e" + fullCount + " &7台",
                             "",
-                            "&7左键执行插入 &8| &7右键打开类型选择"));
+                            "&7左鍵執行插入 &8| &7右鍵打開類型選擇"));
         }
     }
 
@@ -318,12 +318,12 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
                 TARGET_SLOT,
                 new AdvancedCustomItemStack(
                         Material.LIME_STAINED_GLASS_PANE,
-                        "&a目标: &f" + CMIChatColor.stripColor(name),
+                        "&a目標: &f" + CMIChatColor.stripColor(name),
                         "",
                         "&7位置: " + locStr,
                         "&7卡槽: " + usedSlots + "/" + totalSlots,
                         "",
-                        "&7左键执行插入 &8| &7右键打开目标选择"));
+                        "&7左鍵執行插入 &8| &7右鍵打開目標選擇"));
     }
 
     private void openTargetSelectionGui(Player player, Block block, int page, int filterCardCount) {
@@ -347,7 +347,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
         int maxPage = Math.max(0, (int) Math.ceil(totalItems / (double) slotsPerPage) - 1);
         int safePage = Math.min(Math.max(page, 0), maxPage);
 
-        AEMenu menu = new AEMenu("&e选择目标机器");
+        AEMenu menu = new AEMenu("&e選擇目標機器");
         menu.setSize(54);
         for (int i = 0; i < 54; i++) {
             menu.replaceExistingItem(i, null);
@@ -356,7 +356,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
         if (safePage > 0) {
             menu.replaceExistingItem(
-                    TARGET_PREV_SLOT, new AdvancedCustomItemStack(Material.RED_STAINED_GLASS_PANE, "&c上一页"));
+                    TARGET_PREV_SLOT, new AdvancedCustomItemStack(Material.RED_STAINED_GLASS_PANE, "&c上一頁"));
             menu.addMenuClickHandler(TARGET_PREV_SLOT, (p, s, item, action) -> {
                 openTargetSelectionGui(p, block, safePage - 1, filterCardCount);
                 return false;
@@ -368,7 +368,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
         if (safePage < maxPage) {
             menu.replaceExistingItem(
-                    TARGET_NEXT_SLOT, new AdvancedCustomItemStack(Material.LIME_STAINED_GLASS_PANE, "&a下一页"));
+                    TARGET_NEXT_SLOT, new AdvancedCustomItemStack(Material.LIME_STAINED_GLASS_PANE, "&a下一頁"));
             menu.addMenuClickHandler(TARGET_NEXT_SLOT, (p, s, item, action) -> {
                 openTargetSelectionGui(p, block, safePage + 1, filterCardCount);
                 return false;
@@ -382,18 +382,18 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
         if (filterCardCount < 0) {
             filterText = "全部";
         } else {
-            filterText = filterCardCount + " 张卡";
+            filterText = filterCardCount + " 張卡";
         }
         menu.replaceExistingItem(
                 TARGET_FILTER_SLOT,
                 new AdvancedCustomItemStack(
                         Material.HOPPER,
-                        "&e筛选: &f" + filterText,
+                        "&e篩選: &f" + filterText,
                         "",
-                        "&7当前显示: " + filtered.size() + "/" + allHolders.size() + " 台机器",
-                        "&7点击切换筛选条件",
+                        "&7當前顯示: " + filtered.size() + "/" + allHolders.size() + " 台機器",
+                        "&7點擊切換篩選條件",
                         "",
-                        "&7全部 → 0张卡 → 1张卡 → 2张卡 → 3张卡 → 全部"));
+                        "&7全部 → 0張卡 → 1張卡 → 2張卡 → 3張卡 → 全部"));
         menu.addMenuClickHandler(TARGET_FILTER_SLOT, (p, s, item, action) -> {
             int nextFilter;
             if (filterCardCount < 0) {
@@ -468,9 +468,9 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
             lore.add("");
             if (isSelected) {
-                lore.add("&a&l✔ 当前选中");
+                lore.add("&a&l✔ 當前選中");
             } else {
-                lore.add("&e点击选择此目标");
+                lore.add("&e點擊選擇此目標");
             }
 
             String title;
@@ -487,7 +487,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
                         block.getLocation(),
                         TARGET_KEY,
                         loc.getBlockX() + "," + loc.getBlockY() + "," + loc.getBlockZ());
-                p.sendMessage(CMIChatColor.translate("&a已选择目标: " + CMIChatColor.stripColor(machineName)));
+                p.sendMessage(CMIChatColor.translate("&a已選擇目標: " + CMIChatColor.stripColor(machineName)));
                 BlockMenu mainMenu = StorageCacheUtils.getMenu(block.getLocation());
                 if (mainMenu != null) {
                     initTarget(mainMenu, block);
@@ -513,7 +513,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
         int maxPage = Math.max(0, (int) Math.ceil(totalItems / (double) slotsPerPage) - 1);
         int safePage = Math.min(Math.max(page, 0), maxPage);
 
-        AEMenu menu = new AEMenu("&e选择机器类型");
+        AEMenu menu = new AEMenu("&e選擇機器類型");
         menu.setSize(54);
         for (int i = 0; i < 54; i++) {
             menu.replaceExistingItem(i, null);
@@ -522,7 +522,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
         if (safePage > 0) {
             menu.replaceExistingItem(
-                    TARGET_PREV_SLOT, new AdvancedCustomItemStack(Material.RED_STAINED_GLASS_PANE, "&c上一页"));
+                    TARGET_PREV_SLOT, new AdvancedCustomItemStack(Material.RED_STAINED_GLASS_PANE, "&c上一頁"));
             menu.addMenuClickHandler(TARGET_PREV_SLOT, (p, s, item, action) -> {
                 openTypeSelectionGui(p, block, safePage - 1);
                 return false;
@@ -534,7 +534,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
         if (safePage < maxPage) {
             menu.replaceExistingItem(
-                    TARGET_NEXT_SLOT, new AdvancedCustomItemStack(Material.LIME_STAINED_GLASS_PANE, "&a下一页"));
+                    TARGET_NEXT_SLOT, new AdvancedCustomItemStack(Material.LIME_STAINED_GLASS_PANE, "&a下一頁"));
             menu.addMenuClickHandler(TARGET_NEXT_SLOT, (p, s, item, action) -> {
                 openTypeSelectionGui(p, block, safePage + 1);
                 return false;
@@ -594,15 +594,15 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
             List<String> lore = new ArrayList<>();
             lore.add("");
-            lore.add("&7网络中共 &e" + totalMachines + " &7台");
+            lore.add("&7網絡中共 &e" + totalMachines + " &7台");
             lore.add("  &7空卡槽: &a" + emptyCount + " &7台");
             lore.add("  &7部分插卡: &e" + partialCount + " &7台");
-            lore.add("  &7已满: &c" + fullCount + " &7台");
+            lore.add("  &7已滿: &c" + fullCount + " &7台");
             lore.add("");
             if (isSelected) {
-                lore.add("&a&l✔ 当前选中");
+                lore.add("&a&l✔ 當前選中");
             } else {
-                lore.add("&e点击选择此类型");
+                lore.add("&e點擊選擇此類型");
             }
 
             String title;
@@ -620,7 +620,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
             menu.addMenuClickHandler(slot, (p, s, item, action) -> {
                 setTargetType(block, typeId);
                 p.sendMessage(CMIChatColor.translate(
-                        "&a已选择类型: " + CMIChatColor.stripColor(machineName) + " &7(" + totalMachines + "台)"));
+                        "&a已選擇類型: " + CMIChatColor.stripColor(machineName) + " &7(" + totalMachines + "台)"));
                 BlockMenu mainMenu = StorageCacheUtils.getMenu(block.getLocation());
                 if (mainMenu != null) {
                     initTarget(mainMenu, block);
@@ -697,7 +697,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
     private void doManualInsertSingle(Block block, BlockMenu menu, Player player) {
         TargetInfo target = getSelectedTarget(block);
         if (target == null) {
-            if (player != null) player.sendMessage(CMIChatColor.translate("&c没有选择目标机器, 请右键打开目标选择界面"));
+            if (player != null) player.sendMessage(CMIChatColor.translate("&c沒有選擇目標機器, 請右鍵打開目標選擇界面"));
             return;
         }
 
@@ -706,7 +706,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
         List<CardEntry> cards = collectCards(menu, block);
         if (cards.isEmpty()) {
-            if (player != null) player.sendMessage(CMIChatColor.translate("&c没有可用的卡"));
+            if (player != null) player.sendMessage(CMIChatColor.translate("&c沒有可用的卡"));
             return;
         }
 
@@ -716,13 +716,13 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
         int targetSlot = findEmptyCardSlot(targetMenu, target.cardSlots);
         if (targetSlot == -1) {
-            if (player != null) player.sendMessage(CMIChatColor.translate("&c目标机器没有空闲卡槽"));
+            if (player != null) player.sendMessage(CMIChatColor.translate("&c目標機器沒有空閒卡槽"));
             return;
         }
 
         ItemStack taken = takeOneCard(menu, block, entry.template);
         if (taken == null) {
-            if (player != null) player.sendMessage(CMIChatColor.translate("&c没有可用的卡"));
+            if (player != null) player.sendMessage(CMIChatColor.translate("&c沒有可用的卡"));
             return;
         }
 
@@ -730,20 +730,20 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
         SlimefunBlockData targetData = StorageCacheUtils.getBlock(target.block.getLocation());
         if (targetData != null) ICardHolder.updateCache(target.block, target.holder, targetData);
-        if (player != null) player.sendMessage(CMIChatColor.translate("&a成功插入了 1 张卡"));
+        if (player != null) player.sendMessage(CMIChatColor.translate("&a成功插入了 1 張卡"));
         initSelect(menu, block);
     }
 
     private void doManualInsertByType(Block block, BlockMenu menu, Player player) {
         String typeId = getTargetType(block);
         if (typeId == null || typeId.isEmpty()) {
-            if (player != null) player.sendMessage(CMIChatColor.translate("&c没有选择目标类型, 请右键打开类型选择界面"));
+            if (player != null) player.sendMessage(CMIChatColor.translate("&c沒有選擇目標類型, 請右鍵打開類型選擇界面"));
             return;
         }
 
         List<CardEntry> cards = collectCards(menu, block);
         if (cards.isEmpty()) {
-            if (player != null) player.sendMessage(CMIChatColor.translate("&c没有可用的卡"));
+            if (player != null) player.sendMessage(CMIChatColor.translate("&c沒有可用的卡"));
             return;
         }
 
@@ -753,7 +753,7 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
         List<TargetInfo> targets = findNetworkCardHoldersByType(block, typeId);
         if (targets.isEmpty()) {
-            if (player != null) player.sendMessage(CMIChatColor.translate("&c网络中没有该类型的机器"));
+            if (player != null) player.sendMessage(CMIChatColor.translate("&c網絡中沒有該類型的機器"));
             return;
         }
 
@@ -776,9 +776,9 @@ public class CardInserterMachine extends TickingBlock implements InventoryBlock,
 
         if (player != null) {
             if (inserted > 0) {
-                player.sendMessage(CMIChatColor.translate("&a成功向 " + inserted + " 台机器各插入了 1 张卡"));
+                player.sendMessage(CMIChatColor.translate("&a成功向 " + inserted + " 台機器各插入了 1 張卡"));
             } else {
-                player.sendMessage(CMIChatColor.translate("&c所有目标机器的卡槽都已满"));
+                player.sendMessage(CMIChatColor.translate("&c所有目標機器的卡槽都已滿"));
             }
         }
         initSelect(menu, block);

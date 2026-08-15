@@ -42,7 +42,7 @@ public class CraftingCard extends Card {
         NetworkInfo networkInfo = SlimeAEPlugin.getNetworkData().getNetworkInfo(block.getLocation());
         if (networkInfo == null) return;
 
-        // 检查CD
+        // 檢查CD
         Location loc = block.getLocation();
         long currentTick = Bukkit.getCurrentTick();
         Long lastUsage = cooldowns.get(loc);
@@ -62,12 +62,12 @@ public class CraftingCard extends Card {
                     continue;
                 }
 
-                // 检查槽位中的物品数量是否已达到设定值
+                // 檢查槽位中的物品數量是否已達到設定值
                 if (itemStack != null && !itemStack.getType().isAir() && itemStack.getAmount() >= setting.getAmount()) {
                     continue;
                 }
 
-                // 获取需要合成的数量
+                // 獲取需要合成的數量
                 int neededAmount = setting.getAmount()
                         - (itemStack == null || itemStack.getType().isAir() ? 0 : itemStack.getAmount());
 
@@ -76,7 +76,7 @@ public class CraftingCard extends Card {
 
             cooldowns.put(loc, currentTick);
         }
-        // ME输出总线
+        // ME輸出總線
         if (item instanceof MEExportBus meExportBus) {
             if (!ISettingSlotHolder.cache.containsKey(block.getLocation()))
                 ISettingSlotHolder.updateCache(block, meExportBus, data);
@@ -100,7 +100,7 @@ public class CraftingCard extends Card {
     }
 
     /**
-     * 清理不再使用的CD缓存
+     * 清理不再使用的CD緩存
      * @param location 要清理的位置
      */
     public static void clearCooldown(Location location) {
@@ -108,7 +108,7 @@ public class CraftingCard extends Card {
     }
 
     /**
-     * 重新加载配置
+     * 重新加載配置
      */
     public static void reloadConfig() {
         cooldownTicks = SlimeAEPlugin.getInstance().getConfig().getInt("auto-crafting.crafting-card-cooldown", 200);

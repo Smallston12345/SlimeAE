@@ -35,7 +35,7 @@ public class CardReplicator extends SlimefunItem {
             SlimefunItem slimefunItem = SlimefunItem.getById(slimefunBlockData.getSfId());
             if (slimefunItem == null) return;
             if (!(slimefunItem instanceof ICardHolder iCardHolder)) {
-                e.getPlayer().sendMessage(CMIChatColor.translate("&e你确定你对着拥有卡槽的方块"));
+                e.getPlayer().sendMessage(CMIChatColor.translate("&e你確定你對着擁有卡槽的方塊"));
                 return;
             }
             BlockMenu blockMenu = slimefunBlockData.getBlockMenu();
@@ -53,16 +53,16 @@ public class CardReplicator extends SlimefunItem {
                     x.setItemStackArray(CARDS_KEY, cards);
                 });
 
-                e.getPlayer().sendMessage(CMIChatColor.translate("&e成功存储了升级卡设置"));
+                e.getPlayer().sendMessage(CMIChatColor.translate("&e成功存儲了升級卡設置"));
             } else {
                 NBT.get(e.getItem(), x -> {
                     if (!x.hasTag(SIZE_KEY)) {
-                        e.getPlayer().sendMessage(CMIChatColor.translate("&e你还没有存储数据"));
+                        e.getPlayer().sendMessage(CMIChatColor.translate("&e你還沒有存儲數據"));
                         return;
                     }
                     int size = x.getInteger(SIZE_KEY);
                     if (slots.length != size) {
-                        e.getPlayer().sendMessage(CMIChatColor.translate("&e升级卡卡槽大小和存储的不匹配"));
+                        e.getPlayer().sendMessage(CMIChatColor.translate("&e升級卡卡槽大小和存儲的不匹配"));
                         return;
                     }
                     ItemHashSet placeHolders = new ItemHashSet();
@@ -73,7 +73,7 @@ public class CardReplicator extends SlimefunItem {
                             e.getPlayer().getInventory(),
                             IntStream.rangeClosed(0, 35).toArray(),
                             need)) {
-                        e.getPlayer().sendMessage(CMIChatColor.translate("&e你确定你背包里有足够的物品？"));
+                        e.getPlayer().sendMessage(CMIChatColor.translate("&e你確定你揹包裏有足夠的物品？"));
                         return;
                     }
 
@@ -90,7 +90,7 @@ public class CardReplicator extends SlimefunItem {
 
                     ICardHolder.updateCache(block, iCardHolder, slimefunBlockData);
 
-                    e.getPlayer().sendMessage(CMIChatColor.translate("&e成功应用了升级卡设置"));
+                    e.getPlayer().sendMessage(CMIChatColor.translate("&e成功應用了升級卡設置"));
                 });
             }
         });

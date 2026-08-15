@@ -19,7 +19,7 @@ public class ReloadCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "重新加载配置文件(有一些可能不支持)";
+        return "重新加載配置文件(有一些可能不支持)";
     }
 
     @Override
@@ -32,12 +32,12 @@ public class ReloadCommand extends SubCommand {
     public boolean onCommand(
             @Nonnull CommandSender commandSender, @Nonnull Command command, @Nonnull String s, @Nonnull String[] args) {
         if (!commandSender.hasPermission("slimeae.reload")) {
-            commandSender.sendMessage(CMIChatColor.translate("&a你没有权限使用这个命令"));
+            commandSender.sendMessage(CMIChatColor.translate("&a你沒有權限使用這個命令"));
             return false;
         }
 
         SlimeAEPlugin.getInstance().reloadConfig0();
-        commandSender.sendMessage(CMIChatColor.translate("&e成功重新加载了配置文件"));
+        commandSender.sendMessage(CMIChatColor.translate("&e成功重新加載了配置文件"));
 
         return false;
     }

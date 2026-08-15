@@ -41,7 +41,7 @@ public class MEStorageCellFilterData {
     }
 
     /*
-     * 允许存入则返回true
+     * 允許存入則返回true
      */
     public boolean matches(@Nonnull ItemKey itemKey) {
         if (filters.isEmpty()) return true;

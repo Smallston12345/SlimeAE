@@ -81,7 +81,7 @@ public class ConcurrentHashSet<E> implements Set<E> {
     @Nonnull
     @Override
     public Iterator<E> iterator() {
-        return map.keySet().iterator(); // 使用 ConcurrentHashMap 的 keySet 作为迭代器
+        return map.keySet().iterator(); // 使用 ConcurrentHashMap 的 keySet 作為迭代器
     }
 
     @Nonnull

@@ -249,7 +249,7 @@ public class RecipeUtils {
             }
         }
 
-        // 校验输入中是否包含粘液物品，粘液物品不应该用原版配方合成
+        // 校驗輸入中是否包含粘液物品，粘液物品不應該用原版配方合成
         boolean inputHasSimi =
                 Arrays.stream(input).filter(Objects::nonNull).anyMatch(item -> SlimefunItem.getByItem(item) != null);
         if (inputHasSimi) return null;
@@ -315,7 +315,7 @@ public class RecipeUtils {
             }
         }
 
-        // 校验输入中是否包含粘液物品，粘液物品不应该用原版配方合成
+        // 校驗輸入中是否包含粘液物品，粘液物品不應該用原版配方合成
         boolean inputHasSimi =
                 Arrays.stream(input).filter(Objects::nonNull).anyMatch(item -> SlimefunItem.getByItem(item) != null);
         if (inputHasSimi) return null;
@@ -585,15 +585,15 @@ public class RecipeUtils {
     }
 
     /**
-     * 对输入材料和配方进行校验，并给出一个和玩家输入一样的配方矩阵
+     * 對輸入材料和配方進行校驗，並給出一個和玩家輸入一樣的配方矩陣
      * <pre>
      * [ 0 1 2 ]
      * [ 3 4 5 ]
      * [ 6 7 8 ]
      * </pre>
      * @param choices See {@link RecipeChoice}
-     * @param playerInputs 玩家输入的配方顺序
-     * @return 一个数量为1的配方顺序，注意不是原版配方顺序，而是玩家决定的顺序
+     * @param playerInputs 玩家輸入的配方順序
+     * @return 一個數量為1的配方順序，注意不是原版配方順序，而是玩家決定的順序
      */
     public static ItemStack[] getRecipeInputs(Collection<RecipeChoice> choices, ItemStack[] playerInputs) {
         ItemStack[] result = new ItemStack[9];
@@ -610,7 +610,7 @@ public class RecipeUtils {
             if (input == null || input.getType().isAir()) continue;
 
             if (choiceIndex >= choiceList.size()) {
-                // 输入材料比配方材料多
+                // 輸入材料比配方材料多
                 return new ItemStack[0];
             }
             RecipeChoice choice = choiceList.get(choiceIndex);

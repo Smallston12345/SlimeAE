@@ -26,7 +26,7 @@ import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 
 /*
- * 只能在网络拓展里用
+ * 只能在網絡拓展裏用
  */
 public class NetworksExpansionSwitch extends NetworkObject implements IMEStorageObject {
     private static boolean allowNetworks2AE;

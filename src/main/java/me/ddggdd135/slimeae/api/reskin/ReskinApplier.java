@@ -22,8 +22,8 @@ public class ReskinApplier {
     private ReskinApplier() {}
 
     /**
-     * 将 reskin 应用到世界中的方块
-     * @param block 目标方块
+     * 將 reskin 應用到世界中的方塊
+     * @param block 目標方塊
      * @param type "material" 或 "skull"
      * @param value Material name 或 base64 hash
      */
@@ -44,8 +44,8 @@ public class ReskinApplier {
     }
 
     /**
-     * 从物品中提取 reskin 信息（材质源提取）
-     * @param skinItem 材质源物品
+     * 從物品中提取 reskin 信息（材質源提取）
+     * @param skinItem 材質源物品
      * @return [type, value] 或 null
      */
     @Nullable public static String[] extractSkinInfo(@Nonnull ItemStack skinItem) {
@@ -65,7 +65,7 @@ public class ReskinApplier {
     }
 
     /**
-     * 从 SkullMeta 中提取 base64 纹理值
+     * 從 SkullMeta 中提取 base64 紋理值
      */
     @Nullable private static String extractBase64FromSkull(@Nonnull SkullMeta meta) {
         PlayerProfile profile = meta.getOwnerProfile();
@@ -80,12 +80,12 @@ public class ReskinApplier {
     }
 
     /**
-     * 将 base64 纹理应用到头颅方块
+     * 將 base64 紋理應用到頭顱方塊
      */
     private static void applyBase64ToSkull(@Nonnull Skull skull, @Nonnull String base64) {
         try {
             String json = new String(Base64.getDecoder().decode(base64), StandardCharsets.UTF_8);
-            // 从 JSON 解析 texture URL
+            // 從 JSON 解析 texture URL
             String url = parseTextureUrl(json);
             if (url == null) return;
 

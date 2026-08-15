@@ -87,7 +87,7 @@ public class PatternResetMachine extends SlimefunItem implements InventoryBlock 
                             inv.setItem(slot, cursor.clone());
                             player.setItemOnCursor(null);
                         } else {
-                            player.sendMessage(ChatColor.RED + "只能放入样板！");
+                            player.sendMessage(ChatColor.RED + "只能放入樣板！");
                         }
                     }
                 } else {
@@ -98,7 +98,7 @@ public class PatternResetMachine extends SlimefunItem implements InventoryBlock 
                         inv.setItem(slot, cursor.clone());
                         player.setItemOnCursor(current);
                     } else {
-                        player.sendMessage(ChatColor.RED + "只能放入样板！");
+                        player.sendMessage(ChatColor.RED + "只能放入樣板！");
                     }
                 }
                 return false;
@@ -119,7 +119,7 @@ public class PatternResetMachine extends SlimefunItem implements InventoryBlock 
 
                 if (current == null || current.getType().isAir()) {
                     if (cursor != null && !cursor.getType().isAir()) {
-                        player.sendMessage(ChatColor.RED + "输出槽不能放入物品！");
+                        player.sendMessage(ChatColor.RED + "輸出槽不能放入物品！");
                     }
                     return false;
                 } else {
@@ -177,12 +177,12 @@ public class PatternResetMachine extends SlimefunItem implements InventoryBlock 
         ItemStack inputItem = menu.getItemInSlot(INPUT_SLOT);
 
         if (inputItem == null || inputItem.getType().isAir()) {
-            player.sendMessage(ChatColor.RED + "请在输入槽放入编码样板！");
+            player.sendMessage(ChatColor.RED + "請在輸入槽放入編碼樣板！");
             return;
         }
 
         if (!isPattern(inputItem)) {
-            player.sendMessage(ChatColor.RED + "输入物品不是样板！");
+            player.sendMessage(ChatColor.RED + "輸入物品不是樣板！");
             return;
         }
 
@@ -192,7 +192,7 @@ public class PatternResetMachine extends SlimefunItem implements InventoryBlock 
                     && outputItem.getAmount() + 1 <= outputItem.getMaxStackSize()) {
                 outputItem.setAmount(outputItem.getAmount() + 1);
             } else {
-                player.sendMessage(ChatColor.RED + "输出槽已满，请先取出物品！");
+                player.sendMessage(ChatColor.RED + "輸出槽已滿，請先取出物品！");
                 return;
             }
         } else {
@@ -205,7 +205,7 @@ public class PatternResetMachine extends SlimefunItem implements InventoryBlock 
             menu.replaceExistingItem(INPUT_SLOT, null);
         }
 
-        player.sendMessage(ChatColor.GREEN + "样板已重置为空白样板！");
+        player.sendMessage(ChatColor.GREEN + "樣板已重置為空白樣板！");
     }
 
     private static boolean isPattern(ItemStack item) {
@@ -237,8 +237,8 @@ public class PatternResetMachine extends SlimefunItem implements InventoryBlock 
         ItemStack item = new ItemStack(Material.BOOK);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.YELLOW + "样板重置机");
-            meta.setLore(java.util.List.of("", ChatColor.GRAY + "在输入槽放入任意样板", ChatColor.GRAY + "点击确认按钮将其还原为空白样板"));
+            meta.setDisplayName(ChatColor.YELLOW + "樣板重置機");
+            meta.setLore(java.util.List.of("", ChatColor.GRAY + "在輸入槽放入任意樣板", ChatColor.GRAY + "點擊確認按鈕將其還原為空白樣板"));
             item.setItemMeta(meta);
         }
         return item;
@@ -258,8 +258,8 @@ public class PatternResetMachine extends SlimefunItem implements InventoryBlock 
         ItemStack item = new ItemStack(Material.LIME_STAINED_GLASS_PANE);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.GREEN + "" + ChatColor.BOLD + "确认重置");
-            meta.setLore(java.util.List.of("", ChatColor.GRAY + "点击将样板还原为空白样板"));
+            meta.setDisplayName(ChatColor.GREEN + "" + ChatColor.BOLD + "確認重置");
+            meta.setLore(java.util.List.of("", ChatColor.GRAY + "點擊將樣板還原為空白樣板"));
             item.setItemMeta(meta);
         }
         return item;

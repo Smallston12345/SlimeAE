@@ -10,22 +10,22 @@ import org.bukkit.inventory.meta.BlockStateMeta;
 public class ShulkerBoxUtils {
     public static boolean isEmpty(@Nullable ItemStack itemStack) {
         if (itemStack == null || !(itemStack.getItemMeta() instanceof BlockStateMeta blockStateMeta)) {
-            return false; // 不是潜影盒
+            return false; // 不是潛影盒
         }
 
         if (!(blockStateMeta.getBlockState() instanceof ShulkerBox shulkerBox)) {
-            return false; // 不是潜影盒
+            return false; // 不是潛影盒
         }
 
         Inventory inventory = shulkerBox.getInventory();
 
         for (int i = 0; i < inventory.getSize(); i++) {
             if (inventory.getItem(i) != null) {
-                return false; // 如果任何一个槽位有物品，则不为空
+                return false; // 如果任何一個槽位有物品，則不為空
             }
         }
 
-        return true; // 如果所有槽位都为空，则为空
+        return true; // 如果所有槽位都為空，則為空
     }
 
     public static boolean isShulkerBox(ItemStack item) {

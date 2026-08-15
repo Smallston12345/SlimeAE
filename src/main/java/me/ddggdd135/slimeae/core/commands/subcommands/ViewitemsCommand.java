@@ -50,7 +50,7 @@ public class ViewitemsCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "查看存储元件中的物品";
+        return "查看存儲元件中的物品";
     }
 
     @Override
@@ -63,23 +63,23 @@ public class ViewitemsCommand extends SubCommand {
     public boolean onCommand(
             @Nonnull CommandSender commandSender, @Nonnull Command command, @Nonnull String s, @Nonnull String[] args) {
         if (!commandSender.hasPermission("slimeae.viewitems")) {
-            commandSender.sendMessage(CMIChatColor.translate("&a你没有权限使用这个命令"));
+            commandSender.sendMessage(CMIChatColor.translate("&a你沒有權限使用這個命令"));
             return false;
         }
 
         if (!(commandSender instanceof Player player)) {
-            commandSender.sendMessage(CMIChatColor.translate("&e只能由玩家运行这个命令"));
+            commandSender.sendMessage(CMIChatColor.translate("&e只能由玩家運行這個命令"));
             return false;
         } else {
             ItemStack itemStack = player.getInventory().getItemInMainHand();
             if (itemStack.getType().isAir()) {
-                commandSender.sendMessage(CMIChatColor.translate("&e你是要查看空气吗？"));
+                commandSender.sendMessage(CMIChatColor.translate("&e你是要查看空氣嗎？"));
                 return false;
             }
 
             MEStorageCellCache data = MEItemStorageCell.getStorage(itemStack);
             if (data == null) {
-                commandSender.sendMessage(CMIChatColor.translate("&e你确定你拿着存储元件？"));
+                commandSender.sendMessage(CMIChatColor.translate("&e你確定你拿着存儲元件？"));
                 return false;
             }
 
@@ -87,8 +87,8 @@ public class ViewitemsCommand extends SubCommand {
             sortCache.put(data.getUuid(), 0);
             pageCache.put(data.getUuid(), 0);
 
-            // ------接下来是抄的METerminal的屎山代码------
-            AEMenu menu = new AEMenu("&e存储元件 " + data.getUuid().toString());
+            // ------接下來是抄的METerminal的屎山代碼------
+            AEMenu menu = new AEMenu("&e存儲元件 " + data.getUuid().toString());
             menu.setPlayerInventoryClickable(true);
             menu.setEmptySlotsClickable(true);
             for (int slot : getBorderSlots()) {
@@ -127,13 +127,13 @@ public class ViewitemsCommand extends SubCommand {
                     updateGui(menu, data);
                 } else {
                     player.closeInventory();
-                    player.sendMessage(ChatColor.YELLOW + "请输入你想要过滤的物品名称(显示名)或类型");
+                    player.sendMessage(ChatColor.YELLOW + "請輸入你想要過濾的物品名稱(顯示名)或類型");
                     ChatUtils.awaitInput(player, filter -> {
                         if (filter.isBlank()) {
                             return;
                         }
                         filterCache.put(data.getUuid(), filter.toLowerCase(Locale.ROOT));
-                        player.sendMessage(ChatColor.GREEN + "已启用过滤器");
+                        player.sendMessage(ChatColor.GREEN + "已啓用過濾器");
                         updateGui(menu, data);
                         menu.open(player);
                         createInputThread(menu, data);
@@ -163,10 +163,10 @@ public class ViewitemsCommand extends SubCommand {
     private void updateGui(AEMenu menu, MEStorageCellCache data) {
         ItemHashMap<Long> storage = data.getStorageUnsafe();
 
-        // 获取过滤器
+        // 獲取過濾器
         String filter = filterCache.get(data.getUuid()).toLowerCase(Locale.ROOT);
 
-        // 过滤和排序逻辑
+        // 過濾和排序邏輯
         List<Map.Entry<ItemStack, Long>> items = new ArrayList<>(storage.entrySet());
         if (!filter.isEmpty()) {
             if (!SlimeAEPlugin.getJustEnoughGuideIntegration().isLoaded())
@@ -196,7 +196,7 @@ public class ViewitemsCommand extends SubCommand {
         if (storage instanceof CreativeItemMap) items.sort(MATERIAL_SORT);
         else items.sort(METerminal.int2Sort(sortCache.get(data.getUuid())));
 
-        // 计算分页
+        // 計算分頁
         int page = pageCache.get(data.getUuid());
         int maxPage = (int) Math.max(0, Math.ceil(items.size() / (double) getDisplaySlots().length) - 1);
         if (page > maxPage) {
@@ -209,7 +209,7 @@ public class ViewitemsCommand extends SubCommand {
             pageCache.put(data.getUuid(), 0);
         }
 
-        // 显示当前页的物品
+        // 顯示當前頁的物品
         int startIndex = page * getDisplaySlots().length;
         int endIndex = Math.min(startIndex + getDisplaySlots().length, items.size());
 

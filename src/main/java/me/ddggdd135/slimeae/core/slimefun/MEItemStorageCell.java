@@ -23,8 +23,8 @@ import me.ddggdd135.slimeae.utils.ItemUtils;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * ME物品存储元件类
- * 用于存储物品的基本单元
+ * ME物品存儲元件類
+ * 用於存儲物品的基本單元
  */
 public class MEItemStorageCell extends SlimefunItem implements NotPlaceable {
     public static final String UUID_KEY = "uuid";
@@ -106,9 +106,9 @@ public class MEItemStorageCell extends SlimefunItem implements NotPlaceable {
     }
 
     /**
-     * 更新存储元件的物品列表
+     * 更新存儲元件的物品列表
      *
-     * @param itemStack 存储元件物品
+     * @param itemStack 存儲元件物品
      */
     public static void updateLore(@Nonnull ItemStack itemStack) {
         MEStorageCellCache meStorageCellCache = getStorageFast(itemStack);
@@ -116,7 +116,7 @@ public class MEItemStorageCell extends SlimefunItem implements NotPlaceable {
         if (isCreativeCell(meStorageCellCache)) return;
         List<String> lores = new ArrayList<>();
         lores.add(
-                CMIChatColor.translate("&e已存储 " + meStorageCellCache.getStored() + "/" + meStorageCellCache.getSize()));
+                CMIChatColor.translate("&e已存儲 " + meStorageCellCache.getStored() + "/" + meStorageCellCache.getSize()));
         lores.add("");
         List<Map.Entry<ItemStack, Long>> storages = meStorageCellCache.getStorageUnsafe().entrySet().stream()
                 .sorted(ALPHABETICAL_SORT)
@@ -124,7 +124,7 @@ public class MEItemStorageCell extends SlimefunItem implements NotPlaceable {
         int lines = 0;
         for (Map.Entry<ItemStack, Long> entry : storages) {
             if (lines >= 8) {
-                lores.add(CMIChatColor.translate("&e------还有" + (storages.size() - lines) + "项------"));
+                lores.add(CMIChatColor.translate("&e------還有" + (storages.size() - lines) + "項------"));
                 break;
             }
             lines++;

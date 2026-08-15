@@ -38,7 +38,7 @@ import org.bukkit.World;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * SlimeAE插件的主类
+ * SlimeAE插件的主類
  * @author JWJUN233233
  */
 public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
@@ -94,8 +94,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
         pinnedManager = new PinnedManager();
 
         if (!getServer().getPluginManager().isPluginEnabled("GuizhanLibPlugin")) {
-            getLogger().log(Level.SEVERE, "本插件需要 鬼斩前置库插件(GuizhanLibPlugin) 才能运行!");
-            getLogger().log(Level.SEVERE, "从此处下载: https://50l.cc/gzlib");
+            getLogger().log(Level.SEVERE, "本插件需要 鬼斬前置庫插件(GuizhanLibPlugin) 才能運行!");
+            getLogger().log(Level.SEVERE, "從此處下載: https://50l.cc/gzlib");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -103,7 +103,7 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
         Bukkit.getConsoleSender().sendMessage("############################################");
         Bukkit.getConsoleSender()
                 .sendMessage(CMIChatColor.translate("               &aSlime&dAE &f- &a粘液&dAE              "));
-        Bukkit.getConsoleSender().sendMessage(" 作者: JWJUN233233 测试: Zombie_2333,balugaq");
+        Bukkit.getConsoleSender().sendMessage(" 作者: JWJUN233233 測試: Zombie_2333,balugaq");
         Bukkit.getConsoleSender().sendMessage("############################################");
 
         reloadConfig0();
@@ -128,17 +128,17 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
         if (justEnoughGuideIntegration.isLoaded())
             Bukkit.getPluginManager().registerEvents(new JEGCompatibleListener(), this);
 
-        if (infinityIntegration.isLoaded()) getLogger().info("无尽贪婪已接入");
-        if (fluffyMachinesIntegration.isLoaded()) getLogger().info("蓬松科技已接入");
-        if (networksIntegration.isLoaded()) getLogger().info("网络已接入");
-        if (networksExpansionIntegration.isLoaded()) getLogger().info("网络拓展已接入");
+        if (infinityIntegration.isLoaded()) getLogger().info("無盡貪婪已接入");
+        if (fluffyMachinesIntegration.isLoaded()) getLogger().info("蓬鬆科技已接入");
+        if (networksIntegration.isLoaded()) getLogger().info("網絡已接入");
+        if (networksExpansionIntegration.isLoaded()) getLogger().info("網絡拓展已接入");
         if (transcEndenceIntegration.isLoaded()) getLogger().info("末地科技已接入");
-        if (justEnoughGuideIntegration.isLoaded()) getLogger().info("更好的粘液书已接入");
+        if (justEnoughGuideIntegration.isLoaded()) getLogger().info("更好的粘液書已接入");
         if (galactifunIntegration.isLoaded()) getLogger().info("星系已接入");
         if (obsidianExpansionIntegration.isLoaded()) getLogger().info("黑曜石科技已接入");
-        if (exoticGardenIntegration.isLoaded()) getLogger().info("异域花园已接入");
-        if (logiTechIntegration.isLoaded()) getLogger().info("逻辑工艺已接入");
-        if (finalTechIntegration.isLoaded()) getLogger().info("乱序技艺已接入");
+        if (exoticGardenIntegration.isLoaded()) getLogger().info("異域花園已接入");
+        if (logiTechIntegration.isLoaded()) getLogger().info("邏輯工藝已接入");
+        if (finalTechIntegration.isLoaded()) getLogger().info("亂序技藝已接入");
 
         v3DatabaseManager.init();
 
@@ -244,8 +244,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取网络数据管理器
-     * @return 网络数据管理器实例
+     * 獲取網絡數據管理器
+     * @return 網絡數據管理器實例
      */
     @Nonnull
     public static NetworkData getNetworkData() {
@@ -253,8 +253,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取无尽贪婪集成实例
-     * @return 无尽贪婪集成实例
+     * 獲取無盡貪婪集成實例
+     * @return 無盡貪婪集成實例
      */
     @Nonnull
     public static InfinityIntegration getInfinityIntegration() {
@@ -262,8 +262,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取蓬松科技集成实例
-     * @return 蓬松科技集成实例
+     * 獲取蓬鬆科技集成實例
+     * @return 蓬鬆科技集成實例
      */
     @Nonnull
     public static FluffyMachinesIntegration getFluffyMachinesIntegration() {
@@ -271,8 +271,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取网络集成实例
-     * @return 网络集成实例
+     * 獲取網絡集成實例
+     * @return 網絡集成實例
      */
     @Nonnull
     public static NetworksIntegration getNetworksIntegration() {
@@ -280,8 +280,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取网络拓展集成实例
-     * @return 网络拓展集成实例
+     * 獲取網絡拓展集成實例
+     * @return 網絡拓展集成實例
      */
     @Nonnull
     public static NetworksExpansionIntegration getNetworksExpansionIntegration() {
@@ -289,8 +289,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取末地科技集成实例
-     * @return 末地科技集成实例
+     * 獲取末地科技集成實例
+     * @return 末地科技集成實例
      */
     @Nonnull
     public static TranscEndenceIntegration getTranscEndenceIntegration() {
@@ -298,8 +298,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取jeg集成实例
-     * @return jeg集成实例
+     * 獲取jeg集成實例
+     * @return jeg集成實例
      */
     @Nonnull
     public static JustEnoughGuideIntegration getJustEnoughGuideIntegration() {
@@ -307,8 +307,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取星系集成实例
-     * @return 星系集成实例
+     * 獲取星系集成實例
+     * @return 星系集成實例
      */
     @Nonnull
     public static GalactifunIntegration getGalactifunIntegration() {
@@ -316,8 +316,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取黑曜石科技集成实例
-     * @return 黑曜石科技集成实例
+     * 獲取黑曜石科技集成實例
+     * @return 黑曜石科技集成實例
      */
     @Nonnull
     public static ObsidianExpansionIntegration getObsidianExpansionIntegration() {
@@ -325,8 +325,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取异域花园集成实例
-     * @return 异域花园集成实例
+     * 獲取異域花園集成實例
+     * @return 異域花園集成實例
      */
     @Nonnull
     public static ExoticGardenIntegration getExoticGardenIntegration() {
@@ -354,8 +354,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 获取材质转换数据控制器
-     * @return 材质转换数据控制器实例
+     * 獲取材質轉換數據控制器
+     * @return 材質轉換數據控制器實例
      */
     @Nonnull
     public static V3ReskinController getReskinDataController() {
@@ -397,47 +397,47 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 判断是否开启了调试模式
-     * @return 是否开启调试模式
+     * 判斷是否開啓了調試模式
+     * @return 是否開啓調試模式
      */
     public static boolean isDebug() {
         return debug;
     }
 
     public void reloadConfig0() {
-        // 保存默认配置
+        // 保存默認配置
         saveDefaultConfig();
 
         reloadConfig();
 
-        // 重载调试模式配置
+        // 重載調試模式配置
         debug = getConfig().getBoolean("debug", false);
 
-        // 重载网络配置
+        // 重載網絡配置
         NetworkInfo.reloadConfig();
 
-        // 重载矿石生成配置
+        // 重載礦石生成配置
         SlimefunBlockPopulator.reloadConfig();
 
-        // 重载合成卡冷却时间配置
+        // 重載合成卡冷卻時間配置
         CraftingCard.reloadConfig();
 
-        // 重载网络交换机配置
+        // 重載網絡交換機配置
         if (networksExpansionIntegration.isLoaded()) NetworksExpansionSwitch.reloadConfig();
 
-        // 重载链式总线配置
+        // 重載鏈式總線配置
         MEChainedBus.reloadConfig();
 
-        // 重载ME清除器配置
+        // 重載ME清除器配置
         MECleaner.reloadConfig();
 
-        // 重载ME合成触发器配置
+        // 重載ME合成觸發器配置
         MECraftingTrigger.reloadConfig();
 
-        // 重载ME标准发信器配置
+        // 重載ME標準發信器配置
         MELevelEmitter.reloadConfig();
 
-        // 重载材质转换机配置
+        // 重載材質轉換機配置
         MaterialValidator.reloadConfig();
     }
 }

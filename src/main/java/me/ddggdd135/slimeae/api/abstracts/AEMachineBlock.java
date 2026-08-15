@@ -18,7 +18,7 @@ import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 
 public abstract class AEMachineBlock extends AbstractMachineBlock implements ICardHolder {
-    private static final int[] CARD_SLOTS = {36, 37, 38}; // 左下角3个槽位
+    private static final int[] CARD_SLOTS = {36, 37, 38}; // 左下角3個槽位
 
     @Override
     public int[] getCardSlots() {

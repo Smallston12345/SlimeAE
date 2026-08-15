@@ -37,7 +37,7 @@ public final class CraftTypeSelector {
         int maxPage = Math.max(0, (types.size() - 1) / ITEM_SLOTS.length);
         int safePage = Math.min(Math.max(page, 0), maxPage);
 
-        ChestMenu menu = new ChestMenu("选择配方类型");
+        ChestMenu menu = new ChestMenu("選擇配方類型");
         menu.setSize(SIZE);
 
         for (int slot : BORDER_SLOTS) {
@@ -52,7 +52,7 @@ public final class CraftTypeSelector {
         if (safePage > 0) {
             menu.addItem(
                     PREV_SLOT,
-                    new AdvancedCustomItemStack(org.bukkit.Material.RED_STAINED_GLASS_PANE, "&c上一页"),
+                    new AdvancedCustomItemStack(org.bukkit.Material.RED_STAINED_GLASS_PANE, "&c上一頁"),
                     (p, s, i, a) -> {
                         open(p, safePage - 1, callback);
                         return false;
@@ -64,7 +64,7 @@ public final class CraftTypeSelector {
         if (safePage < maxPage) {
             menu.addItem(
                     NEXT_SLOT,
-                    new AdvancedCustomItemStack(org.bukkit.Material.LIME_STAINED_GLASS_PANE, "&a下一页"),
+                    new AdvancedCustomItemStack(org.bukkit.Material.LIME_STAINED_GLASS_PANE, "&a下一頁"),
                     (p, s, i, a) -> {
                         open(p, safePage + 1, callback);
                         return false;
@@ -97,12 +97,12 @@ public final class CraftTypeSelector {
     public static ItemStack createTypeIcon(@Nonnull CraftType type) {
         String modeLore;
         switch (type.getGridSize()) {
-            case SMALL_3x3 -> modeLore = "&7模式: &a3×3 网格";
+            case SMALL_3x3 -> modeLore = "&7模式: &a3×3 網格";
             case LARGE_6x6 -> modeLore = "&7模式: &66×6 大型";
             case PROCESS -> modeLore = "&7模式: &e流程配方";
             default -> modeLore = "&7模式: 未知";
         }
-        return new AdvancedCustomItemStack(type.getIconItem(), type.getDisplayName(), "", modeLore, "&7> 单击选择");
+        return new AdvancedCustomItemStack(type.getIconItem(), type.getDisplayName(), "", modeLore, "&7> 單擊選擇");
     }
 
     @Nonnull

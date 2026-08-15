@@ -15,7 +15,7 @@ public class MaterialValidator {
     private static final Set<Material> TICK_BLACKLIST = new HashSet<>();
 
     static {
-        // 植物/树苗
+        // 植物/樹苗
         addIfExists("OAK_SAPLING", "SPRUCE_SAPLING", "BIRCH_SAPLING", "JUNGLE_SAPLING");
         addIfExists("ACACIA_SAPLING", "DARK_OAK_SAPLING", "CHERRY_SAPLING", "MANGROVE_PROPAGULE");
         addIfExists("BAMBOO_SAPLING", "BAMBOO");
@@ -27,7 +27,7 @@ public class MaterialValidator {
         addIfExists("CHORUS_FLOWER", "CHORUS_PLANT", "COCOA", "NETHER_WART");
         addIfExists("TORCHFLOWER_CROP", "PITCHER_CROP");
 
-        // 红石元件
+        // 紅石元件
         addIfExists("REDSTONE_WIRE", "REPEATER", "COMPARATOR", "OBSERVER");
         addIfExists("PISTON", "STICKY_PISTON", "PISTON_HEAD");
         addIfExists("DISPENSER", "DROPPER", "HOPPER", "TNT");
@@ -35,21 +35,21 @@ public class MaterialValidator {
         addIfExists("SCULK_SENSOR", "CALIBRATED_SCULK_SENSOR", "SCULK_SHRIEKER", "SCULK_CATALYST");
         addIfExists("TARGET");
 
-        // 液体/流体
+        // 液體/流體
         addIfExists("WATER", "LAVA");
 
-        // 重力方块
+        // 重力方塊
         addIfExists("SAND", "RED_SAND", "GRAVEL");
         addIfExists("ANVIL", "CHIPPED_ANVIL", "DAMAGED_ANVIL");
         addIfExists("DRAGON_EGG", "POINTED_DRIPSTONE");
         addIfExists("SUSPICIOUS_SAND", "SUSPICIOUS_GRAVEL");
 
-        // 物理交互方块
+        // 物理交互方塊
         addIfExists("FIRE", "SOUL_FIRE", "CAMPFIRE", "SOUL_CAMPFIRE");
         addIfExists("FARMLAND", "DIRT_PATH", "SNOW", "ICE", "FROSTED_ICE");
         addIfExists("TURTLE_EGG", "SNIFFER_EGG", "FROGSPAWN");
 
-        // 容器方块
+        // 容器方塊
         addIfExists("CHEST", "TRAPPED_CHEST", "ENDER_CHEST", "BARREL", "SHULKER_BOX");
         addIfExists("FURNACE", "BLAST_FURNACE", "SMOKER", "BREWING_STAND");
         addIfExists("ENCHANTING_TABLE", "BEACON", "CONDUIT", "JUKEBOX", "NOTE_BLOCK");
@@ -58,7 +58,7 @@ public class MaterialValidator {
         addIfExists("SPAWNER", "COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK", "REPEATING_COMMAND_BLOCK");
         addIfExists("STRUCTURE_BLOCK", "JIGSAW", "END_PORTAL_FRAME", "END_GATEWAY", "NETHER_PORTAL");
 
-        // 不可获取方块
+        // 不可獲取方塊
         addIfExists("BEDROCK", "BARRIER", "STRUCTURE_VOID", "LIGHT");
     }
 
@@ -117,7 +117,7 @@ public class MaterialValidator {
             try {
                 configBlacklist.add(Material.valueOf(name.toUpperCase()));
             } catch (IllegalArgumentException e) {
-                SlimeAEPlugin.getInstance().getLogger().warning("[Reskin] 未知的材质名称: " + name);
+                SlimeAEPlugin.getInstance().getLogger().warning("[Reskin] 未知的材質名稱: " + name);
             }
         }
 

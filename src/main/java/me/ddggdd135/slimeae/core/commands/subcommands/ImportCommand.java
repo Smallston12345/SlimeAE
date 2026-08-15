@@ -22,7 +22,7 @@ public class ImportCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "导入存储元件数据";
+        return "導入存儲元件數據";
     }
 
     @Override
@@ -35,7 +35,7 @@ public class ImportCommand extends SubCommand {
     public boolean onCommand(
             @Nonnull CommandSender sender, @Nonnull Command command, @Nonnull String s, @Nonnull String[] args) {
         if (!sender.hasPermission("slimeae.admin")) {
-            sender.sendMessage(CMIChatColor.translate("&c你没有权限使用这个命令"));
+            sender.sendMessage(CMIChatColor.translate("&c你沒有權限使用這個命令"));
             return false;
         }
         if (args.length < 2) {
@@ -52,7 +52,7 @@ public class ImportCommand extends SubCommand {
             sender.sendMessage(CMIChatColor.translate("&c文件不存在: " + file.getAbsolutePath()));
             return false;
         }
-        sender.sendMessage(CMIChatColor.translate("&e正在导入 " + file.getName() + "..."));
+        sender.sendMessage(CMIChatColor.translate("&e正在導入 " + file.getName() + "..."));
         try {
             var mgr = SlimeAEPlugin.getV3DatabaseManager();
             ExportImportManager eim = new ExportImportManager(
@@ -60,9 +60,9 @@ public class ImportCommand extends SubCommand {
                     mgr.getTemplateRegistry(),
                     mgr.getSchemaManager().getDDL());
             int count = eim.importCell(file);
-            sender.sendMessage(CMIChatColor.translate("&a导入成功: " + count + " 个物品"));
+            sender.sendMessage(CMIChatColor.translate("&a導入成功: " + count + " 個物品"));
         } catch (Exception e) {
-            sender.sendMessage(CMIChatColor.translate("&c导入失败: " + e.getMessage()));
+            sender.sendMessage(CMIChatColor.translate("&c導入失敗: " + e.getMessage()));
         }
         return true;
     }

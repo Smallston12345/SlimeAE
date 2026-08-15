@@ -53,8 +53,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 /**
- * 物品操作工具类
- * 提供了一系列处理物品堆、存储和显示的实用方法
+ * 物品操作工具類
+ * 提供了一系列處理物品堆、存儲和顯示的實用方法
  */
 public class ItemUtils {
     public static final String DISPLAY_ITEM_KEY = "display_item";
@@ -82,11 +82,11 @@ public class ItemUtils {
 
     private static final NamespacedKey DISPLAY_ITEM_NS_KEY = new NamespacedKey("slimeae", DISPLAY_ITEM_KEY);
     /**
-     * 根据模板物品创建指定数量的物品堆数组
+     * 根據模板物品創建指定數量的物品堆數組
      *
      * @param template 模板物品
-     * @param amount   总数量
-     * @return 物品堆数组，每个物品堆不超过最大堆叠数
+     * @param amount   總數量
+     * @return 物品堆數組，每個物品堆不超過最大堆疊數
      */
     @Nonnull
     public static ItemStack[] createItems(@Nonnull ItemStack template, long amount) {
@@ -105,10 +105,10 @@ public class ItemUtils {
     }
 
     /**
-     * 将存储映射转换为物品堆数组
+     * 將存儲映射轉換為物品堆數組
      *
-     * @param storage 物品到数量的映射
-     * @return 物品堆数组
+     * @param storage 物品到數量的映射
+     * @return 物品堆數組
      */
     @Nonnull
     public static ItemStack[] createItems(@Nonnull ItemHashMap<Long> storage) {
@@ -140,10 +140,10 @@ public class ItemUtils {
     }
 
     /**
-     * 根据物品请求创建物品堆数组
+     * 根據物品請求創建物品堆數組
      *
-     * @param requests 物品请求数组
-     * @return 物品堆数组
+     * @param requests 物品請求數組
+     * @return 物品堆數組
      */
     @Nonnull
     public static ItemStack[] createItems(@Nonnull ItemRequest[] requests) {
@@ -155,10 +155,10 @@ public class ItemUtils {
     }
 
     /**
-     * 移除数量为0的物品堆
+     * 移除數量為0的物品堆
      *
-     * @param itemStacks 要处理的物品堆数组
-     * @return 处理后的物品堆数组
+     * @param itemStacks 要處理的物品堆數組
+     * @return 處理後的物品堆數組
      */
     @Nonnull
     public static ItemStack[] trimItems(@Nonnull ItemStack[] itemStacks) {
@@ -173,11 +173,11 @@ public class ItemUtils {
     }
 
     /**
-     * 检查存储中是否包含所有请求的物品
+     * 檢查存儲中是否包含所有請求的物品
      *
-     * @param storage  物品存储
-     * @param requests 物品请求数组
-     * @return 是否包含所有请求的物品
+     * @param storage  物品存儲
+     * @param requests 物品請求數組
+     * @return 是否包含所有請求的物品
      */
     public static boolean contains(@Nonnull ItemHashMap<Long> storage, @Nonnull ItemRequest[] requests) {
         for (ItemRequest request : requests) {
@@ -188,21 +188,21 @@ public class ItemUtils {
     }
 
     /**
-     * 检查存储中是否包含指定的物品请求
+     * 檢查存儲中是否包含指定的物品請求
      *
-     * @param storage 物品存储
-     * @param request 物品请求
-     * @return 是否包含请求的物品
+     * @param storage 物品存儲
+     * @param request 物品請求
+     * @return 是否包含請求的物品
      */
     public static boolean contains(@Nonnull ItemHashMap<Long> storage, @Nonnull ItemRequest request) {
         return storage.containsKey(request.getKey()) && storage.getKey(request.getKey()) >= request.getAmount();
     }
 
     /**
-     * 将物品存储映射转换为物品请求数组
+     * 將物品存儲映射轉換為物品請求數組
      *
-     * @param itemStacks 物品存储映射
-     * @return 物品请求数组
+     * @param itemStacks 物品存儲映射
+     * @return 物品請求數組
      */
     @Nonnull
     public static ItemRequest[] createRequests(@Nonnull ItemHashMap<Long> itemStacks) {
@@ -214,10 +214,10 @@ public class ItemUtils {
     }
 
     /**
-     * 获取物品堆数组中每种物品的数量
+     * 獲取物品堆數組中每種物品的數量
      *
-     * @param itemStacks 物品堆数组
-     * @return 物品到数量的映射
+     * @param itemStacks 物品堆數組
+     * @return 物品到數量的映射
      */
     @Nonnull
     public static ItemHashMap<Long> getAmounts(@Nonnull ItemStack[] itemStacks) {
@@ -249,11 +249,11 @@ public class ItemUtils {
     }
 
     /**
-     * 从源存储中移除指定的物品
+     * 從源存儲中移除指定的物品
      *
-     * @param source 源存储
-     * @param toTake 要移除的物品及数量
-     * @return 更新后的存储映射
+     * @param source 源存儲
+     * @param toTake 要移除的物品及數量
+     * @return 更新後的存儲映射
      */
     @Nonnull
     public static ItemHashMap<Long> takeItems(@Nonnull ItemHashMap<Long> source, @Nonnull ItemHashMap<Long> toTake) {
@@ -270,11 +270,11 @@ public class ItemUtils {
     }
 
     /**
-     * 向源存储中添加物品
+     * 向源存儲中添加物品
      *
-     * @param source 源存储
-     * @param toAdd  要添加的物品及数量
-     * @return 更新后的存储映射
+     * @param source 源存儲
+     * @param toAdd  要添加的物品及數量
+     * @return 更新後的存儲映射
      */
     @Nonnull
     public static ItemHashMap<Long> addItems(@Nonnull ItemHashMap<Long> source, @Nonnull ItemHashMap<Long> toAdd) {
@@ -291,9 +291,9 @@ public class ItemUtils {
     }
 
     /**
-     * 移除存储中数量为0或空的物品
+     * 移除存儲中數量為0或空的物品
      *
-     * @param storage 要清理的存储映射
+     * @param storage 要清理的存儲映射
      */
     public static void trim(@Nonnull ItemHashMap<Long> storage) {
         for (Iterator<Map.Entry<ItemKey, Long>> it = storage.keyEntrySet().iterator(); it.hasNext(); ) {
@@ -365,13 +365,13 @@ public class ItemUtils {
     }
 
     /**
-     * 获取方块菜单中指定槽位的物品存储
+     * 獲取方塊菜單中指定槽位的物品存儲
      *
-     * @param block        目标方块
-     * @param checkNetwork 是否检查网络
-     * @param isReadOnly   是否只读
-     * @param allowVanilla 是否允许原版容器
-     * @return 存储接口，如果无法获取则返回null
+     * @param block        目標方塊
+     * @param checkNetwork 是否檢查網絡
+     * @param isReadOnly   是否只讀
+     * @param allowVanilla 是否允許原版容器
+     * @return 存儲接口，如果無法獲取則返回null
      */
     @Nullable public static IStorage getStorage(
             @Nonnull Block block, boolean checkNetwork, boolean isReadOnly, boolean allowVanilla) {
@@ -716,12 +716,12 @@ public class ItemUtils {
     }
 
     /**
-     * 创建用于显示的物品堆
+     * 創建用於顯示的物品堆
      *
      * @param itemStack 原始物品堆
-     * @param amount    显示数量
+     * @param amount    顯示數量
      * @param addLore   是否添加描述
-     * @return 用于显示的物品堆
+     * @return 用於顯示的物品堆
      */
     @Nonnull
     public static ItemStack createDisplayItem(@Nonnull ItemStack itemStack, long amount, boolean addLore) {
@@ -729,13 +729,13 @@ public class ItemUtils {
     }
 
     /**
-     * 创建用于显示的物品堆
+     * 創建用於顯示的物品堆
      *
      * @param itemStack     原始物品堆
-     * @param amount        显示数量
+     * @param amount        顯示數量
      * @param addLore       是否添加描述
-     * @param addPinnedLore 是否添加置顶提示
-     * @return 用于显示的物品堆
+     * @param addPinnedLore 是否添加置頂提示
+     * @return 用於顯示的物品堆
      */
     @Nonnull
     public static ItemStack createDisplayItem(
@@ -750,8 +750,8 @@ public class ItemUtils {
 
         result.setAmount((int) Math.min(itemStack.getMaxStackSize(), Math.max(1, amount)));
 
-        // 性能优化：合并 lore 修改和 NBT 标记为单次 ItemMeta 操作，
-        // 避免分别调用 setLore + NBT.modify 造成两次序列化/反序列化
+        // 性能優化：合併 lore 修改和 NBT 標記為單次 ItemMeta 操作，
+        // 避免分別調用 setLore + NBT.modify 造成兩次序列化/反序列化
         ItemMeta meta = result.getItemMeta();
         if (meta != null) {
             if (addLore) {
@@ -759,9 +759,9 @@ public class ItemUtils {
                 if (lore == null) lore = new ArrayList<>();
 
                 lore.add("");
-                lore.add("&e物品数量 " + amount);
-                if (craftable) lore.add("&b可下单");
-                if (addPinnedLore) lore.add("&e===已置顶===");
+                lore.add("&e物品數量 " + amount);
+                if (craftable) lore.add("&b可下單");
+                if (addPinnedLore) lore.add("&e===已置頂===");
                 meta.setLore(CMIChatColor.translate(lore));
             }
             meta.getPersistentDataContainer().set(DISPLAY_ITEM_NS_KEY, PersistentDataType.BYTE, (byte) 1);
@@ -779,7 +779,7 @@ public class ItemUtils {
     public static String getItemName(@Nullable ItemStack itemStack) {
         if (itemStack == null || itemStack.getType().isAir()) return "";
 
-        // 使用 NBT API 读取 Slimefun ID，避免昂贵的 getByItem() → getItemMeta() 深拷贝
+        // 使用 NBT API 讀取 Slimefun ID，避免昂貴的 getByItem() → getItemMeta() 深拷貝
         String sfId = NBT.get(itemStack, x -> {
             ReadableNBT publicBukkitValues = x.getCompound("PublicBukkitValues");
             if (publicBukkitValues != null) {
@@ -789,15 +789,15 @@ public class ItemUtils {
         });
 
         if (sfId != null && !sfId.isEmpty()) {
-            // Slimefun 物品：通过 getById (O(1) HashMap) 获取名称，完全避免 getByItem
+            // Slimefun 物品：通過 getById (O(1) HashMap) 獲取名稱，完全避免 getByItem
             SlimefunItem sfItem = SlimefunItem.getById(sfId);
             if (sfItem != null) {
                 return sfItem.getItemName();
             }
         }
 
-        // 非 Slimefun 物品：检查是否有自定义 display name
-        // 通过 NBT 检查是否存在 display.Name，仅在存在时才调用 getItemMeta
+        // 非 Slimefun 物品：檢查是否有自定義 display name
+        // 通過 NBT 檢查是否存在 display.Name，僅在存在時才調用 getItemMeta
         boolean hasDisplayName = NBT.get(itemStack, x -> {
             ReadableNBT display = x.getCompound("display");
             if (display != null) {
@@ -873,8 +873,8 @@ public class ItemUtils {
                 if (y == null) y = new ItemStack(Material.AIR);
             }
 
-            // 不要直接修改原始 ItemStack 的 amount（会破坏 CraftItemStack 的 hashCode 稳定性），
-            // 改为创建副本
+            // 不要直接修改原始 ItemStack 的 amount（會破壞 CraftItemStack 的 hashCode 穩定性），
+            // 改為創建副本
             if (x.getType().isAir()) {
                 x = new ItemStack(Material.AIR, 0);
             }

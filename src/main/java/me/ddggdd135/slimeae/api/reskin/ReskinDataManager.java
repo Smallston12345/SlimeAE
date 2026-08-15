@@ -23,7 +23,7 @@ public class ReskinDataManager {
             + ChatColor.COLOR_CHAR + "e" + ChatColor.COLOR_CHAR + "s" + ChatColor.COLOR_CHAR + "k"
             + ChatColor.COLOR_CHAR + "i" + ChatColor.COLOR_CHAR + "n" + ChatColor.COLOR_CHAR + ":";
 
-    private static final String RESKIN_VISIBLE_PREFIX = ChatColor.GRAY + "外观: ";
+    private static final String RESKIN_VISIBLE_PREFIX = ChatColor.GRAY + "外觀: ";
 
     private ReskinDataManager() {}
 
@@ -141,7 +141,7 @@ public class ReskinDataManager {
     @Nonnull
     private static String getDisplayName(@Nonnull String type, @Nonnull String value) {
         if ("skull".equals(type)) {
-            return "自定义头颅";
+            return "自定義頭顱";
         }
         try {
             Material mat = Material.valueOf(value);

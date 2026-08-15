@@ -1,105 +1,105 @@
-#自动更新
-auto-update: true
-#自动保存间隔(s)
+#自動更新
+auto-update: false
+#自動保存間隔(s)
 auto-save-period: 300
 
-#调试模式
+#調試模式
 debug: false
 
-#接入蓬松科技
+#接入蓬鬆科技
 support-fluffy-machines: true
 
-# 自动合成相关设置
+# 自動合成相關設置
 auto-crafting:
-  # 每个网络最大同时进行的自动合成任务数
+  # 每個網絡最大同時進行的自動合成任務數
   max-tasks: 32
-  # 每个自动合成任务最大物品数量
+  # 每個自動合成任務最大物品數量
   max-amount: 100000
-  # 每个自动合成任务每tick最大设备处理数
+  # 每個自動合成任務每tick最大設備處理數
   max-devices-per-tick: 16384
-  # 合成卡冷却时间(tick)
+  # 合成卡冷卻時間(tick)
   crafting-card-cooldown: 200
-  # 并行合成设置
+  # 並行合成設置
   parallel:
     enabled: true
     max-parallelism: 16
-  # 持久化设置
+  # 持久化設置
   persistence:
     enabled: true
-    # 定期备份间隔(秒), 0=不定期备份
+    # 定期備份間隔(秒), 0=不定期備份
     backup-interval-seconds: 60
 
-# 链式总线相关设置
+# 鏈式總線相關設置
 chained-bus:
   async: true
 
-# 网络交换机设置
+# 網絡交換機設置
 networks-expansion-switch:
   allow-networks-to-ae: true
   allow-ae-to-networks: false
 
-# ME清除器设置
+# ME清除器設置
 me-cleaner:
   default: 131072
 
-# ME合成触发器设置
+# ME合成觸發器設置
 me-crafting-trigger:
   default: 64
 
-# ME标准发信器
+# ME標準發信器
 level-emitter:
   default: 64
 
-# ME材质转换机设置
+# ME材質轉換機設置
 reskin-machine:
-  # 是否启用材质转换功能
+  # 是否啓用材質轉換功能
   enable: true
-  # 是否允许使用玩家头颅纹理
+  # 是否允許使用玩家頭顱紋理
   allow-skull-textures: true
-  # 额外禁用的材质列表(除内置黑名单外)
+  # 額外禁用的材質列表(除內置黑名單外)
   material-blacklist: []
-  # 允许被转换的SlimeAE物品ID列表(留空则允许所有IMEObject物品)
+  # 允許被轉換的SlimeAE物品ID列表(留空則允許所有IMEObject物品)
   allowed-targets: []
 
-# 存储元件Lore前缀
-# 支持&颜色代码和&#RRGGBB十六进制颜色, 例如: &b, &e, &#EEDC82
+# 存儲元件Lore前綴
+# 支持&顏色代碼和&#RRGGBB十六進制顏色, 例如: &b, &e, &#EEDC82
 storage-cell-lore-prefix: "&#EEDC82"
 
-# 创造存储元件
+# 創造存儲元件
 enable_creative_cell: true
 
-#自动合成-addon
-#无尽
+#自動合成-addon
+#無盡
 enable_InfinityExpansion: true
 #星系
 enable_Galactifun: true
 #黑曜石科技
 enable_ObsidianExpansion: true
-#抑郁花园
+#抑鬱花園
 enable_ExoticGarden: true
-#网络拓展
+#網絡拓展
 enable_NetworksExpansion: true
-#网络量子工作台
+#網絡量子工作台
 enable_NTW_QUANTUM_WORKBENCH: true
 #末地科技
 enable_TranscEndence: true
-#逻辑
+#邏輯
 enable_LogiTech: true
-#乱序矩阵合成台
+#亂序矩陣合成台
 enable_FinalTECH: true
-#乱序不合理合成台
+#亂序不合理合成台
 enable_FinalTECH_BedrockCraftTable: true
 
-# 世界生成设置
+# 世界生成設置
 world-gen:
-  # 是否启用矿石生成
+  # 是否啓用礦石生成
   enable-ore-gen: true 
 
 storage:
-  # 数据库类型: sqlite / mysql
+  # 數據庫類型: sqlite / mysql
   backend: sqlite
-  # 是否使用独立数据库连接池（推荐开启）
-  # 设为 false 则回退到共享 Slimefun 连接池
+  # 是否使用獨立數據庫連接池（推薦開啓）
+  # 設為 false 則回退到共享 Slimefun 連接池
   independent-pool: false
 
   sqlite:
@@ -129,7 +129,7 @@ storage:
   auto-save-period: 10
   flush-on-cell-unload: false
   startup-verify-level: 1
-  # 备份
+  # 備份
   backup:
     enabled: true
     interval-hours: 24

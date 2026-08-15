@@ -29,7 +29,7 @@ public class WirelessTerminal extends SlimefunItem {
             e.cancel();
             Location location = getBindBlock(e.getItem());
             if (location == null) {
-                e.getPlayer().sendMessage(CMIChatColor.translate("&e使用ME安全终端将它绑定到AE网络"));
+                e.getPlayer().sendMessage(CMIChatColor.translate("&e使用ME安全終端將它綁定到AE網絡"));
                 return;
             }
             SlimefunBlockData slimefunBlockData = StorageCacheUtils.getBlock(location);
@@ -52,7 +52,7 @@ public class WirelessTerminal extends SlimefunItem {
             x.setString(LOCATION_KEY, location);
         });
 
-        itemStack.setLore(CMIChatColor.translate(List.of("", "&e已绑定到" + location)));
+        itemStack.setLore(CMIChatColor.translate(List.of("", "&e已綁定到" + location)));
     }
 
     @Nullable public static Location getBindBlock(@Nonnull ItemStack itemStack) {

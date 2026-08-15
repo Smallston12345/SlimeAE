@@ -40,13 +40,13 @@ public class ChargedStaff extends SlimefunItem implements Rechargeable {
             }
 
             Location eyeLoc = player.getEyeLocation();
-            Vector direction = eyeLoc.getDirection().normalize().clone(); // 修复向量修改问题
+            Vector direction = eyeLoc.getDirection().normalize().clone(); // 修復向量修改問題
 
             boolean hit = false;
             for (int i = 0; i < RANGE; i++) {
                 Location checkLoc = eyeLoc.clone().add(direction.clone().multiply(i));
 
-                // 方块碰撞检测
+                // 方塊碰撞檢測
                 if (checkLoc.getBlock().getType().isSolid()) {
                     playMissEffect(checkLoc);
                     break;
@@ -76,7 +76,7 @@ public class ChargedStaff extends SlimefunItem implements Rechargeable {
     }
 
     private void applyDamage(LivingEntity target, Player damager) {
-        // 创建自定义伤害事件（绕过护甲计算）
+        // 創建自定義傷害事件（繞過護甲計算）
         EntityDamageByEntityEvent event = new EntityDamageByEntityEvent(damager, target, DamageCause.CUSTOM, DAMAGE);
         Bukkit.getPluginManager().callEvent(event);
 
@@ -84,12 +84,12 @@ public class ChargedStaff extends SlimefunItem implements Rechargeable {
             double finalHealth = target.getHealth() - DAMAGE;
             target.setHealth(Math.max(finalHealth, 0));
 
-            // 击退效果
+            // 擊退效果
             Vector knockback =
                     damager.getEyeLocation().getDirection().multiply(1.2).setY(0.4);
             target.setVelocity(knockback);
 
-            // 伤害特效
+            // 傷害特效
             spawnDamageParticles(target);
         }
 

@@ -19,7 +19,7 @@ public class SlimefunBlockPopulator extends BlockPopulator {
 
     @Override
     public void populate(@Nonnull World world, @Nonnull Random random, @Nonnull Chunk source) {
-        // 使用缓存的配置值
+        // 使用緩存的配置值
         if (!enableOreGen) {
             return;
         }

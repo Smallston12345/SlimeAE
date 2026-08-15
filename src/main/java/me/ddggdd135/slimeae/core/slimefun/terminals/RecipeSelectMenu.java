@@ -45,7 +45,7 @@ public final class RecipeSelectMenu {
             @Nonnull RecipeSelectCallback callback) {
         List<CraftingRecipe> matches = findMatchingRecipes(inputs, selectedType);
         if (matches.isEmpty()) {
-            player.sendMessage("§c没有找到匹配的配方");
+            player.sendMessage("§c沒有找到匹配的配方");
             return;
         }
         open(player, 0, matches, backAction, callback);
@@ -60,7 +60,7 @@ public final class RecipeSelectMenu {
         int maxPage = Math.max(0, (recipes.size() - 1) / ITEM_SLOTS.length);
         int safePage = Math.min(Math.max(page, 0), maxPage);
 
-        ChestMenu menu = new ChestMenu("样板合成 - 选择配方");
+        ChestMenu menu = new ChestMenu("樣板合成 - 選擇配方");
         menu.setSize(SIZE);
 
         for (int slot : BORDER_SLOTS) {
@@ -74,7 +74,7 @@ public final class RecipeSelectMenu {
 
         if (safePage > 0) {
             menu.addItem(
-                    PREV_SLOT, new AdvancedCustomItemStack(Material.RED_STAINED_GLASS_PANE, "&c上一页"), (p, s, i, a) -> {
+                    PREV_SLOT, new AdvancedCustomItemStack(Material.RED_STAINED_GLASS_PANE, "&c上一頁"), (p, s, i, a) -> {
                         open(p, safePage - 1, recipes, backAction, callback);
                         return false;
                     });
@@ -84,7 +84,7 @@ public final class RecipeSelectMenu {
 
         if (safePage < maxPage) {
             menu.addItem(
-                    NEXT_SLOT, new AdvancedCustomItemStack(Material.LIME_STAINED_GLASS_PANE, "&a下一页"), (p, s, i, a) -> {
+                    NEXT_SLOT, new AdvancedCustomItemStack(Material.LIME_STAINED_GLASS_PANE, "&a下一頁"), (p, s, i, a) -> {
                         open(p, safePage + 1, recipes, backAction, callback);
                         return false;
                     });
@@ -181,24 +181,24 @@ public final class RecipeSelectMenu {
     private static ItemStack createRecipeIcon(@Nonnull CraftingRecipe recipe) {
         ItemStack[] outputs = recipe.getOutput();
         if (outputs.length == 0) {
-            return new AdvancedCustomItemStack(Material.BARRIER, "&c未知产物");
+            return new AdvancedCustomItemStack(Material.BARRIER, "&c未知產物");
         }
 
         ItemStack display = outputs[0].clone();
         List<String> extraLore = new ArrayList<>();
         extraLore.add("");
-        extraLore.add("&a输入:");
+        extraLore.add("&a輸入:");
         for (ItemStack input : recipe.getInput()) {
             if (input == null || input.getType().isAir()) continue;
             extraLore.add("  &e- &f" + ItemUtils.getItemName(input) + " &7x" + input.getAmount());
         }
-        extraLore.add("&e输出:");
+        extraLore.add("&e輸出:");
         for (ItemStack output : outputs) {
             if (output == null || output.getType().isAir()) continue;
             extraLore.add("  &e- &f" + ItemUtils.getItemName(output) + " &7x" + output.getAmount());
         }
         extraLore.add("");
-        extraLore.add("&7> 单击编码样板");
+        extraLore.add("&7> 單擊編碼樣板");
 
         ItemMeta meta = display.getItemMeta();
         if (meta != null) {

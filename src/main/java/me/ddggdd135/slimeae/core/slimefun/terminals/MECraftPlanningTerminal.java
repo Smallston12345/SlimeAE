@@ -46,7 +46,7 @@ public class MECraftPlanningTerminal extends METerminal {
 
         NetworkInfo info = SlimeAEPlugin.getNetworkData().getNetworkInfo(block.getLocation());
         if (info == null) {
-            // 清空显示槽
+            // 清空顯示槽
             for (int slot : getDisplaySlots()) {
                 blockMenu.replaceExistingItem(slot, MenuItems.EMPTY);
                 blockMenu.addMenuClickHandler(slot, ChestMenuUtils.getEmptyClickHandler());
@@ -109,12 +109,12 @@ public class MECraftPlanningTerminal extends METerminal {
         ItemStack displayItem = ItemUtils.createDisplayItem(itemStack, stock, false, false);
         ItemMeta meta = displayItem.getItemMeta();
         ArrayList<String> lore = new ArrayList<>();
-        lore.add("&7当前库存: &f" + stock);
+        lore.add("&7當前庫存: &f" + stock);
         lore.add("");
         setRecipeLore(recipe, lore, storage);
         lore.add("");
         lore.add("  &e可合成");
-        if (entry.isPinned()) lore.add("&e===已置顶===");
+        if (entry.isPinned()) lore.add("&e===已置頂===");
         meta.setLore(CMIChatColor.translate(lore));
         displayItem.setItemMeta(meta);
         menu.replaceExistingItem(slot, displayItem);
@@ -143,7 +143,7 @@ public class MECraftPlanningTerminal extends METerminal {
             String itemName = ItemUtils.getItemName(entry.getKey());
             Long matStock = storage.get(entry.getKey());
             long matStockVal = matStock != null ? matStock : 0L;
-            lore.add("  &f" + itemName + " &ex " + entry.getValue() + " &7(库存: &f" + matStockVal + "&7)");
+            lore.add("  &f" + itemName + " &ex " + entry.getValue() + " &7(庫存: &f" + matStockVal + "&7)");
         }
     }
 
@@ -159,7 +159,7 @@ public class MECraftPlanningTerminal extends METerminal {
             return;
         }
         player.closeInventory();
-        player.sendMessage(CMIChatColor.translate("&e输入合成数量 &7(输入cancel取消)"));
+        player.sendMessage(CMIChatColor.translate("&e輸入合成數量 &7(輸入cancel取消)"));
         ChatUtils.awaitInput(player, msg -> {
             if (!SlimeAEPlugin.getNetworkData().AllNetworkData.contains(info)) return;
             Bukkit.getScheduler().runTaskAsynchronously(SlimeAEPlugin.getInstance(), () -> {
@@ -167,12 +167,12 @@ public class MECraftPlanningTerminal extends METerminal {
                     int amount = Integer.parseInt(msg);
                     if (amount > NetworkInfo.getMaxCraftingAmount()) {
                         player.sendMessage(
-                                CMIChatColor.translate("&c&l一次最多只能合成" + NetworkInfo.getMaxCraftingAmount() + "个物品"));
+                                CMIChatColor.translate("&c&l一次最多隻能合成" + NetworkInfo.getMaxCraftingAmount() + "個物品"));
                         reopenTerminal(player, block);
                         return;
                     }
                     if (amount <= 0) {
-                        player.sendMessage(CMIChatColor.translate("&c&l请输入大于0的数字"));
+                        player.sendMessage(CMIChatColor.translate("&c&l請輸入大於0的數字"));
                         reopenTerminal(player, block);
                         return;
                     }
@@ -192,15 +192,15 @@ public class MECraftPlanningTerminal extends METerminal {
                         menu.addMenuClickHandler(acceptSlot, (p, s, itemStack1, action) -> {
                             if (info.getAutoCraftingSessions().size() >= NetworkInfo.getMaxCraftingSessions()) {
                                 player.sendMessage(CMIChatColor.translate(
-                                        "&c&l这个网络已经有" + NetworkInfo.getMaxCraftingSessions() + "个合成任务了"));
+                                        "&c&l這個網絡已經有" + NetworkInfo.getMaxCraftingSessions() + "個合成任務了"));
                                 task.dispose();
                                 return false;
                             }
                             if (task.start()) {
-                                player.sendMessage(CMIChatColor.translate("&a&l成功规划了合成任务"));
+                                player.sendMessage(CMIChatColor.translate("&a&l成功規劃了合成任務"));
                                 task.refreshGUI(54);
                             } else {
-                                player.sendMessage(CMIChatColor.translate("&c&l网络状态已变化，合成任务未启动"));
+                                player.sendMessage(CMIChatColor.translate("&c&l網絡狀態已變化，合成任務未啓動"));
                                 task.dispose();
                             }
                             return false;
@@ -215,10 +215,10 @@ public class MECraftPlanningTerminal extends METerminal {
                         menu.open(player);
                     });
                 } catch (NumberFormatException e) {
-                    player.sendMessage(CMIChatColor.translate("&c&l无效的数字"));
+                    player.sendMessage(CMIChatColor.translate("&c&l無效的數字"));
                     reopenTerminal(player, block);
                 } catch (NoEnoughMaterialsException e) {
-                    player.sendMessage(CMIChatColor.translate("&c&l没有足够的材料:"));
+                    player.sendMessage(CMIChatColor.translate("&c&l沒有足夠的材料:"));
                     for (Map.Entry<ItemStack, Long> entry :
                             e.getMissingMaterials().entrySet()) {
                         String itemName = ItemUtils.getItemName(entry.getKey());
@@ -230,7 +230,7 @@ public class MECraftPlanningTerminal extends METerminal {
                     reopenTerminal(player, block);
                 }
             });
-            player.sendMessage(CMIChatColor.translate("&a&l计算中..."));
+            player.sendMessage(CMIChatColor.translate("&a&l計算中..."));
         });
     }
 
@@ -271,7 +271,7 @@ public class MECraftPlanningTerminal extends METerminal {
             }
         }
 
-        // 仅显示置顶物品，而不再多余显示在原位置。
+        // 僅顯示置頂物品，而不再多餘顯示在原位置。
         // Iterator<RecipeEntry> iterator = entries.iterator();
         // while (iterator.hasNext()) {
         //     RecipeEntry entry = iterator.next();
@@ -288,9 +288,9 @@ public class MECraftPlanningTerminal extends METerminal {
         if (filter.isEmpty()) return;
         if (SlimeAEPlugin.getJustEnoughGuideIntegration().isLoaded()) {
             boolean isPinyinSearch = JustEnoughGuide.getConfigManager().isPinyinSearch();
-            // F1: 使用缓存的搜索结果
+            // F1: 使用緩存的搜索結果
             List<SlimefunItem> slimefunItemsList = getCachedFilterItems(player, filter, isPinyinSearch);
-            // F4: List→HashSet 优化 contains 查找为 O(1)
+            // F4: List→HashSet 優化 contains 查找為 O(1)
             Set<SlimefunItem> slimefunItemSet = new HashSet<>(slimefunItemsList);
             entries.removeIf(entry -> doFilterWithJEG(entry.getItemStack(), slimefunItemSet, filter));
         } else {
@@ -309,7 +309,7 @@ public class MECraftPlanningTerminal extends METerminal {
     }
 
     /**
-     * 一个用映射配方和 DisplayItem 的类
+     * 一個用映射配方和 DisplayItem 的類
      */
     private static class RecipeEntry {
         private final AbstractMap.SimpleEntry<ItemStack, Long> itemStack;

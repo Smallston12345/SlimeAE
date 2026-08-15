@@ -66,16 +66,16 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
     public static final String SORT_KEY = "sort";
     public static final String FILTER_KEY = "filter";
 
-    // === F1: 搜索结果缓存 ===
+    // === F1: 搜索結果緩存 ===
     private static final Map<String, List<SlimefunItem>> searchCache = new ConcurrentHashMap<>();
     private static final Map<String, Long> searchCacheTime = new ConcurrentHashMap<>();
-    private static final long SEARCH_CACHE_TTL = 5000; // 5秒缓存生存期
-    private static final int SEARCH_CACHE_MAX_SIZE = 50; // 最多缓存50个不同的filter
+    private static final long SEARCH_CACHE_TTL = 5000; // 5秒緩存生存期
+    private static final int SEARCH_CACHE_MAX_SIZE = 50; // 最多緩存50個不同的filter
 
-    // === F7: 排序结果缓存（每个终端位置一份） ===
+    // === F7: 排序結果緩存（每個終端位置一份） ===
     private static final Map<Location, SortedItemsCache> sortedItemsCacheMap = new ConcurrentHashMap<>();
 
-    // === F8: 每个槽位的上一次显示状态缓存 ===
+    // === F8: 每個槽位的上一次顯示狀態緩存 ===
     private static final Map<Location, DisplaySlotCache> displaySlotCacheMap = new ConcurrentHashMap<>();
 
     private static final Map<ItemStack, String> sortKeyCache = new ConcurrentHashMap<>();
@@ -149,7 +149,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
                 if (blockMenu != null) {
                     blockMenu.dropItems(b.getLocation(), getInputSlot());
                 }
-                // 清理缓存，防止内存泄漏
+                // 清理緩存，防止內存泄漏
                 clearSortedItemsCache(b.getLocation());
             }
         };
@@ -205,7 +205,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
 
         NetworkInfo info = SlimeAEPlugin.getNetworkData().getNetworkInfo(block.getLocation());
         if (info == null) {
-            // 清空显示槽
+            // 清空顯示槽
             for (int slot : getDisplaySlots()) {
                 blockMenu.replaceExistingItem(slot, MenuItems.EMPTY);
                 blockMenu.addMenuClickHandler(slot, ChestMenuUtils.getEmptyClickHandler());
@@ -220,13 +220,13 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
         if (viewers.isEmpty()) return;
         Player player = (Player) viewers.get(0);
 
-        // 获取过滤器
+        // 獲取過濾器
         String filter = getFilter(block).toLowerCase(Locale.ROOT);
         updateFilterButton(blockMenu, filter);
         String sortKey = StorageCacheUtils.getData(block.getLocation(), SORT_KEY);
         int sortId = (sortKey != null) ? Integer.parseInt(sortKey) : 0;
 
-        // F5: 计算存储内容的轻量级哈希（size + 总量和 + 物品类型哈希）用于脏检测
+        // F5: 計算存儲內容的輕量級哈希（size + 總量和 + 物品類型哈希）用於髒檢測
         Location loc = block.getLocation();
         int storageSize = storage.size();
         long storageTotalAmount = 0;
@@ -236,7 +236,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
             storageKeyHash = storageKeyHash * 31 + entry.getKey().getType().hashCode();
         }
 
-        // F7: 检查排序结果缓存
+        // F7: 檢查排序結果緩存
         SortedItemsCache cachedResult = sortedItemsCacheMap.get(loc);
         List<Map.Entry<ItemStack, Long>> items;
         int pinnedCount = 0;
@@ -249,20 +249,20 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
                         storageTotalAmount,
                         storageKeyHash,
                         storage instanceof CreativeItemMap)) {
-            // F5+F7: 缓存命中，数据未变化，复用上次的过滤+排序结果
+            // F5+F7: 緩存命中，數據未變化，複用上次的過濾+排序結果
             items = cachedResult.items;
             pinnedCount = cachedResult.pinnedCount;
         } else {
-            // 过滤和排序逻辑
+            // 過濾和排序邏輯
             items = new ArrayList<>(storage.entrySet());
             if (!filter.isEmpty()) {
                 if (!SlimeAEPlugin.getJustEnoughGuideIntegration().isLoaded())
                     items.removeIf(x -> doFilterNoJEG(x, filter));
                 else {
                     boolean isPinyinSearch = JustEnoughGuide.getConfigManager().isPinyinSearch();
-                    // F1: 使用缓存的搜索结果
+                    // F1: 使用緩存的搜索結果
                     List<SlimefunItem> slimefunItemsList = getCachedFilterItems(player, filter, isPinyinSearch);
-                    // F4: List→HashSet 优化 contains 查找为 O(1)
+                    // F4: List→HashSet 優化 contains 查找為 O(1)
                     Set<SlimefunItem> slimefunItemSet = new HashSet<>(slimefunItemsList);
                     items.removeIf(x -> doFilterWithJEG(x, slimefunItemSet, filter));
                 }
@@ -283,7 +283,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
                 }
             }
 
-            // 更新缓存
+            // 更新緩存
             sortedItemsCacheMap.put(
                     loc,
                     new SortedItemsCache(
@@ -297,7 +297,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
                             pinnedCount));
         }
 
-        // 计算分页
+        // 計算分頁
         int page = getPage(block);
         int maxPage = (int) Math.max(0, Math.ceil(items.size() / (double) getDisplaySlots().length) - 1);
         if (page > maxPage) {
@@ -305,7 +305,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
             setPage(block, page);
         }
 
-        // 显示当前页的物品
+        // 顯示當前頁的物品
         int startIndex = page * getDisplaySlots().length;
         int endIndex = startIndex + getDisplaySlots().length;
 
@@ -316,13 +316,13 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
             }
         }
 
-        // F8: 获取或创建当前位置的显示槽位缓存
+        // F8: 獲取或創建當前位置的顯示槽位緩存
         DisplaySlotCache slotCache = displaySlotCacheMap.computeIfAbsent(loc, k -> new DisplaySlotCache());
 
         for (int i = 0; i < getDisplaySlots().length && (i + startIndex) < endIndex; i++) {
             int slot = getDisplaySlots()[i];
             if (i + startIndex >= items.size()) {
-                // F8: 检查是否已经是空槽
+                // F8: 檢查是否已經是空槽
                 if (!slotCache.isEmptySlot(slot)) {
                     blockMenu.replaceExistingItem(slot, MenuItems.EMPTY);
                     blockMenu.addMenuClickHandler(slot, ChestMenuUtils.getEmptyClickHandler());
@@ -345,9 +345,9 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
             boolean isPinned = i < pinnedCount - page * getDisplaySlots().length;
             long amount = entry.getValue();
 
-            // F8: 检查此槽位的物品和数量是否有变化
+            // F8: 檢查此槽位的物品和數量是否有變化
             if (slotCache.isUnchanged(slot, itemStack, amount, isPinned)) {
-                continue; // 跳过未变化的槽位
+                continue; // 跳過未變化的槽位
             }
 
             blockMenu.replaceExistingItem(slot, ItemUtils.createDisplayItem(itemStack, amount, true, isPinned));
@@ -381,7 +381,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
                         if (pinned == null) pinned = new ArrayList<>();
                         if (!pinned.contains(template.asOne())) pinnedManager.addPinned(player, template);
                         else pinnedManager.removePinned(player, template);
-                        // F7: 置顶变化，使排序缓存失效，让 tick 刷新 GUI
+                        // F7: 置頂變化，使排序緩存失效，讓 tick 刷新 GUI
                         clearSortedItemsCache(block.getLocation());
                         return false;
                     }
@@ -407,8 +407,8 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
                         }
                     }
                 }
-                // 性能优化：不再在每次点击后立即调用 updateGui，
-                // 让 tick 循环自然刷新 GUI，避免快速点击导致的 TPS 骤降
+                // 性能優化：不再在每次點擊後立即調用 updateGui，
+                // 讓 tick 循環自然刷新 GUI，避免快速點擊導致的 TPS 驟降
                 clearSortedItemsCache(block.getLocation());
                 return false;
             }
@@ -487,7 +487,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
             if (clickAction.isShiftClicked()) {
                 String filter = getFilter(block);
                 if (filter.isEmpty()) {
-                    player.sendMessage(CMIChatColor.translate("&c&l你还没有设置过滤器"));
+                    player.sendMessage(CMIChatColor.translate("&c&l你還沒有設置過濾器"));
                     player.closeInventory();
                     return false;
                 }
@@ -502,13 +502,13 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
             }
 
             player.closeInventory();
-            player.sendMessage(ChatColor.YELLOW + "请输入你想要过滤的物品名称(显示名)或类型");
+            player.sendMessage(ChatColor.YELLOW + "請輸入你想要過濾的物品名稱(顯示名)或類型");
             ChatUtils.awaitInput(player, filter -> {
                 if (filter.isBlank()) {
                     return;
                 }
                 setFilter(block, filter.toLowerCase(Locale.ROOT));
-                player.sendMessage(ChatColor.GREEN + "已启用过滤器");
+                player.sendMessage(ChatColor.GREEN + "已啓用過濾器");
                 menu.open(player);
             });
 
@@ -588,7 +588,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
     }
 
     /**
-     * 使用 Set 参数的 JEG 过滤方法 (F4: HashSet 优化)
+     * 使用 Set 參數的 JEG 過濾方法 (F4: HashSet 優化)
      */
     protected boolean doFilterWithJEG(Map.Entry<ItemStack, Long> x, Set<SlimefunItem> slimefunItems, String filter) {
         ItemStack item = x.getKey();
@@ -596,7 +596,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
             String displayName = ItemStackHelper.getDisplayName(item);
             String cleanName = ChatColor.stripColor(displayName).toLowerCase(Locale.ROOT);
 
-            // F2: 使用拼音缓存
+            // F2: 使用拼音緩存
             String pyName = PinyinCache.toPinyinFull(cleanName);
             String pyFirstLetter = PinyinCache.toPinyinFirstLetter(cleanName);
             boolean matches = cleanName.contains(filter)
@@ -610,9 +610,9 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
     }
 
     /**
-     * F1: 获取缓存的搜索结果。
-     * 以 filter 字符串为 key，缓存 filterItems() 返回的 List<SlimefunItem>。
-     * 当过滤器未变化时（TTL 内），直接复用缓存。
+     * F1: 獲取緩存的搜索結果。
+     * 以 filter 字符串為 key，緩存 filterItems() 返回的 List<SlimefunItem>。
+     * 當過濾器未變化時（TTL 內），直接複用緩存。
      */
     protected List<SlimefunItem> getCachedFilterItems(Player player, String filter, boolean isPinyinSearch) {
         long now = System.currentTimeMillis();
@@ -625,7 +625,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
         SearchGroup group = new SearchGroup(null, player, filter, isPinyinSearch);
         List<SlimefunItem> result = group.filterItems(player, filter, isPinyinSearch);
 
-        // 缓存大小限制，防止内存泄漏
+        // 緩存大小限制，防止內存泄漏
         if (searchCache.size() >= SEARCH_CACHE_MAX_SIZE) {
             clearSearchCache();
         }
@@ -636,7 +636,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
     }
 
     /**
-     * 清空搜索缓存
+     * 清空搜索緩存
      */
     public static void clearSearchCache() {
         searchCache.clear();
@@ -644,7 +644,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
     }
 
     /**
-     * 清空指定位置的排序结果缓存和显示槽位缓存
+     * 清空指定位置的排序結果緩存和顯示槽位緩存
      */
     public static void clearSortedItemsCache(@Nonnull Location loc) {
         sortedItemsCacheMap.remove(loc);
@@ -653,7 +653,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
     }
 
     /**
-     * 清空所有排序结果缓存和显示槽位缓存
+     * 清空所有排序結果緩存和顯示槽位緩存
      */
     public static void clearAllSortedItemsCache() {
         sortedItemsCacheMap.clear();
@@ -663,9 +663,9 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
     }
 
     /**
-     * F5+F7: 排序结果缓存内部类
-     * 存储上一次的过滤、排序、置顶结果，避免每 tick 重复计算
-     * 使用 storage size + total amount + filter + sort 作为脏检测条件
+     * F5+F7: 排序結果緩存內部類
+     * 存儲上一次的過濾、排序、置頂結果，避免每 tick 重複計算
+     * 使用 storage size + total amount + filter + sort 作為髒檢測條件
      */
     private static class SortedItemsCache {
         final String filter;
@@ -677,7 +677,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
         final List<Map.Entry<ItemStack, Long>> items;
         final int pinnedCount;
         final long createTime;
-        private static final long CACHE_TTL = 500; // 500ms 缓存超时
+        private static final long CACHE_TTL = 500; // 500ms 緩存超時
 
         SortedItemsCache(
                 String filter,
@@ -717,11 +717,11 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
     }
 
     /**
-     * F8: 显示槽位缓存内部类
-     * 记录每个槽位上一次显示的物品类型和数量，避免无谓的 replaceExistingItem + createDisplayItem
+     * F8: 顯示槽位緩存內部類
+     * 記錄每個槽位上一次顯示的物品類型和數量，避免無謂的 replaceExistingItem + createDisplayItem
      */
     private static class DisplaySlotCache {
-        // slot -> 编码：物品类型 + 数量 + 是否置顶
+        // slot -> 編碼：物品類型 + 數量 + 是否置頂
         private final Map<Integer, SlotState> slotStates = new HashMap<>();
 
         boolean isEmptySlot(int slot) {
@@ -792,7 +792,7 @@ public class METerminal extends TickingBlock implements IMEObject, InventoryBloc
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.setDisplayName(CMIChatColor.translate("&a搜索中: &f" + filter));
-            meta.setLore(CMIChatColor.translate(List.of("", "&e左键修改过滤器", "&e右键清除过滤器", "&aShift点击将在粘液书中搜索当前物品")));
+            meta.setLore(CMIChatColor.translate(List.of("", "&e左鍵修改過濾器", "&e右鍵清除過濾器", "&aShift點擊將在粘液書中搜索當前物品")));
             meta.addEnchant(Enchantment.LUCK, 1, true);
             meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
             item.setItemMeta(meta);

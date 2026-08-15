@@ -29,20 +29,20 @@ commands:
 
 permissions:
   slimeae.applyuuid:
-    description: "修改此存储元件的UUID"
+    description: "修改此存儲元件的UUID"
     default: op
   slimeae.cleardata:
-    description: "清空存储元件的数据"
+    description: "清空存儲元件的數據"
     default: op
   slimeae.reload:
-    description: "重新加载配置文件"
+    description: "重新加載配置文件"
     default: op
   slimeae.savedata:
-    description: "保存AE数据"
+    description: "保存AE數據"
     default: op
   slimeae.uuid:
-    description: "获取此存储元件的UUID"
+    description: "獲取此存儲元件的UUID"
     default: op
   slimeae.viewitems:
-    description: "查看存储元件中的物品"
+    description: "查看存儲元件中的物品"
     default: op

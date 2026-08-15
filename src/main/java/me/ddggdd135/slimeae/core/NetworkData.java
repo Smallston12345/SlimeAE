@@ -163,8 +163,8 @@ public class NetworkData {
             if (si instanceof IMEVirtualCraftDevice vcd) {
                 networkWideSupportedTypes.addAll(vcd.getSupportedCraftTypes());
             } else if (si instanceof IMECraftDevice) {
-                // 非 IMEVirtualCraftDevice 的 IMECraftDevice，无法提前知道支持哪些类型
-                // 但这种情况在当前代码中很少见，忽略即可
+                // 非 IMEVirtualCraftDevice 的 IMECraftDevice，無法提前知道支持哪些類型
+                // 但這種情況在當前代碼中很少見，忽略即可
             }
         }
 
@@ -184,7 +184,7 @@ public class NetworkData {
             } else {
                 holderRecipes = slimefunItem.getSupportedRecipes(location.getBlock());
             }
-            // 先用邻接设备匹配
+            // 先用鄰接設備匹配
             for (Block device : devices) {
                 SlimefunBlockData blockData =
                         Slimefun.getDatabaseManager().getBlockDataController().getBlockData(device.getLocation());
@@ -240,14 +240,14 @@ public class NetworkData {
             }
         }
 
-        // 先计算新的配方缓存快照
+        // 先計算新的配方緩存快照
         Set<CraftingRecipe> newCachedRecipes = new HashSet<>();
         for (Set<CraftingRecipe> recipes : newRecipeMap.values()) {
             newCachedRecipes.addAll(recipes);
         }
 
-        // 原子地替换底层数据：先设置 F9 缓存快照，使 getRecipes() 返回新结果，
-        // 然后再更新底层数据结构。这避免了 clear()+putAll() 之间的竞态条件。
+        // 原子地替換底層數據：先設置 F9 緩存快照，使 getRecipes() 返回新結果，
+        // 然後再更新底層數據結構。這避免了 clear()+putAll() 之間的競態條件。
         info.setRecipeCache(Collections.unmodifiableSet(newCachedRecipes));
         info.setOutputIndex(newOutputIndex);
         info.setRecipeToHolders(newRecipeToHolders);

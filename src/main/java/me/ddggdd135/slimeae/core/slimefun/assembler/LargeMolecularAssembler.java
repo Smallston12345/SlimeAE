@@ -32,7 +32,7 @@ import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 
 public class LargeMolecularAssembler extends TickingBlock
-        // 如果不是TickingBlock的话 玩家不打开一次方块就没法自动合成 奇怪的bug
+        // 如果不是TickingBlock的話 玩家不打開一次方塊就沒法自動合成 奇怪的bug
         implements IMEVirtualCraftDevice, InventoryBlock, ICardHolder {
 
     @Override

@@ -11,14 +11,14 @@ import javax.annotation.Nullable;
 
 public class ReflectionUtils {
     /**
-     * 使用反射调用对象的私有方法，并返回泛型类型的值。
+     * 使用反射調用對象的私有方法，並返回泛型類型的值。
      *
-     * @param object        要调用方法的对象实例
-     * @param methodName 私有方法的名称
-     * @param args       调用方法时传递的参数，如果方法不需要参数，则传递空数组或null
-     * @param <T>        返回值的泛型类型
-     * @return 方法的返回值，如果方法返回void或调用失败，则返回null
-     * @throws RuntimeException 如果反射调用失败
+     * @param object        要調用方法的對象實例
+     * @param methodName 私有方法的名稱
+     * @param args       調用方法時傳遞的參數，如果方法不需要參數，則傳遞空數組或null
+     * @param <T>        返回值的泛型類型
+     * @return 方法的返回值，如果方法返回void或調用失敗，則返回null
+     * @throws RuntimeException 如果反射調用失敗
      */
     @Nullable public static <T> T invokePrivateMethod(
             @Nonnull Object object,
@@ -34,13 +34,13 @@ public class ReflectionUtils {
                 }
 
                 try {
-                    // 获取Method对象
+                    // 獲取Method對象
                     Method method = clazz.getDeclaredMethod(methodName, parameterTypes);
 
-                    // 设置访问权限为true，允许访问私有方法
+                    // 設置訪問權限為true，允許訪問私有方法
                     method.setAccessible(true);
 
-                    // 调用方法
+                    // 調用方法
                     return (T) method.invoke(object, args);
                 } catch (NoSuchMethodException ignored) {
                 }

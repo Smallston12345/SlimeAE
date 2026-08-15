@@ -57,10 +57,10 @@ public abstract class DatabaseController<TData> {
         try {
             int waitSeconds = 0;
             while (activeWriteTasks.get() > 0) {
-                logger.log(Level.INFO, "数据保存中... 队列中还有: {0} 个", activeWriteTasks.get());
+                logger.log(Level.INFO, "數據保存中... 隊列中還有: {0} 個", activeWriteTasks.get());
                 TimeUnit.SECONDS.sleep(1);
                 if (++waitSeconds >= 300) {
-                    logger.log(Level.WARNING, "写入任务超时 (300s), 剩余任务: {0}", activeWriteTasks.get());
+                    logger.log(Level.WARNING, "寫入任務超時 (300s), 剩餘任務: {0}", activeWriteTasks.get());
                     break;
                 }
             }
@@ -70,12 +70,12 @@ public abstract class DatabaseController<TData> {
                 writeExecutor.awaitTermination(5, TimeUnit.SECONDS);
             }
         } catch (InterruptedException e) {
-            logger.log(Level.WARNING, "数据保存被中断", e);
+            logger.log(Level.WARNING, "數據保存被中斷", e);
             writeExecutor.shutdownNow();
         }
 
         drainScheduledTasks();
-        logger.info("数据保存成功.");
+        logger.info("數據保存成功.");
     }
 
     private void drainScheduledTasks() {
@@ -86,14 +86,14 @@ public abstract class DatabaseController<TData> {
         }
         if (remaining.isEmpty()) return;
 
-        logger.log(Level.INFO, "正在处理 {0} 个剩余的计划写入任务", remaining.size());
+        logger.log(Level.INFO, "正在處理 {0} 個剩餘的計劃寫入任務", remaining.size());
         for (Queue<Runnable> tasks : remaining.values()) {
             Runnable task;
             while ((task = tasks.poll()) != null) {
                 try {
                     task.run();
                 } catch (Exception e) {
-                    logger.log(Level.WARNING, "同步写入失败: " + e.getMessage(), e);
+                    logger.log(Level.WARNING, "同步寫入失敗: " + e.getMessage(), e);
                 }
             }
         }
@@ -168,7 +168,7 @@ public abstract class DatabaseController<TData> {
                 }
             });
         } catch (RejectedExecutionException e) {
-            logger.log(Level.WARNING, "写入任务被拒绝，正在同步执行");
+            logger.log(Level.WARNING, "寫入任務被拒絕，正在同步執行");
             synchronized (scheduledWriteTasks) {
                 Queue<Runnable> tasks = scheduledWriteTasks.remove(data);
                 if (tasks != null) {
@@ -185,7 +185,7 @@ public abstract class DatabaseController<TData> {
         try {
             runnable.run();
         } catch (Exception e) {
-            logger.log(Level.WARNING, "写入任务失败: " + e.getMessage(), e);
+            logger.log(Level.WARNING, "寫入任務失敗: " + e.getMessage(), e);
         }
     }
 

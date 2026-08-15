@@ -13,27 +13,27 @@ import me.ddggdd135.slimeae.utils.ItemUtils;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * 存储接口,定义了物品存储的基本操作
+ * 存儲接口,定義了物品存儲的基本操作
  */
 public interface IStorage {
 
     /**
-     * 将物品推送到存储中
-     * @param itemStackCache 要存储的物品
+     * 將物品推送到存儲中
+     * @param itemStackCache 要存儲的物品
      */
     void pushItem(@Nonnull ItemStackCache itemStackCache);
 
     /**
      *
-     * @param itemStacks 要存储的物品
+     * @param itemStacks 要存儲的物品
      */
     default void pushItem(@Nonnull ItemStackCache[] itemStacks) {
         for (ItemStackCache itemStack : itemStacks) pushItem(itemStack);
     }
 
     /**
-     * 将物品推送到存储中
-     * @param itemStack 要存储的物品
+     * 將物品推送到存儲中
+     * @param itemStack 要存儲的物品
      */
     default void pushItem(@Nonnull ItemStack itemStack) {
         pushItem(new ItemStackCache(itemStack));
@@ -41,7 +41,7 @@ public interface IStorage {
 
     /**
      *
-     * @param itemStacks 要存储的物品
+     * @param itemStacks 要存儲的物品
      */
     default void pushItem(@Nonnull ItemStack[] itemStacks) {
         for (ItemStack itemStack : itemStacks) pushItem(itemStack);
@@ -63,33 +63,33 @@ public interface IStorage {
     }
 
     /**
-     * 检查是否包含指定的物品请求
-     * @param requests 物品请求数组
-     * @return 是否包含所有请求的物品
+     * 檢查是否包含指定的物品請求
+     * @param requests 物品請求數組
+     * @return 是否包含所有請求的物品
      */
     boolean contains(@Nonnull ItemRequest[] requests);
 
     /**
-     * 检查是否包含单个物品请求
-     * @param request 物品请求
-     * @return 是否包含请求的物品
+     * 檢查是否包含單個物品請求
+     * @param request 物品請求
+     * @return 是否包含請求的物品
      */
     default boolean contains(@Nonnull ItemRequest request) {
         return contains(new ItemRequest[] {request});
     }
 
     /**
-     * 尝试从存储中提取物品
-     * @param requests 物品请求数组
-     * @return 成功提取的物品数组
+     * 嘗試從存儲中提取物品
+     * @param requests 物品請求數組
+     * @return 成功提取的物品數組
      */
     @Nonnull
     ItemStorage takeItem(@Nonnull ItemRequest[] requests);
 
     /**
-     * 尝试从存储中提取单个物品
-     * @param request 物品请求
-     * @return 成功提取的物品数组
+     * 嘗試從存儲中提取單個物品
+     * @param request 物品請求
+     * @return 成功提取的物品數組
      */
     @Nonnull
     default ItemStorage takeItem(@Nonnull ItemRequest request) {
@@ -97,8 +97,8 @@ public interface IStorage {
     }
 
     /**
-     * 获取存储中的所有物品及其数量
-     * @return 物品到数量的映射
+     * 獲取存儲中的所有物品及其數量
+     * @return 物品到數量的映射
      */
     @Nonnull
     @Unsafe
@@ -110,9 +110,9 @@ public interface IStorage {
     }
 
     /**
-     * 获取物品的存储等级
-     * @param key 要检查的物品
-     * @return 物品的存储等级
+     * 獲取物品的存儲等級
+     * @param key 要檢查的物品
+     * @return 物品的存儲等級
      */
     default int getTier(@Nonnull ItemKey key) {
         return 0;

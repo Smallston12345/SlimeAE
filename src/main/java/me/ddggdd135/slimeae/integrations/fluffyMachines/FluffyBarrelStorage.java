@@ -119,7 +119,7 @@ public class FluffyBarrelStorage implements IStorage {
         } catch (Exception e) {
             SlimeAEPlugin.getInstance()
                     .getLogger()
-                    .log(Level.SEVERE, "在操作蓬松桶时发生了错误 方块位置 " + LocationUtils.locationToString(block.getLocation()), e);
+                    .log(Level.SEVERE, "在操作蓬鬆桶時發生了錯誤 方塊位置 " + LocationUtils.locationToString(block.getLocation()), e);
         }
 
         return -1;

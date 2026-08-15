@@ -48,12 +48,12 @@ public class StorageCellStorageDataController extends DatabaseController<MEStora
         });
 
         if (!diff.isEmpty()) {
-            logger.log(Level.INFO, "正在同步保存 {0} 存储元件数据...", diff.size());
+            logger.log(Level.INFO, "正在同步保存 {0} 存儲元件數據...", diff.size());
             for (MEStorageCellStorageData data : diff) {
                 try {
                     update(data);
                 } catch (Exception e) {
-                    logger.log(Level.WARNING, "同步保存存储元件数据失败 (" + data.getUuid() + "): " + e.getMessage(), e);
+                    logger.log(Level.WARNING, "同步保存存儲元件數據失敗 (" + data.getUuid() + "): " + e.getMessage(), e);
                 }
             }
         }
@@ -68,11 +68,11 @@ public class StorageCellStorageDataController extends DatabaseController<MEStora
     public void update(MEStorageCellStorageData data) {
         Map<ItemStack, Long> snapshot;
         try {
-            // 无需 synchronized：ItemHashMap 在快照时的短暂不一致是可接受的，
-            // 因为 dirtyTracker 持有精确的增量数据，下次 flush 会修正
+            // 無需 synchronized：ItemHashMap 在快照時的短暫不一致是可接受的，
+            // 因為 dirtyTracker 持有精確的增量數據，下次 flush 會修正
             snapshot = new LinkedHashMap<>(data.getStorage());
         } catch (Exception e) {
-            logger.log(Level.WARNING, "无法快照存储元件数据 " + data.getUuid() + ": " + e.getMessage(), e);
+            logger.log(Level.WARNING, "無法快照存儲元件數據 " + data.getUuid() + ": " + e.getMessage(), e);
             return;
         }
 
@@ -108,12 +108,12 @@ public class StorageCellStorageDataController extends DatabaseController<MEStora
                 try {
                     conn.rollback();
                 } catch (SQLException rollbackEx) {
-                    logger.log(Level.SEVERE, "回滚存储元件数据失败 " + uuid + ": " + rollbackEx.getMessage(), rollbackEx);
+                    logger.log(Level.SEVERE, "回滾存儲元件數據失敗 " + uuid + ": " + rollbackEx.getMessage(), rollbackEx);
                 }
                 throw e;
             }
         } catch (SQLException e) {
-            logger.log(Level.WARNING, "无法更新存储元件数据 " + uuid + ": " + e.getMessage(), e);
+            logger.log(Level.WARNING, "無法更新存儲元件數據 " + uuid + ": " + e.getMessage(), e);
         }
     }
 

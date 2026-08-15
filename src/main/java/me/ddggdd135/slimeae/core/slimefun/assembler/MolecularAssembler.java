@@ -34,7 +34,7 @@ import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 
 public class MolecularAssembler extends TickingBlock
-        // 如果不是TickingBlock的话 玩家不打开一次方块就没法自动合成 奇怪的bug
+        // 如果不是TickingBlock的話 玩家不打開一次方塊就沒法自動合成 奇怪的bug
         implements IMEVirtualCraftDevice, InventoryBlock, ICardHolder {
 
     @Override
@@ -142,18 +142,18 @@ public class MolecularAssembler extends TickingBlock
             14,
             15,
             16,
-            17, // 第二行边框和空格
+            17, // 第二行邊框和空格
             18,
             19,
             23,
             25,
-            26, // 第三行边框和空格
+            26, // 第三行邊框和空格
             27,
             28,
             32,
             33,
             34,
-            35, // 第四行边框和空格
+            35, // 第四行邊框和空格
             36,
             37,
             38,
@@ -168,7 +168,7 @@ public class MolecularAssembler extends TickingBlock
             50,
             51,
             52,
-            53 // 最后一行
+            53 // 最後一行
         };
     }
 

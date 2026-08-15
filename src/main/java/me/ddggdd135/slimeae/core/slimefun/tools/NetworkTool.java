@@ -42,7 +42,7 @@ public class NetworkTool extends SlimefunItem {
 
             NetworkInfo networkInfo = SlimeAEPlugin.getNetworkData().getNetworkInfo(block.getLocation());
             if (networkInfo == null) {
-                e.getPlayer().sendMessage(CMIChatColor.translate("&e你确定你对着的方块在AE网络中？"));
+                e.getPlayer().sendMessage(CMIChatColor.translate("&e你確定你對着的方塊在AE網絡中？"));
                 return;
             }
 
@@ -63,7 +63,7 @@ public class NetworkTool extends SlimefunItem {
                     .toList());
             Collections.reverse(sorted);
 
-            AEMenu menu = new AEMenu("&eAE网络信息");
+            AEMenu menu = new AEMenu("&eAE網絡信息");
             int maxSize = 54;
             menu.setSize(maxSize);
             List<Map.Entry<SlimefunItem, Integer>> amount1 = sorted;
@@ -84,7 +84,7 @@ public class NetworkTool extends SlimefunItem {
                 List<String> lore = meta.getLore();
                 if (lore == null) lore = new ArrayList<>();
                 lore.add("");
-                lore.add("&a存在 &e" + data.getValue() + "&a个");
+                lore.add("&a存在 &e" + data.getValue() + "&a個");
                 meta.setLore(CMIChatColor.translate(lore));
                 itemStack.setItemMeta(meta);
                 NBT.modify(itemStack, x -> {
@@ -94,7 +94,7 @@ public class NetworkTool extends SlimefunItem {
                 menu.addMenuClickHandler(i, ChestMenuUtils.getEmptyClickHandler());
             }
             if (!amount2.isEmpty()) {
-                ItemStack itemStack = new AdvancedCustomItemStack(Material.BARREL, "&e&l省略" + amount2.size() + "项");
+                ItemStack itemStack = new AdvancedCustomItemStack(Material.BARREL, "&e&l省略" + amount2.size() + "項");
                 List<String> lore = new ArrayList<>();
                 for (Map.Entry<SlimefunItem, Integer> data : amount2) {
                     lore.add("  - " + CMIChatColor.stripColor(data.getKey().getItemName()) + " x " + data.getValue());

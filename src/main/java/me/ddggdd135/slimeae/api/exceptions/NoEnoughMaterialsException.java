@@ -7,7 +7,7 @@ public class NoEnoughMaterialsException extends RuntimeException {
     private final ItemHashMap<Long> missingMaterials;
 
     public NoEnoughMaterialsException(@Nonnull ItemHashMap<Long> missingMaterials) {
-        super(null, null, true, false); // 禁用栈跟踪捕获，避免性能开销
+        super(null, null, true, false); // 禁用棧跟蹤捕獲，避免性能開銷
         this.missingMaterials = missingMaterials;
     }
 

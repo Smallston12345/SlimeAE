@@ -29,7 +29,7 @@ public class MEStorageCellStorageData {
         long cellSize = MEItemStorageCell.getSize(itemStack);
         if (cellSize == 0) throw new RuntimeException("ItemStack is not MEItemStorageCell");
         size = cellSize;
-        // 使用 size == Integer.MAX_VALUE 判断创造元件，避免昂贵的 getByItem 调用
+        // 使用 size == Integer.MAX_VALUE 判斷創造元件，避免昂貴的 getByItem 調用
         if (size == Integer.MAX_VALUE) storages = new CreativeItemMap();
         else {
             storages = new ItemHashMap<>();

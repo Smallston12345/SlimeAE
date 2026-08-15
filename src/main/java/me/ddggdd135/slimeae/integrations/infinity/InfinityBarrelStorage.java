@@ -107,7 +107,7 @@ public class InfinityBarrelStorage implements IStorage {
         } catch (Exception e) {
             SlimeAEPlugin.getInstance()
                     .getLogger()
-                    .log(Level.SEVERE, "在操作无尽存储时发生了错误 方块位置 " + LocationUtils.locationToString(location), e);
+                    .log(Level.SEVERE, "在操作無盡存儲時發生了錯誤 方塊位置 " + LocationUtils.locationToString(location), e);
         }
 
         return -1;

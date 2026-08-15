@@ -182,8 +182,8 @@ public class MEPatternManagementTerminal extends METerminal {
         List<String> lore = display.getLore();
         if (lore == null) lore = new ArrayList<>();
         lore.add("");
-        lore.add(CMIChatColor.translate("&7样板位置: &f" + formatLocation(entry.holderLocation)));
-        lore.add(CMIChatColor.translate("&e点击取出样板"));
+        lore.add(CMIChatColor.translate("&7樣板位置: &f" + formatLocation(entry.holderLocation)));
+        lore.add(CMIChatColor.translate("&e點擊取出樣板"));
         display.setLore(lore);
         return display;
     }
@@ -202,18 +202,18 @@ public class MEPatternManagementTerminal extends METerminal {
 
             ItemStack patternItem = holderMenu.getItemInSlot(entry.slotInHolder);
             if (patternItem == null || patternItem.getType().isAir()) {
-                player.sendMessage(CMIChatColor.translate("&c该样板已被移除"));
+                player.sendMessage(CMIChatColor.translate("&c該樣板已被移除"));
                 return false;
             }
 
             if (!player.getInventory().addItem(patternItem.clone()).isEmpty()) {
-                player.sendMessage(CMIChatColor.translate("&c背包已满"));
+                player.sendMessage(CMIChatColor.translate("&c揹包已滿"));
                 return false;
             }
 
             holderMenu.replaceExistingItem(entry.slotInHolder, MenuItems.PATTERN);
             info.setNeedsRecipeUpdate(true);
-            player.sendMessage(CMIChatColor.translate("&a成功取出样板"));
+            player.sendMessage(CMIChatColor.translate("&a成功取出樣板"));
             return false;
         };
     }

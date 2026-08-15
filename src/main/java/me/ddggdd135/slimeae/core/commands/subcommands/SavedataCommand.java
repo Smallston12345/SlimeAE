@@ -19,7 +19,7 @@ public class SavedataCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "保存AE数据";
+        return "保存AE數據";
     }
 
     @Override
@@ -32,13 +32,13 @@ public class SavedataCommand extends SubCommand {
     public boolean onCommand(
             @Nonnull CommandSender commandSender, @Nonnull Command command, @Nonnull String s, @Nonnull String[] args) {
         if (!commandSender.hasPermission("slimeae.savedata")) {
-            commandSender.sendMessage(CMIChatColor.translate("&a你没有权限使用这个命令"));
+            commandSender.sendMessage(CMIChatColor.translate("&a你沒有權限使用這個命令"));
             return false;
         }
 
         SlimeAEPlugin.getV3DatabaseManager().saveAllAsync();
         SlimeAEPlugin.getReskinDataController().saveAllAsync();
-        commandSender.sendMessage(CMIChatColor.translate("&e成功保存ME存储元件数据"));
+        commandSender.sendMessage(CMIChatColor.translate("&e成功保存ME存儲元件數據"));
 
         return false;
     }

@@ -118,7 +118,7 @@ public abstract class MEBus extends TickingBlock implements IMEObject, Inventory
             50,
             51,
             52,
-            53 // 移除45,46,47用于卡槽
+            53 // 移除45,46,47用於卡槽
         };
     }
 
@@ -249,16 +249,16 @@ public abstract class MEBus extends TickingBlock implements IMEObject, Inventory
             @Nonnull BlockFace blockFace, @Nonnull SlimefunItem slimefunItem, boolean active) {
         final ItemStack displayStack = new CustomItemStack(
                 slimefunItem.getItem(),
-                "&8设置朝向: " + blockFace.name() + " (" + CMIChatColor.stripColor(slimefunItem.getItemName()) + ")");
+                "&8設置朝向: " + blockFace.name() + " (" + CMIChatColor.stripColor(slimefunItem.getItemName()) + ")");
         final ItemMeta itemMeta = displayStack.getItemMeta();
         List<String> lores = new ArrayList<>();
-        lores.add("{#e4ed32}左键点击: &8设置朝向");
-        lores.add("{#e4ed32}Shift+左键点击: &8打开目标方块");
+        lores.add("{#e4ed32}左鍵點擊: &8設置朝向");
+        lores.add("{#e4ed32}Shift+左鍵點擊: &8打開目標方塊");
         if (active) {
             itemMeta.addEnchant(Enchantment.LUCK, 1, true);
             itemMeta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
             lores.add("");
-            lores.add("&c已设置朝向此容器!");
+            lores.add("&c已設置朝向此容器!");
         }
         itemMeta.setLore(CMIChatColor.translate(lores));
         displayStack.setItemMeta(itemMeta);
@@ -270,23 +270,23 @@ public abstract class MEBus extends TickingBlock implements IMEObject, Inventory
             @Nonnull BlockFace blockFace, @Nonnull Material blockMaterial, boolean active) {
         if (blockMaterial.isItem() && !blockMaterial.isAir()) {
             final ItemStack displayStack = new CustomItemStack(
-                    blockMaterial, "&8设置朝向 " + blockFace.name() + " (" + CMIMaterial.get(blockMaterial) + ")");
+                    blockMaterial, "&8設置朝向 " + blockFace.name() + " (" + CMIMaterial.get(blockMaterial) + ")");
             final ItemMeta itemMeta = displayStack.getItemMeta();
             List<String> lores = new ArrayList<>();
-            lores.add("{#e4ed32}左键点击: &8设置朝向");
-            lores.add("{#e4ed32}Shift+左键点击: &8打开目标方块");
+            lores.add("{#e4ed32}左鍵點擊: &8設置朝向");
+            lores.add("{#e4ed32}Shift+左鍵點擊: &8打開目標方塊");
             if (active) {
                 itemMeta.addEnchant(Enchantment.LUCK, 1, true);
                 itemMeta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
                 lores.add("");
-                lores.add("&c已设置朝向此容器!");
+                lores.add("&c已設置朝向此容器!");
             }
             itemMeta.setLore(CMIChatColor.translate(lores));
             displayStack.setItemMeta(itemMeta);
             return displayStack;
         } else {
             Material material = active ? Material.GREEN_STAINED_GLASS_PANE : Material.RED_STAINED_GLASS_PANE;
-            return new CustomItemStack(material, "&8设置朝向: " + blockFace.name());
+            return new CustomItemStack(material, "&8設置朝向: " + blockFace.name());
         }
     }
 

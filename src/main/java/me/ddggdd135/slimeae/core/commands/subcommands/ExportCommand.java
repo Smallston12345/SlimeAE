@@ -21,7 +21,7 @@ public class ExportCommand extends SubCommand {
     @Override
     @Nonnull
     public String getDescription() {
-        return "导出存储元件数据";
+        return "導出存儲元件數據";
     }
 
     @Override
@@ -34,7 +34,7 @@ public class ExportCommand extends SubCommand {
     public boolean onCommand(
             @Nonnull CommandSender sender, @Nonnull Command command, @Nonnull String s, @Nonnull String[] args) {
         if (!sender.hasPermission("slimeae.admin")) {
-            sender.sendMessage(CMIChatColor.translate("&c你没有权限使用这个命令"));
+            sender.sendMessage(CMIChatColor.translate("&c你沒有權限使用這個命令"));
             return false;
         }
         if (args.length < 2) {
@@ -42,7 +42,7 @@ public class ExportCommand extends SubCommand {
             return false;
         }
         String uuid = args[1];
-        sender.sendMessage(CMIChatColor.translate("&e正在导出元件 " + uuid + "..."));
+        sender.sendMessage(CMIChatColor.translate("&e正在導出元件 " + uuid + "..."));
         try {
             var mgr = SlimeAEPlugin.getV3DatabaseManager();
             ExportImportManager eim = new ExportImportManager(
@@ -51,9 +51,9 @@ public class ExportCommand extends SubCommand {
                     mgr.getSchemaManager().getDDL());
             File exportDir = new File(SlimeAEPlugin.getInstance().getDataFolder(), "exports");
             File result = eim.exportCell(uuid, exportDir);
-            sender.sendMessage(CMIChatColor.translate("&a导出成功: " + result.getAbsolutePath()));
+            sender.sendMessage(CMIChatColor.translate("&a導出成功: " + result.getAbsolutePath()));
         } catch (Exception e) {
-            sender.sendMessage(CMIChatColor.translate("&c导出失败: " + e.getMessage()));
+            sender.sendMessage(CMIChatColor.translate("&c導出失敗: " + e.getMessage()));
         }
         return true;
     }

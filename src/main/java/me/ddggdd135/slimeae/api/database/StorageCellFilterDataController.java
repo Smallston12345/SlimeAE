@@ -47,12 +47,12 @@ public class StorageCellFilterDataController extends DatabaseController<MEStorag
         });
 
         if (!diff.isEmpty()) {
-            logger.log(Level.INFO, "正在同步保存 {0} 筛选器数据...", diff.size());
+            logger.log(Level.INFO, "正在同步保存 {0} 篩選器數據...", diff.size());
             for (MEStorageCellFilterData data : diff) {
                 try {
                     update(data);
                 } catch (Exception e) {
-                    logger.log(Level.WARNING, "同步保存筛选器数据失败 (" + data.getUuid() + "): " + e.getMessage(), e);
+                    logger.log(Level.WARNING, "同步保存篩選器數據失敗 (" + data.getUuid() + "): " + e.getMessage(), e);
                 }
             }
         }

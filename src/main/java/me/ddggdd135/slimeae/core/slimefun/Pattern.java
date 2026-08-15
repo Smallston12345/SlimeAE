@@ -29,7 +29,7 @@ public class Pattern extends SlimefunItem {
     public static final String INPUT_KEY = "input";
     public static final String OUTPUT_KEY = "output";
     public static final String CRAFTING_TYPE_KEY = "crafting_type";
-    private static final String DEPRECATED_LORE = "&c已废弃：配方不存在";
+    private static final String DEPRECATED_LORE = "&c已廢棄：配方不存在";
 
     public Pattern(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
         super(itemGroup, item, recipeType, recipe);
@@ -110,7 +110,7 @@ public class Pattern extends SlimefunItem {
         if (meta != null) {
             List<String> lore = meta.getLore() == null ? new ArrayList<>() : new ArrayList<>(meta.getLore());
             boolean hasDeprecatedLore =
-                    lore.stream().anyMatch(line -> CMIChatColor.stripColor(line).contains("已废弃"));
+                    lore.stream().anyMatch(line -> CMIChatColor.stripColor(line).contains("已廢棄"));
             if (!hasDeprecatedLore) {
                 lore.add(DEPRECATED_LORE);
                 meta.setLore(CMIChatColor.translate(lore));
@@ -145,12 +145,12 @@ public class Pattern extends SlimefunItem {
             lore.add("");
             inputs = ItemUtils.createItems(ItemUtils.getAmounts(inputs));
         }
-        lore.add("&a输入");
+        lore.add("&a輸入");
         for (ItemStack input : inputs) {
             if (input == null || input.getType().isAir()) continue;
             lore.add("  &e- &f" + ItemUtils.getItemName(input) + "&f x " + input.getAmount());
         }
-        lore.add("&e输出");
+        lore.add("&e輸出");
         for (ItemStack output : recipe.getOutput()) {
             if (output == null || output.getType().isAir()) continue;
             lore.add("  &e- &f" + ItemUtils.getItemName(output) + "&f x " + output.getAmount());
@@ -158,7 +158,7 @@ public class Pattern extends SlimefunItem {
 
         meta.setLore(CMIChatColor.translate(lore));
         itemStack.setItemMeta(meta);
-        // 先clone meta 不然nbt修改后因为bug会导致名称丢失
+        // 先clone meta 不然nbt修改後因為bug會導致名稱丟失
 
         UUID uuid = UUID.randomUUID();
 

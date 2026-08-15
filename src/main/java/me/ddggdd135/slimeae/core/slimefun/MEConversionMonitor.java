@@ -241,13 +241,13 @@ public class MEConversionMonitor extends SlimefunItem implements IMEObject, Holo
     public void updateHologram(@Nonnull Block block) {
         NetworkInfo networkInfo = SlimeAEPlugin.getNetworkData().getNetworkInfo(block.getLocation());
         if (networkInfo == null) {
-            updateHologram(block, CMIChatColor.translate("&c未连接到控制器"));
+            updateHologram(block, CMIChatColor.translate("&c未連接到控制器"));
             return;
         }
         ItemStack item = getItem(block);
 
         if (item == null || item.getType().isAir()) {
-            updateHologram(block, makeLockMessage(block, CMIChatColor.translate("&c未标记物品")));
+            updateHologram(block, makeLockMessage(block, CMIChatColor.translate("&c未標記物品")));
             return;
         }
 
@@ -261,6 +261,6 @@ public class MEConversionMonitor extends SlimefunItem implements IMEObject, Holo
 
     @Nonnull
     public String makeLockMessage(@Nonnull Block block, @Nonnull String msg) {
-        return isLocked(block) ? msg + " &e| &c已锁定" : msg + " &e| &a未锁定";
+        return isLocked(block) ? msg + " &e| &c已鎖定" : msg + " &e| &a未鎖定";
     }
 }

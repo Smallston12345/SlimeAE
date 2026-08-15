@@ -14,7 +14,7 @@ import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * 矿物生成器类,用于在世界中生成自定义矿物
+ * 礦物生成器類,用於在世界中生成自定義礦物
  */
 public class OreGenerator extends BlockPopulator {
     private final ItemStack item;
@@ -22,10 +22,10 @@ public class OreGenerator extends BlockPopulator {
     private final int height;
 
     /**
-     * 构造一个新的矿物生成器
+     * 構造一個新的礦物生成器
      *
-     * @param itemStack 要生成的矿物物品
-     * @param size 矿脉大小
+     * @param itemStack 要生成的礦物物品
+     * @param size 礦脈大小
      * @param height 生成的最大高度
      */
     public OreGenerator(ItemStack itemStack, int size, int height) {
@@ -35,17 +35,17 @@ public class OreGenerator extends BlockPopulator {
     }
 
     /**
-     * 在指定区块中生成矿物
+     * 在指定區塊中生成礦物
      *
-     * @param world 目标世界
-     * @param random 随机数生成器
-     * @param source 目标区块
+     * @param world 目標世界
+     * @param random 隨機數生成器
+     * @param source 目標區塊
      */
     @Override
     public void populate(@Nonnull World world, @Nonnull Random random, @Nonnull Chunk source) {
         int chunkX = source.getX();
         int chunkZ = source.getZ();
-        for (int i = 0; i < 5; i++) { // 生成5个矿脉
+        for (int i = 0; i < 5; i++) { // 生成5個礦脈
             int centerX = (chunkX << 4) + random.nextInt(16);
             int centerY = random.nextInt(height);
             int centerZ = (chunkZ << 4) + random.nextInt(16);
@@ -68,14 +68,14 @@ public class OreGenerator extends BlockPopulator {
             } else if (r == 2) {
                 z++;
             }
-            int chunkX = chunk.getX() << 4; // 将Chunk的坐标左移4位，相当于乘以16
-            int chunkZ = chunk.getZ() << 4; // 将Chunk的坐标左移4位，相当于乘以16
+            int chunkX = chunk.getX() << 4; // 將Chunk的座標左移4位，相當於乘以16
+            int chunkZ = chunk.getZ() << 4; // 將Chunk的座標左移4位，相當於乘以16
             Location location = new Location(world, x, y, z);
             if (location.getBlockX() >= chunkX
                     && location.getBlockX() < chunkX + 16
                     && location.getBlockZ() >= chunkZ
                     && location.getBlockZ() < chunkZ + 16) {
-                // Location在指定的Chunk里
+                // Location在指定的Chunk裏
                 generateBlock(world, x, y, z);
             }
         }

@@ -32,7 +32,7 @@ public class PinnedManager implements IManager {
             Slimefun.getDatabaseManager().getProfileDataController();
     private final NamespacedKey PINNED_KEY;
 
-    // === F6: 置顶物品查询缓存 ===
+    // === F6: 置頂物品查詢緩存 ===
     private final ConcurrentHashMap<UUID, List<ItemStack>> pinnedCache = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<UUID, Long> pinnedCacheTime = new ConcurrentHashMap<>();
     private static final long PINNED_CACHE_TTL = 3000; // 3秒 TTL
@@ -42,7 +42,7 @@ public class PinnedManager implements IManager {
     }
 
     public void addPinned(@Nonnull Player player, @Nonnull ItemStack itemStack) {
-        // F6: 主动使缓存失效
+        // F6: 主動使緩存失效
         invalidatePinnedCache(player);
         PlayerBackpack backpack = getOrCreateBookmarkBackpack(player);
         if (backpack == null) {
@@ -53,7 +53,7 @@ public class PinnedManager implements IManager {
     }
 
     public void removePinned(@Nonnull Player player, @Nonnull ItemStack itemStack) {
-        // F6: 主动使缓存失效
+        // F6: 主動使緩存失效
         invalidatePinnedCache(player);
         PlayerBackpack backpack = getOrCreateBookmarkBackpack(player);
         if (backpack == null) {
@@ -115,7 +115,7 @@ public class PinnedManager implements IManager {
     }
 
     @Nullable public List<ItemStack> getPinnedItems(@Nonnull Player player) {
-        // F6: 检查缓存
+        // F6: 檢查緩存
         UUID uuid = player.getUniqueId();
         Long cachedTime = pinnedCacheTime.get(uuid);
         if (cachedTime != null && (System.currentTimeMillis() - cachedTime) < PINNED_CACHE_TTL) {
@@ -125,14 +125,14 @@ public class PinnedManager implements IManager {
 
         List<ItemStack> result = getPinnedItemsInternal(player);
 
-        // 缓存结果（包括null，用空列表代替）
+        // 緩存結果（包括null，用空列表代替）
         pinnedCache.put(uuid, result != null ? result : new ArrayList<>());
         pinnedCacheTime.put(uuid, System.currentTimeMillis());
         return result;
     }
 
     /**
-     * 使指定玩家的置顶缓存失效
+     * 使指定玩家的置頂緩存失效
      */
     public void invalidatePinnedCache(@Nonnull Player player) {
         UUID uuid = player.getUniqueId();
@@ -141,7 +141,7 @@ public class PinnedManager implements IManager {
     }
 
     /**
-     * 清空所有置顶缓存
+     * 清空所有置頂緩存
      */
     public void clearPinnedCache() {
         pinnedCache.clear();

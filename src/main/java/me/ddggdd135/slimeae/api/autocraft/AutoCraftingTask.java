@@ -43,7 +43,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public class AutoCraftingTask implements IDisposable {
     private static final int MAX_LORE_LINES = 15;
-    private static final String MORE_ITEMS_INDICATOR = "&7... 还有%d项未显示";
+    private static final String MORE_ITEMS_INDICATOR = "&7... 還有%d項未顯示";
 
     public enum StepProcessResult {
         PROGRESSED,
@@ -84,29 +84,29 @@ public class AutoCraftingTask implements IDisposable {
         IterativeCraftCalculator successCalculator = null;
 
         List<CraftStep> usingSteps;
-        // 强制使存储缓存失效，确保获取最新数据快照
-        // （防止 dispose 归还物品后 F3 缓存仍保存旧数据）
+        // 強制使存儲緩存失效，確保獲取最新數據快照
+        // （防止 dispose 歸還物品後 F3 緩存仍保存舊數據）
         info.getStorage().invalidateStorageCache();
         info.getStorage().clearNotIncluded();
 
         ItemHashMap<Long> baseSnapshot = info.getStorage().getStorageUnsafe();
 
-        // === 调试日志 ===
+        // === 調試日誌 ===
         java.util.logging.Logger debugLog = SlimeAEPlugin.getInstance().getLogger();
         if (SlimeAEPlugin.isDebug()) {
-            debugLog.info("[AutoCraft-Debug] === 开始创建合成任务 ===");
-            debugLog.info("[AutoCraft-Debug] 配方输出: " + ItemUtils.getItemName(recipe.getOutput()[0]) + " x" + count);
+            debugLog.info("[AutoCraft-Debug] === 開始創建合成任務 ===");
+            debugLog.info("[AutoCraft-Debug] 配方輸出: " + ItemUtils.getItemName(recipe.getOutput()[0]) + " x" + count);
             debugLog.info(
                     "[AutoCraft-Debug] recipe在getRecipes中: " + info.getRecipes().contains(recipe));
             debugLog.info("[AutoCraft-Debug] getRecipes大小: " + info.getRecipes().size());
             for (Map.Entry<ItemKey, Long> de : baseSnapshot.keyEntrySet()) {
                 if (de.getValue() > 0) {
-                    debugLog.info("[AutoCraft-Debug] 存储内容: "
+                    debugLog.info("[AutoCraft-Debug] 存儲內容: "
                             + ItemUtils.getItemName(de.getKey().getItemStack()) + " = " + de.getValue());
                 }
             }
         }
-        // === 调试日志结束 ===
+        // === 調試日誌結束 ===
 
         try {
             ItemStorage calcStorage = new ItemStorage(baseSnapshot);
@@ -115,18 +115,18 @@ public class AutoCraftingTask implements IDisposable {
             if (calculator.getState() == IterativeCraftCalculator.State.COMPLETED) {
                 newSteps = calculator.getResult();
                 if (!checkCraftStepsValid(newSteps, new ItemStorage(baseSnapshot)))
-                    throw new IllegalStateException("新版算法出错，退回旧版算法");
+                    throw new IllegalStateException("新版算法出錯，退回舊版算法");
                 usingSteps = newSteps;
                 successCalculator = calculator;
             } else if (calculator.getFailureException() != null) {
                 throw calculator.getFailureException();
             } else {
-                throw new IllegalStateException("新版算法出错，退回旧版算法");
+                throw new IllegalStateException("新版算法出錯，退回舊版算法");
             }
         } catch (Exception ignored) {
-            // 新版算法出错，退回旧版算法
+            // 新版算法出錯，退回舊版算法
             if (SlimeAEPlugin.isDebug()) {
-                debugLog.info("[AutoCraft-Debug] 新版算法异常: " + ignored.getClass().getSimpleName() + " - "
+                debugLog.info("[AutoCraft-Debug] 新版算法異常: " + ignored.getClass().getSimpleName() + " - "
                         + ignored.getMessage());
                 if (ignored instanceof NoEnoughMaterialsException nee) {
                     debugLog.info("[AutoCraft-Debug] 新版算法缺失材料:");
@@ -136,16 +136,16 @@ public class AutoCraftingTask implements IDisposable {
                                 "[AutoCraft-Debug]   " + ItemUtils.getItemName(me.getKey()) + " x " + me.getValue());
                     }
                 }
-                debugLog.info("[AutoCraft-Debug] 回退到旧版算法 match()");
+                debugLog.info("[AutoCraft-Debug] 回退到舊版算法 match()");
             }
             try {
                 usingSteps = match(recipe, count, new ItemStorage(baseSnapshot));
                 if (SlimeAEPlugin.isDebug()) {
-                    debugLog.info("[AutoCraft-Debug] 旧版算法成功，步骤数: " + usingSteps.size());
+                    debugLog.info("[AutoCraft-Debug] 舊版算法成功，步驟數: " + usingSteps.size());
                 }
             } catch (NoEnoughMaterialsException matchEx) {
                 if (SlimeAEPlugin.isDebug()) {
-                    debugLog.info("[AutoCraft-Debug] 旧版算法也失败了! 缺失材料:");
+                    debugLog.info("[AutoCraft-Debug] 舊版算法也失敗了! 缺失材料:");
                     for (Map.Entry<ItemStack, Long> me :
                             matchEx.getMissingMaterials().entrySet()) {
                         debugLog.info(
@@ -228,8 +228,8 @@ public class AutoCraftingTask implements IDisposable {
             throw new NoEnoughMaterialsException(missingStorage.getStorageUnsafe());
         }
 
-        String TitleInfo = craftingSteps == newSteps ? "&2(新版算法)" : "&7(旧版算法)";
-        menu = new AEMenu("&e合成任务" + TitleInfo);
+        String TitleInfo = craftingSteps == newSteps ? "&2(新版算法)" : "&7(舊版算法)";
+        menu = new AEMenu("&e合成任務" + TitleInfo);
         menu.setSize(54);
         menu.addMenuCloseHandler(player -> dispose());
     }
@@ -259,7 +259,7 @@ public class AutoCraftingTask implements IDisposable {
         this.cancelFailTimes = cancelFailTimes;
         this.isCancelling = isCancelling;
         this.createdAt = createdAt;
-        this.menu = new AEMenu("&e合成任务 &d(恢复)");
+        this.menu = new AEMenu("&e合成任務 &d(恢復)");
         this.menu.setSize(54);
         this.menu.addMenuCloseHandler(player -> dispose());
     }
@@ -430,12 +430,12 @@ public class AutoCraftingTask implements IDisposable {
 
     private List<CraftStep> match(CraftingRecipe recipe, long count, ItemStorage storage) {
         if (!craftingPath.add(recipe)) {
-            throw new IllegalStateException("检测到循环依赖的合成配方");
+            throw new IllegalStateException("檢測到循環依賴的合成配方");
         }
 
         try {
             if (!info.getRecipes().contains(recipe)) {
-                // 配方不可用，记录所有所需材料作为缺失
+                // 配方不可用，記錄所有所需材料作為缺失
                 ItemStorage missing = new ItemStorage();
                 ItemHashMap<Long> in = recipe.getInputAmounts();
                 for (ItemKey key : in.sourceKeySet()) {
@@ -445,7 +445,7 @@ public class AutoCraftingTask implements IDisposable {
                         missing.addItem(key, need - amount);
                     }
                 }
-                // 如果所有材料够用但配方不可用，仍然报告所有输入为缺失
+                // 如果所有材料夠用但配方不可用，仍然報告所有輸入為缺失
                 if (missing.getStorageUnsafe().isEmpty()) {
                     for (ItemKey key : in.sourceKeySet()) {
                         missing.addItem(key, in.getKey(key) * count);
@@ -458,7 +458,7 @@ public class AutoCraftingTask implements IDisposable {
             ItemStorage missing = new ItemStorage();
             ItemHashMap<Long> in = recipe.getInputAmounts();
 
-            // 遍历所需材料
+            // 遍歷所需材料
             for (ItemKey key : in.sourceKeySet()) {
                 long amount = storage.getStorageUnsafe().getOrDefault(key, 0L);
                 long need = in.getKey(key) * count;
@@ -471,7 +471,7 @@ public class AutoCraftingTask implements IDisposable {
                         storage.takeItem(new ItemRequest(key, amount));
                     }
 
-                    // 尝试合成缺少的材料
+                    // 嘗試合成缺少的材料
                     CraftingRecipe craftingRecipe = getRecipe(key.getItemStack());
                     if (craftingRecipe == null) {
                         missing.addItem(new ItemKey(key.getItemStack()), remainingNeed);
@@ -481,7 +481,7 @@ public class AutoCraftingTask implements IDisposable {
                     ItemHashMap<Long> output = craftingRecipe.getOutputAmounts();
                     ItemHashMap<Long> input = craftingRecipe.getInputAmounts();
 
-                    // 计算需要合成多少次
+                    // 計算需要合成多少次
                     long out = output.getKey(key) - input.getOrDefault(key, 0L);
                     long countToCraft = (long) Math.ceil(remainingNeed / (double) out);
 
@@ -492,7 +492,7 @@ public class AutoCraftingTask implements IDisposable {
                         }
                         storage.takeItem(new ItemRequest(key, remainingNeed));
                     } catch (NoEnoughMaterialsException e) {
-                        // 合并子合成缺少的材料
+                        // 合併子合成缺少的材料
                         for (Map.Entry<ItemStack, Long> entry :
                                 e.getMissingMaterials().entrySet()) {
                             missing.addItem(new ItemKey(entry.getKey()), entry.getValue());
@@ -501,7 +501,7 @@ public class AutoCraftingTask implements IDisposable {
                 }
             }
 
-            // 如果有缺少的材料就抛出异常
+            // 如果有缺少的材料就拋出異常
             if (!missing.getStorageUnsafe().isEmpty()) {
                 throw new NoEnoughMaterialsException(missing.getStorageUnsafe());
             }
@@ -509,7 +509,7 @@ public class AutoCraftingTask implements IDisposable {
             result.add(new CraftStep(recipe, count));
             return result;
         } finally {
-            // 无论是否成功,都要从路径中移除当前配方
+            // 無論是否成功,都要從路徑中移除當前配方
             craftingPath.remove(recipe);
         }
     }
@@ -904,7 +904,7 @@ public class AutoCraftingTask implements IDisposable {
             List<String> lore = meta.getLore();
             if (lore == null) lore = new ArrayList<>();
             lore.add("");
-            lore.add("&a计划合成 &e" + item.getAmount() + "&a次");
+            lore.add("&a計劃合成 &e" + item.getAmount() + "&a次");
             if (item.getRunning() + item.getVirtualRunning() != 0)
                 lore.add("&a合成中 &e" + (item.getRunning() + item.getVirtualRunning()));
             meta.setLore(CMIChatColor.translate(lore));
@@ -916,9 +916,9 @@ public class AutoCraftingTask implements IDisposable {
             menu.addMenuClickHandler(i, ChestMenuUtils.getEmptyClickHandler());
             filledUpTo = i;
         }
-        // 优化，防止任务依赖配方过多时 lore 超限
+        // 優化，防止任務依賴配方過多時 lore 超限
         if (!process2.isEmpty()) {
-            ItemStack itemStack = new AdvancedCustomItemStack(Material.BARREL, "&e&l省略" + process2.size() + "项");
+            ItemStack itemStack = new AdvancedCustomItemStack(Material.BARREL, "&e&l省略" + process2.size() + "項");
 
             ArrayList<String> lore = new ArrayList<>();
             int maxLines = MAX_LORE_LINES - 1;
@@ -953,7 +953,7 @@ public class AutoCraftingTask implements IDisposable {
             filledUpTo = maxSize - 1;
         }
 
-        // 只清空多余的槽位（之前有内容但现在不再需要的位置），避免闪烁
+        // 只清空多餘的槽位（之前有內容但現在不再需要的位置），避免閃爍
         for (int i = filledUpTo + 1; i < maxSize; i++) {
             menu.replaceExistingItem(i, null);
             menu.addMenuClickHandler(i, ChestMenuUtils.getEmptyClickHandler());
@@ -964,13 +964,13 @@ public class AutoCraftingTask implements IDisposable {
             menu.addMenuClickHandler(maxSize, (player, i1, itemStack, clickAction) -> {
                 if (isCancelling) {
                     dispose();
-                    player.sendMessage(CMIChatColor.translate("&a&l成功强制取消了合成任务"));
+                    player.sendMessage(CMIChatColor.translate("&a&l成功強制取消了合成任務"));
                     player.closeInventory();
                     return false;
                 }
 
                 isCancelling = true;
-                player.sendMessage(CMIChatColor.translate("&a&l开始取消合成任务"));
+                player.sendMessage(CMIChatColor.translate("&a&l開始取消合成任務"));
                 player.closeInventory();
                 return false;
             });
@@ -1011,40 +1011,40 @@ public class AutoCraftingTask implements IDisposable {
 
         info.getAutoCraftingSessions().remove(this);
 
-        // 把材料直接推回 StorageCollection（而非通过 tempStorage 间接转移），
-        // 确保物品立即回到真实存储中，避免以下问题：
-        // 1. tempStorage 的 addItem 与 updateTempStorage 的 takeItem 并发竞态导致物品丢失或不可见
-        // 2. getStorageUnsafe() 缓存 (F3) 过期导致快照中不含已归还物品
-        // 3. notIncluded 负面缓存导致 takeItem/contains 错误跳过已归还物品
+        // 把材料直接推回 StorageCollection（而非通過 tempStorage 間接轉移），
+        // 確保物品立即回到真實存儲中，避免以下問題：
+        // 1. tempStorage 的 addItem 與 updateTempStorage 的 takeItem 併發競態導致物品丟失或不可見
+        // 2. getStorageUnsafe() 緩存 (F3) 過期導致快照中不含已歸還物品
+        // 3. notIncluded 負面緩存導致 takeItem/contains 錯誤跳過已歸還物品
         ItemHashMap<Long> toReturn = new ItemHashMap<>(storage.getStorageUnsafe());
 
-        // === 调试日志 ===
+        // === 調試日誌 ===
         java.util.logging.Logger debugLog = SlimeAEPlugin.getInstance().getLogger();
         if (SlimeAEPlugin.isDebug()) {
-            debugLog.info("[AutoCraft-Debug] === dispose() 开始归还物品 ===");
+            debugLog.info("[AutoCraft-Debug] === dispose() 開始歸還物品 ===");
             for (Map.Entry<ItemKey, Long> de : toReturn.keyEntrySet()) {
                 if (de.getValue() > 0) {
-                    debugLog.info("[AutoCraft-Debug] 待归还: "
+                    debugLog.info("[AutoCraft-Debug] 待歸還: "
                             + ItemUtils.getItemName(de.getKey().getItemStack()) + " = " + de.getValue());
                 }
             }
         }
-        // === 调试日志结束 ===
+        // === 調試日誌結束 ===
 
         StorageCollection currentStorage = info.getStorage();
         currentStorage.clearNotIncluded();
         currentStorage.clearTakeAndPushCache();
         currentStorage.pushItem(toReturn);
-        // pushItem 会将剩余量写回 toReturn 的 entry 中，
-        // 推不进去的物品放入 tempStorage 作为后备
+        // pushItem 會將剩餘量寫回 toReturn 的 entry 中，
+        // 推不進去的物品放入 tempStorage 作為後備
         ItemUtils.trim(toReturn);
 
-        // === 调试日志 ===
+        // === 調試日誌 ===
         if (!toReturn.isEmpty()) {
             if (SlimeAEPlugin.isDebug()) {
-                debugLog.info("[AutoCraft-Debug] pushItem后仍有剩余（将放入tempStorage）:");
+                debugLog.info("[AutoCraft-Debug] pushItem後仍有剩餘（將放入tempStorage）:");
                 for (Map.Entry<ItemKey, Long> de : toReturn.keyEntrySet()) {
-                    debugLog.info("[AutoCraft-Debug]   剩余: "
+                    debugLog.info("[AutoCraft-Debug]   剩餘: "
                             + ItemUtils.getItemName(de.getKey().getItemStack()) + " = " + de.getValue());
                 }
             }
@@ -1053,18 +1053,18 @@ public class AutoCraftingTask implements IDisposable {
             }
         } else {
             if (SlimeAEPlugin.isDebug()) {
-                debugLog.info("[AutoCraft-Debug] 所有物品已成功推回存储");
+                debugLog.info("[AutoCraft-Debug] 所有物品已成功推回存儲");
             }
         }
-        // === 调试日志结束 ===
+        // === 調試日誌結束 ===
 
         currentStorage.invalidateStorageCache();
 
-        // === 调试日志: 验证归还后存储 ===
+        // === 調試日誌: 驗證歸還後存儲 ===
         if (SlimeAEPlugin.isDebug()) {
             currentStorage.invalidateStorageCache();
             ItemHashMap<Long> afterReturn = currentStorage.getStorageUnsafe();
-            debugLog.info("[AutoCraft-Debug] 归还后存储快照:");
+            debugLog.info("[AutoCraft-Debug] 歸還後存儲快照:");
             for (Map.Entry<ItemKey, Long> de : afterReturn.keyEntrySet()) {
                 if (de.getValue() > 0) {
                     debugLog.info("[AutoCraft-Debug]   "
