@@ -6,6 +6,7 @@ import com.balugaq.netex.api.events.NetworkRootReadyEvent;
 import com.xzavier0722.mc.plugin.slimefun4.storage.controller.SlimefunBlockData;
 import com.xzavier0722.mc.plugin.slimefun4.storage.util.StorageCacheUtils;
 import io.github.sefiraat.networks.network.NetworkRoot;
+import io.github.sefiraat.networks.network.NodeType;
 import io.github.sefiraat.networks.network.stackcaches.BarrelIdentity;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import java.util.Set;
@@ -47,7 +48,8 @@ public class NetworksIntegrationListener implements Listener {
 
         NetworkRoot root = e.getRoot();
 
-        for (Location location : root.getMonitors()) {
+        // NetworksExpansion 2.1.138 移除了 getMonitors()，改用 getNodes(NodeType)；AE 的切換器註冊為 STORAGE_MONITOR
+        for (Location location : root.getNodes(NodeType.STORAGE_MONITOR)) {
             SlimefunBlockData slimefunBlockData = StorageCacheUtils.getBlock(location);
             if (slimefunBlockData == null) continue;
             SlimefunItem slimefunItem = SlimefunItem.getById(slimefunBlockData.getSfId());

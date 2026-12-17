@@ -3,6 +3,7 @@ package me.ddggdd135.slimeae.core.listeners;
 import com.xzavier0722.mc.plugin.slimefun4.storage.util.StorageCacheUtils;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
+import java.util.List;
 import java.util.Random;
 import me.ddggdd135.slimeae.api.handlers.BlockLeftClickedHandler;
 import me.ddggdd135.slimeae.core.recipes.SlimefunAERecipeTypes;
@@ -28,25 +29,44 @@ public class BlockListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent e) {
-        for (SlimefunItem slimefunItem : Slimefun.getRegistry().getEnabledSlimefunItems()) {
-            if (slimefunItem.getRecipeType() == SlimefunAERecipeTypes.BLOCK_DESTROY) {
-                for (ItemStack itemStack : slimefunItem.getRecipe()) {
-                    if (itemStack == null || itemStack.getType().isAir()) continue;
-                    SlimefunItem sfItem = SlimefunItem.getByItem(itemStack);
-                    if (sfItem != null) {
-                        SlimefunItem b =
-                                StorageCacheUtils.getSfItem(e.getBlock().getLocation());
-                        if (b == sfItem) {
-                            doDrop(e.getBlock().getLocation(), slimefunItem.getRecipeOutput());
-                            e.setDropItems(false);
-                        }
-                    } else if (e.getBlock().getType() == itemStack.getType()) {
+        // 原本每次破壞任何方塊都要掃描全部 Slimefun 物品; 改為只建立一次清單
+        List<SlimefunItem> drops = destroyRecipes();
+        if (drops.isEmpty()) return;
+        SlimefunItem b = null;
+        boolean bLoaded = false;
+        for (SlimefunItem slimefunItem : drops) {
+            for (ItemStack itemStack : slimefunItem.getRecipe()) {
+                if (itemStack == null || itemStack.getType().isAir()) continue;
+                SlimefunItem sfItem = SlimefunItem.getByItem(itemStack);
+                if (sfItem != null) {
+                    if (!bLoaded) {
+                        b = StorageCacheUtils.getSfItem(e.getBlock().getLocation());
+                        bLoaded = true;
+                    }
+                    if (b == sfItem) {
                         doDrop(e.getBlock().getLocation(), slimefunItem.getRecipeOutput());
                         e.setDropItems(false);
                     }
+                } else if (e.getBlock().getType() == itemStack.getType()) {
+                    doDrop(e.getBlock().getLocation(), slimefunItem.getRecipeOutput());
+                    e.setDropItems(false);
                 }
             }
         }
+    }
+
+    private static volatile List<SlimefunItem> destroyRecipes = null;
+
+    private static List<SlimefunItem> destroyRecipes() {
+        List<SlimefunItem> list = destroyRecipes;
+        if (list != null) return list;
+        List<SlimefunItem> tmp = new java.util.ArrayList<>();
+        for (SlimefunItem slimefunItem : Slimefun.getRegistry().getEnabledSlimefunItems()) {
+            if (slimefunItem.getRecipeType() == SlimefunAERecipeTypes.BLOCK_DESTROY) tmp.add(slimefunItem);
+        }
+        list = java.util.Collections.unmodifiableList(tmp);
+        destroyRecipes = list;
+        return list;
     }
 
     @EventHandler

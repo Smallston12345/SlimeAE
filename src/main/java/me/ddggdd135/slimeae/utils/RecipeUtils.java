@@ -10,6 +10,7 @@ import io.github.thebusybiscuit.slimefun4.implementation.items.altar.AncientAlta
 import io.github.thebusybiscuit.slimefun4.libraries.dough.items.ItemStackSnapshot;
 import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import me.ddggdd135.guguslimefunlib.api.ItemHashMap;
@@ -26,7 +27,6 @@ import me.ddggdd135.slimeae.integrations.*;
 import me.mrCookieSlime.Slimefun.Objects.SlimefunItem.abstractItems.AContainer;
 import me.mrCookieSlime.Slimefun.Objects.SlimefunItem.abstractItems.MachineRecipe;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.inventory.*;
 
 public class RecipeUtils {
@@ -35,6 +35,149 @@ public class RecipeUtils {
     public static final Map<RecipeType, SlimefunItem> LARGE_TYPES = new HashMap<>();
 
     private static boolean initialized = false;
+
+    // ==================== 配方索引與緩存 ====================
+    // 合成終端每次點擊、每次 tick 都會調用 getRecipe(ItemStack[], ...)。
+    // 原實現對每個 RecipeType 重新枚舉全部配方，並對每條配方逐槽做 isItemSimilar(含 NBT/Lore) 比對，
+    // 連點時足以打滿主線程。這裡用「材質簽名 -> 候選配方」索引把全表掃描降為一次查表 + 極少量精確比對。
+
+    /** RecipeType -> 該類型的全部配方輸入。getInputs 會遍歷全部啟用的粘液物品，開銷極大，必須緩存。 */
+    private static final Map<RecipeType, List<ItemStack[]>> INPUTS_CACHE = new ConcurrentHashMap<>();
+
+    /** 按 supported 映射（SUPPORTED_RECIPE_TYPES / CRAFTING_TABLE_TYPES / LARGE_TYPES）分別建立索引，保持原有的匹配優先順序。 */
+    private static final Map<Map<RecipeType, SlimefunItem>, Map<MaterialSignature, List<RecipeCandidate>>> INDEX_CACHE =
+            new IdentityHashMap<>();
+
+    /**
+     * 以「每個槽位的材質」作為配方的粗粒度簽名。
+     * isItemSimilar 必然要求兩邊材質相同，因此按簽名預篩不會漏掉任何本來能匹配的配方。
+     */
+    private static final class MaterialSignature {
+        private final int[] ordinals;
+        private final int hash;
+
+        private MaterialSignature(int[] ordinals) {
+            this.ordinals = ordinals;
+            this.hash = Arrays.hashCode(ordinals);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            return o instanceof MaterialSignature other && Arrays.equals(ordinals, other.ordinals);
+        }
+
+        @Override
+        public int hashCode() {
+            return hash;
+        }
+    }
+
+    /** 索引中的一條候選配方，輸出結果懶加載並緩存（getOutputs 同樣是全表掃描）。 */
+    private static final class RecipeCandidate {
+        private final RecipeType recipeType;
+        private final ItemStack[] input;
+        private volatile ItemStack[] output;
+
+        private RecipeCandidate(RecipeType recipeType, ItemStack[] input) {
+            this.recipeType = recipeType;
+            this.input = input;
+        }
+
+        private ItemStack[] getOutput() {
+            ItemStack[] cached = output;
+            if (cached == null) {
+                cached = getOutputs(recipeType, input);
+                output = cached;
+            }
+            return cached;
+        }
+    }
+
+    private static MaterialSignature signatureOf(@Nullable ItemStack[] items) {
+        if (items == null) return new MaterialSignature(new int[0]);
+
+        // 尾部空槽不影響匹配結果（原實現用 AIR 補齊到 max(length)），這裡統一裁掉
+        int last = -1;
+        for (int i = 0; i < items.length; i++) {
+            ItemStack item = items[i];
+            if (item != null && !item.getType().isAir()) last = i;
+        }
+
+        int[] ordinals = new int[last + 1];
+        for (int i = 0; i <= last; i++) {
+            ItemStack item = items[i];
+            ordinals[i] = (item == null || item.getType().isAir()) ? -1 : item.getType().ordinal();
+        }
+        return new MaterialSignature(ordinals);
+    }
+
+    private static List<ItemStack[]> getInputsCached(@Nonnull RecipeType recipeType) {
+        return INPUTS_CACHE.computeIfAbsent(recipeType, RecipeUtils::getInputs);
+    }
+
+    /** 建立索引時粘液物品的數量，用於偵測運行期新註冊的物品並自動重建索引。 */
+    private static int indexedItemCount = -1;
+
+    private static Map<MaterialSignature, List<RecipeCandidate>> getIndex(
+            @Nonnull Map<RecipeType, SlimefunItem> supported) {
+        int itemCount = Slimefun.getRegistry().getEnabledSlimefunItems().size();
+        synchronized (INDEX_CACHE) {
+            if (itemCount != indexedItemCount) {
+                INPUTS_CACHE.clear();
+                INDEX_CACHE.clear();
+                indexedItemCount = itemCount;
+            }
+
+            Map<MaterialSignature, List<RecipeCandidate>> index = INDEX_CACHE.get(supported);
+            if (index != null) return index;
+
+            index = new HashMap<>();
+            for (Map.Entry<RecipeType, SlimefunItem> entry : supported.entrySet()) {
+                if (entry.getValue() == null) continue;
+                for (ItemStack[] input : getInputsCached(entry.getKey())) {
+                    if (input == null) continue;
+                    index.computeIfAbsent(signatureOf(input), k -> new ArrayList<>())
+                            .add(new RecipeCandidate(entry.getKey(), input));
+                }
+            }
+
+            INDEX_CACHE.put(supported, index);
+            return index;
+        }
+    }
+
+    /**
+     * 與原實現等價的逐槽比對：
+     * 兩邊都是空槽視為相同，一邊空一邊非空視為不匹配，其餘用 isItemSimilar(checkLore=true, checkAmount=true) 比對。
+     */
+    private static boolean matchesSlots(@Nonnull ItemStack[] input, @Nonnull ItemStack[] recipeInput) {
+        int length = Math.max(input.length, recipeInput.length);
+        for (int i = 0; i < length; i++) {
+            ItemStack x = i < input.length ? input[i] : null;
+            ItemStack y = i < recipeInput.length ? recipeInput[i] : null;
+            boolean xAir = x == null || x.getType().isAir();
+            boolean yAir = y == null || y.getType().isAir();
+
+            if (xAir || yAir) {
+                if (xAir != yAir) return false;
+                continue;
+            }
+            // 廉價前置判斷，避免進入 isItemSimilar 的 NBT/Lore 比對
+            if (x.getType() != y.getType()) return false;
+            if (!SlimefunUtils.isItemSimilar(x, y, true, true)) return false;
+        }
+        return true;
+    }
+
+    /** 配方註冊（或重載）之後必須調用，否則索引會過期。 */
+    public static void invalidateCaches() {
+        synchronized (INDEX_CACHE) {
+            INPUTS_CACHE.clear();
+            INDEX_CACHE.clear();
+            indexedItemCount = -1;
+        }
+    }
 
     public static void init() {
         if (initialized) return;
@@ -225,27 +368,11 @@ public class RecipeUtils {
     }
 
     @Nullable public static CraftingRecipe getRecipe(@Nonnull ItemStack[] input, Map<RecipeType, SlimefunItem> supported) {
-        for (Map.Entry<RecipeType, SlimefunItem> entry : supported.entrySet()) {
-            if (entry.getValue() == null) continue;
-            in:
-            for (ItemStack[] input1 : getInputs(entry.getKey())) {
-                for (int i = 0; i < Math.max(input.length, input1.length); i++) {
-                    ItemStack x = new ItemStack(Material.AIR);
-                    ItemStack y = new ItemStack(Material.AIR);
-                    if (input.length > i) {
-                        x = input[i];
-                        if (x == null) x = new ItemStack(Material.AIR);
-                    }
-                    if (input1.length > i) {
-                        y = input1[i];
-                        if (y == null) y = new ItemStack(Material.AIR);
-                    }
-                    if (!SlimefunUtils.isItemSimilar(x, y, true, true)) {
-                        continue in;
-                    }
-                }
-
-                return new CraftingRecipe(getCraftType(entry.getKey()), input1, getOutputs(entry.getKey(), input1));
+        List<RecipeCandidate> candidates = getIndex(supported).get(signatureOf(input));
+        if (candidates != null) {
+            for (RecipeCandidate candidate : candidates) {
+                if (!matchesSlots(input, candidate.input)) continue;
+                return new CraftingRecipe(getCraftType(candidate.recipeType), candidate.input, candidate.getOutput());
             }
         }
 
@@ -654,6 +781,7 @@ public class RecipeUtils {
     }
 
     public static void registerType(CraftType craftType, RecipeType recipeType, SlimefunItem machine) {
+        invalidateCaches();
         SUPPORTED_RECIPE_TYPES.put(recipeType, machine);
         CraftTypeRegistry.register(craftType, recipeType, machine);
         if (craftType.isSmall()) {

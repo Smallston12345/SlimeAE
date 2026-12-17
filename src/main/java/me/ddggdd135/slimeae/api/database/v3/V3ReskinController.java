@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.Nonnull;
@@ -32,10 +33,41 @@ public class V3ReskinController {
                 + location.getBlockZ();
     }
 
+    // 原本每次「任何」方塊被破壞都會在主執行緒同步查一次資料庫 (絕大多數方塊根本沒有換皮資料,
+    // 快取永遠 miss)。改為啟動後在背景一次載入整張表, 載入完成後快取即為完整資料, miss 直接回傳 null。
+    private volatile boolean fullyLoaded = false;
+    private final AtomicBoolean preloadStarted = new AtomicBoolean(false);
+    private final Set<String> removedDuringPreload = ConcurrentHashMap.newKeySet();
+
+    private void startPreload() {
+        if (!preloadStarted.compareAndSet(false, true)) return;
+        CompletableFuture.runAsync(() -> {
+            String sql = "SELECT world, x, y, z, reskin_type, reskin_value FROM ae_v3_reskin_data";
+            try (Connection conn = connMgr.getReadConnection();
+                    PreparedStatement ps = conn.prepareStatement(sql);
+                    ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String key = rs.getString("world") + "," + rs.getInt("x") + "," + rs.getInt("y") + ","
+                            + rs.getInt("z");
+                    if (removedDuringPreload.contains(key) || needDelete.contains(key)) continue;
+                    cache.putIfAbsent(key, new String[] {rs.getString("reskin_type"), rs.getString("reskin_value")});
+                }
+                fullyLoaded = true;
+                removedDuringPreload.clear();
+            } catch (Exception e) {
+                // 載入失敗就維持舊行為 (逐筆查詢), 並允許之後重試
+                logger.log(Level.WARNING, "Preload reskin data error: " + e.getMessage(), e);
+                preloadStarted.set(false);
+            }
+        });
+    }
+
     @Nullable public String[] getReskinData(@Nonnull Location location) {
         String key = toKey(location);
         String[] cached = cache.get(key);
         if (cached != null) return cached;
+        if (fullyLoaded) return null;
+        startPreload();
 
         String[] loaded = loadFromDb(location);
         if (loaded != null) {
@@ -77,6 +109,7 @@ public class V3ReskinController {
         cache.remove(key);
         needSave.remove(key);
         needDelete.add(key);
+        if (!fullyLoaded) removedDuringPreload.add(key);
     }
 
     public void saveAllSync() {

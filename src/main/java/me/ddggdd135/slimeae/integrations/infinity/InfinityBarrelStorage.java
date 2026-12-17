@@ -100,6 +100,37 @@ public class InfinityBarrelStorage implements IStorage {
     }
 
     @Override
+    public boolean hasVolatileTier() {
+        return true;
+    }
+
+    /** 與 {@link #getTier} 的判斷條件一一對應: 有效性、是否為空、材質。 */
+    @Override
+    public boolean acceptsOnlyTierMaterial() {
+        return true;
+    }
+
+    @Override
+    public int getTierMaterial() {
+        try {
+            if (cache == null || !isBlockValid() || cache.amount() <= 0) return TIER_MATERIAL_NONE;
+            return cache.material() == null ? TIER_MATERIAL_NONE : cache.material().ordinal();
+        } catch (Exception e) {
+            return TIER_MATERIAL_UNKNOWN;
+        }
+    }
+
+    @Override
+    public long getTierStamp() {
+        try {
+            if (cache == null || !isBlockValid() || cache.amount() <= 0) return -1L;
+            return cache.material() == null ? -2L : cache.material().ordinal() + 1L;
+        } catch (Exception e) {
+            return -1L;
+        }
+    }
+
+    @Override
     public int getTier(@Nonnull ItemKey itemStack) {
         try {
             if (cache == null || !isBlockValid() || cache.amount() <= 0) return -1;

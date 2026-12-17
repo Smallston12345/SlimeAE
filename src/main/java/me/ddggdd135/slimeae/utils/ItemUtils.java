@@ -225,11 +225,10 @@ public class ItemUtils {
         for (ItemStack itemStack : itemStacks) {
             if (itemStack == null || itemStack.getType().isAir()) continue;
             ItemStack template = itemStack.asOne();
-            if (storage.containsKey(template)) {
-                storage.put(template, storage.get(template) + itemStack.getAmount());
-            } else {
-                storage.put(template, (long) itemStack.getAmount());
-            }
+            // 明確的單次 get + 單次 put, 不依賴 ItemHashMap 對 getOrDefault 的實作
+            // (Map 的預設 getOrDefault 在 miss 時仍會多呼叫一次 containsKey)
+            Long current = storage.get(template);
+            storage.put(template, current == null ? (long) itemStack.getAmount() : current + itemStack.getAmount());
         }
         return storage;
     }

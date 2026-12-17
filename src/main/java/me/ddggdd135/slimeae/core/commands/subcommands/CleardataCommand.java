@@ -57,6 +57,7 @@ public class CleardataCommand extends SubCommand {
                     return false;
                 }
                 data.getStorageUnsafe().clear();
+                me.ddggdd135.slimeae.api.items.CellKeyEpochs.bumpAll();
                 MEItemStorageCell.updateLore(itemStack);
 
                 SlimeAEPlugin.getStorageCellStorageDataController().delete(data.getStorageData());
@@ -76,6 +77,7 @@ public class CleardataCommand extends SubCommand {
         }
         MEStorageCellCache data = MEStorageCellCache.getMEStorageCellCache(uuid);
         if (data != null) data.getStorageUnsafe().clear();
+        me.ddggdd135.slimeae.api.items.CellKeyEpochs.bumpAll();
 
         SlimeAEPlugin.getStorageCellStorageDataController().delete(uuid);
         SlimeAEPlugin.getStorageCellFilterDataController().delete(uuid);

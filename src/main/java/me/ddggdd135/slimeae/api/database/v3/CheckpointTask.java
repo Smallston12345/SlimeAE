@@ -347,11 +347,17 @@ public class CheckpointTask implements Runnable {
         }
         if (count > archiveMaxRows) {
             long toDelete = count - archiveMaxRows;
-            try (PreparedStatement ps = conn.prepareStatement("DELETE FROM ae_v3_journal_archive WHERE journal_id IN ("
-                    + "SELECT journal_id FROM ae_v3_journal_archive ORDER BY timestamp ASC LIMIT ?)")) {
+            // MySQL/MariaDB 不支援 "IN (SELECT ... LIMIT ?)"，改用單表 DELETE ... ORDER BY ... LIMIT。
+            // SQLite 保留子查詢寫法；兩者都加上 journal_id 作為次要排序，確保相同 timestamp 時順序固定。
+            String sql = connMgr.isMysql()
+                    ? "DELETE FROM ae_v3_journal_archive ORDER BY timestamp ASC, journal_id ASC LIMIT ?"
+                    : "DELETE FROM ae_v3_journal_archive WHERE journal_id IN ("
+                            + "SELECT journal_id FROM ae_v3_journal_archive ORDER BY timestamp ASC, journal_id ASC LIMIT ?)";
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setLong(1, toDelete);
-                ps.executeUpdate();
-                logger.info("Trimmed " + toDelete + " rows from journal archive (max-rows=" + archiveMaxRows + ")");
+                int deleted = ps.executeUpdate();
+                logger.info("Trimmed " + deleted + "/" + toDelete + " rows from journal archive (max-rows="
+                        + archiveMaxRows + ")");
             }
         }
     }

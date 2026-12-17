@@ -123,6 +123,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
         Bukkit.getPluginManager().registerEvents(new BlockListener(), this);
         Bukkit.getPluginManager().registerEvents(new CardListener(), this);
         Bukkit.getPluginManager().registerEvents(new NetworkListener(), this);
+        Bukkit.getPluginManager().registerEvents(new me.ddggdd135.slimeae.core.listeners.LazyOreListener(), this);
+        Bukkit.getPluginManager().registerEvents(new me.ddggdd135.slimeae.core.listeners.ChainedBusCacheListener(), this);
         if (networksExpansionIntegration.isLoaded())
             Bukkit.getPluginManager().registerEvents(new NetworksIntegrationListener(), this);
         if (justEnoughGuideIntegration.isLoaded())
@@ -132,7 +134,7 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
         if (fluffyMachinesIntegration.isLoaded()) getLogger().info("蓬鬆科技已接入");
         if (networksIntegration.isLoaded()) getLogger().info("網絡已接入");
         if (networksExpansionIntegration.isLoaded()) getLogger().info("網絡拓展已接入");
-        if (transcEndenceIntegration.isLoaded()) getLogger().info("末地科技已接入");
+        if (transcEndenceIntegration.isLoaded()) getLogger().info("終界科技已接入");
         if (justEnoughGuideIntegration.isLoaded()) getLogger().info("更好的粘液書已接入");
         if (galactifunIntegration.isLoaded()) getLogger().info("星系已接入");
         if (obsidianExpansionIntegration.isLoaded()) getLogger().info("黑曜石科技已接入");
@@ -171,6 +173,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
         slimeAECommand.addSubCommand(new ExportAllCommand());
         slimeAECommand.addSubCommand(new ImportAllCommand());
         slimeAECommand.addSubCommand(new StatusCommand());
+        slimeAECommand.addSubCommand(new me.ddggdd135.slimeae.core.commands.subcommands.PerfCommand());
+        slimeAECommand.addSubCommand(new me.ddggdd135.slimeae.core.commands.subcommands.BenchCommand());
 
         getCommand("SlimeAE").setExecutor(slimeAECommand);
         getCommand("SlimeAE").setTabCompleter(slimeAECommand);
@@ -214,7 +218,9 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
             waitCount++;
         }
 
-        v3DatabaseManager.shutdown();
+        if (v3DatabaseManager != null) {
+            v3DatabaseManager.shutdown();
+        }
 
         SlimefunItemUtils.unregisterItemGroups(this);
         SlimefunItemUtils.unregisterAllItems(this);
@@ -289,8 +295,8 @@ public final class SlimeAEPlugin extends JavaPlugin implements SlimefunAddon {
     }
 
     /**
-     * 獲取末地科技集成實例
-     * @return 末地科技集成實例
+     * 獲取終界科技集成實例
+     * @return 終界科技集成實例
      */
     @Nonnull
     public static TranscEndenceIntegration getTranscEndenceIntegration() {

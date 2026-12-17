@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import me.ddggdd135.guguslimefunlib.api.AEMenu;
@@ -31,6 +32,7 @@ import me.ddggdd135.slimeae.api.items.ItemStorage;
 import me.ddggdd135.slimeae.api.items.StorageCollection;
 import me.ddggdd135.slimeae.core.NetworkInfo;
 import me.ddggdd135.slimeae.core.items.MenuItems;
+import me.ddggdd135.slimeae.utils.AutoCraftLog;
 import me.ddggdd135.slimeae.utils.ItemUtils;
 import net.Zrips.CMILib.Items.CMIMaterial;
 import org.bukkit.Bukkit;
@@ -428,9 +430,31 @@ public class AutoCraftingTask implements IDisposable {
         return true;
     }
 
+    /**
+     * 只在 match() 的遞迴之間傳遞的控制流訊號: 這條展開路徑上的配方形成了環
+     * (例如 鐵錠 <- 鐵磚 <- 鐵錠)。
+     *
+     * <p>繼承 IllegalStateException 是為了維持對外行為不變, 但獨立型別讓 match()
+     * 能精準攔截, 不會連帶吃掉別處真正的狀態錯誤。
+     */
+    private static final class CyclicRecipeException extends IllegalStateException {
+        CyclicRecipeException() {
+            super("檢測到循環依賴的合成配方");
+        }
+
+        @Override
+        public synchronized Throwable fillInStackTrace() {
+            // 這是控制流訊號不是錯誤, 不需要堆疊; 省掉遞迴中反覆 fillInStackTrace 的開銷
+            return this;
+        }
+    }
+
+    /** 環狀配方是設定問題不是暫時狀況, 同一個產物提醒一次就好, 否則每 13 秒重算就寫一行。 */
+    private static final Set<ItemKey> REPORTED_CYCLES = ConcurrentHashMap.newKeySet();
+
     private List<CraftStep> match(CraftingRecipe recipe, long count, ItemStorage storage) {
         if (!craftingPath.add(recipe)) {
-            throw new IllegalStateException("檢測到循環依賴的合成配方");
+            throw new CyclicRecipeException();
         }
 
         try {
@@ -496,6 +520,17 @@ public class AutoCraftingTask implements IDisposable {
                         for (Map.Entry<ItemStack, Long> entry :
                                 e.getMissingMaterials().entrySet()) {
                             missing.addItem(new ItemKey(entry.getKey()), entry.getValue());
+                        }
+                    } catch (CyclicRecipeException e) {
+                        // 這條子路徑繞回自己, 展不開。但那只代表「這個材料沒辦法自動補」,
+                        // 不代表整棵合成樹失敗 —— 其他分支還是該照常計算。
+                        // 原本這裡沒攔, 例外會一路炸穿建構子, 整個任務直接死掉,
+                        // 然後每 13 秒重試一次、再炸一次。
+                        missing.addItem(new ItemKey(key.getItemStack()), remainingNeed);
+                        if (REPORTED_CYCLES.size() < 500 && REPORTED_CYCLES.add(key)) {
+                            AutoCraftLog.write("配方存在環狀依賴, 無法自動展開: "
+                                    + ItemUtils.getItemName(key.getItemStack())
+                                    + " —— 這條路徑當成缺料處理, 其他分支照常計算");
                         }
                     }
                 }

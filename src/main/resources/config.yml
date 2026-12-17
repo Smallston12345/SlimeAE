@@ -32,6 +32,19 @@ auto-crafting:
 # 鏈式總線相關設置
 chained-bus:
   async: true
+  # 每個主執行緒 tick, 所有鏈式總線 (匯入 + 匯出共用) 最多可使用的毫秒數。
+  # 總線太多時會分攤到多個 tick 執行, 且各網路輪流處理, 避免單一 tick 卡頓導致 TPS 下降。
+  # 這只能壓低尖峰, 不能增加吞吐量; 請用 /ae perf 確認「待處理數」與「放棄的 tick」沒有持續上升。
+  # 設為 0 = 不限制。
+  max-ms-per-tick: 8
+  # 總線排隊期間又輪到它時, 最多累積幾個 tick 的工作量在下次執行時一起補做,
+  # 讓分攤後的每分鐘搬運量不下降。1 = 舊行為 (直接略過該次)。
+  max-catch-up-ticks: 4
+  # 每個主執行緒 tick 最多執行幾台鏈式總線 (與時間預算並用, 先到者為準)。0 = 不限。
+  max-jobs-per-tick: 0
+  # 閒置降頻: 連續空轉 (沒搬到任何物品) 的鏈式總線, 冷卻時間依次為 5、10、20... tick, 最多這麼多 tick。
+  # 一有搬運立刻恢復全速。代價是閒置總線最慢要這麼久才會發現新工作 (40 tick = 2 秒)。0 = 關閉。
+  idle-backoff-max-ticks: 40
 
 # 網絡交換機設置
 networks-expansion-switch:
@@ -81,7 +94,7 @@ enable_ExoticGarden: true
 enable_NetworksExpansion: true
 #網絡量子工作台
 enable_NTW_QUANTUM_WORKBENCH: true
-#末地科技
+#終界科技
 enable_TranscEndence: true
 #邏輯
 enable_LogiTech: true
@@ -94,6 +107,9 @@ enable_FinalTECH_BedrockCraftTable: true
 world-gen:
   # 是否啓用礦石生成
   enable-ore-gen: true 
+  # 延遲建立礦石的 Slimefun 方塊資料: 生成時只放礦石方塊並記錄位置, 玩家挖到時才建立資料。
+  # 可大幅降低探索新區塊時的卡頓。設為 false 則恢復舊行為 (生成時立刻建立)。
+  lazy-ore-data: true
 
 storage:
   # 數據庫類型: sqlite / mysql

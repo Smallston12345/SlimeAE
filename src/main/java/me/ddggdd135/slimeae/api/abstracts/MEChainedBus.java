@@ -24,6 +24,10 @@ import org.bukkit.inventory.ItemStack;
 public abstract class MEChainedBus extends MEBus {
     private static final MEChainedBusDataAdapter adapter = new MEChainedBusDataAdapter();
     private static boolean async;
+    private static volatile long maxNanosPerTick = 8_000_000L;
+    private static volatile int maxCatchUpTicks = 4;
+    private static volatile int maxJobsPerTick = 0;
+    private static volatile int idleBackoffMaxTicks = 40;
 
     public MEChainedBus(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
         super(itemGroup, item, recipeType, recipe);
@@ -210,6 +214,37 @@ public abstract class MEChainedBus extends MEBus {
 
     public static void reloadConfig() {
         async = SlimeAEPlugin.getInstance().getConfig().getBoolean("chained-bus.async", true);
+        double ms = SlimeAEPlugin.getInstance().getConfig().getDouble("chained-bus.max-ms-per-tick", 8.0);
+        maxNanosPerTick = ms <= 0 ? 0 : (long) (ms * 1_000_000L);
+        maxCatchUpTicks = Math.max(
+                1, SlimeAEPlugin.getInstance().getConfig().getInt("chained-bus.max-catch-up-ticks", 4));
+        maxJobsPerTick = Math.max(0, SlimeAEPlugin.getInstance().getConfig().getInt("chained-bus.max-jobs-per-tick", 0));
+        idleBackoffMaxTicks =
+                Math.max(0, SlimeAEPlugin.getInstance().getConfig().getInt("chained-bus.idle-backoff-max-ticks", 40));
+    }
+
+    /**
+     * 總線排隊期間又輪到它時, 最多可累積幾個 tick 的工作量在下次執行時一起補做。1 = 舊行為 (直接略過)。
+     */
+    /** 每個 tick 最多執行幾台鏈式總線 (0 = 不限, 只看時間預算)。 */
+    /** 連續空轉的總線最多冷卻幾 tick (0 = 關閉閒置降頻)。 */
+    public static int getIdleBackoffMaxTicks() {
+        return idleBackoffMaxTicks;
+    }
+
+    public static int getMaxJobsPerTick() {
+        return maxJobsPerTick;
+    }
+
+    public static int getMaxCatchUpTicks() {
+        return maxCatchUpTicks;
+    }
+
+    /**
+     * 所有鏈式總線 (匯入 + 匯出共用) 每個主執行緒 tick 最多可使用的時間 (奈秒)。0 = 不限制 (舊行為)。
+     */
+    public static long getMaxNanosPerTick() {
+        return maxNanosPerTick;
     }
 
     public static boolean isAsync() {

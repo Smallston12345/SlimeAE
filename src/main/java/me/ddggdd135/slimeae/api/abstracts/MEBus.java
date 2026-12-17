@@ -438,6 +438,8 @@ public abstract class MEBus extends TickingBlock implements IMEObject, Inventory
         SELECTED_DIRECTION_MAP.remove(loc);
         GUI_FINGERPRINTS.remove(loc);
         ICardHolder.cache.remove(loc);
+        me.ddggdd135.slimeae.api.operations.ExportOperation.forgetChainedPlan(loc);
+        me.ddggdd135.slimeae.core.slimefun.buses.MEChainedIEBus.forgetIdle(loc);
     }
 
     @Override

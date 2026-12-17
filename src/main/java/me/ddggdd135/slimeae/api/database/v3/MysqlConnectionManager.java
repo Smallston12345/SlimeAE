@@ -10,8 +10,11 @@ public class MysqlConnectionManager implements ConnectionManager {
 
     public MysqlConnectionManager(StorageConfig config) {
         HikariConfig hikari = new HikariConfig();
+        // characterEncoding 只接受 Java charset 名稱, Connector/J 9 已移除 utf8mb4 等 MySQL 別名的映射
+        String params = "?useSSL=false&useUnicode=true&characterEncoding=UTF-8"
+                + "&connectionCollation=utf8mb4_unicode_ci";
         hikari.setJdbcUrl("jdbc:mysql://" + config.getMysqlHost() + ":" + config.getMysqlPort() + "/"
-                + config.getMysqlDatabase() + "?useSSL=false&characterEncoding=utf8mb4");
+                + config.getMysqlDatabase() + params);
         hikari.setUsername(config.getMysqlUsername());
         hikari.setPassword(config.getMysqlPassword());
         hikari.setMaximumPoolSize(config.getMysqlPoolSize());

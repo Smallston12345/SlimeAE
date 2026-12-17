@@ -204,7 +204,30 @@ public class CraftTaskPersistence {
         }
     }
 
+    /** 每次呼叫最多恢復的任務數（再受 max-tasks 剩餘容量限制），避免單次載入過多 BLOB。 */
+    private static final int RESTORE_BATCH_LIMIT = 16;
+    /** 正在恢復中的控制器，避免同一控制器重入或並行載入。 */
+    private static final java.util.Set<String> RESTORING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
     public int tryRestore(NetworkInfo info) {
+        Location c = info.getController();
+        String key = c.getWorld().getName() + ":" + c.getBlockX() + ":" + c.getBlockY() + ":" + c.getBlockZ();
+        if (!RESTORING.add(key)) return 0;
+        try {
+            return restoreBatch(info);
+        } finally {
+            RESTORING.remove(key);
+        }
+    }
+
+    private int restoreBatch(NetworkInfo info) {
+        int capacity = Math.min(
+                NetworkInfo.getMaxCraftingSessions()
+                        - info.getAutoCraftingSessions().size(),
+                RESTORE_BATCH_LIMIT);
+        // 沒有容量時不碰資料庫；待恢復任務留在資料庫，等有空位的下一輪（NetworkTickerTask 每 160 tick）再處理
+        if (capacity <= 0) return 0;
+
         Location ctrl = info.getController();
         String worldName = ctrl.getWorld().getName();
         int restored = 0;
@@ -214,54 +237,35 @@ public class CraftTaskPersistence {
             activeTaskIds.add(t.getTaskId());
         }
 
-        List<TaskRecord> records = new ArrayList<>();
-        try (Connection conn = connMgr.getReadConnection();
-                PreparedStatement ps = conn.prepareStatement(
-                        "SELECT * FROM ae_v3_craft_tasks WHERE controller_world = ? AND controller_x = ? AND controller_y = ? AND controller_z = ? AND is_suspended = 1")) {
-            ps.setString(1, worldName);
-            ps.setInt(2, ctrl.getBlockX());
-            ps.setInt(3, ctrl.getBlockY());
-            ps.setInt(4, ctrl.getBlockZ());
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    TaskRecord rec = new TaskRecord();
-                    rec.taskId = UUID.fromString(rs.getString("task_id"));
-                    rec.recipeData = rs.getBytes("recipe_data");
-                    rec.taskCount = rs.getLong("task_count");
-                    rec.stepsData = rs.getBytes("steps_data");
-                    rec.depsData = rs.getBytes("deps_data");
-                    rec.completedIdx = rs.getString("completed_idx");
-                    rec.storageData = rs.getBytes("storage_data");
-                    rec.globalFail = rs.getInt("global_fail");
-                    rec.cancelFail = rs.getInt("cancel_fail");
-                    rec.isCancelling = rs.getInt("is_cancelling") != 0;
-                    rec.createdAt = rs.getLong("created_at");
-                    records.add(rec);
-                }
-            }
-        } catch (SQLException e) {
-            logger.log(Level.SEVERE, "Failed to query suspended tasks for " + worldName + " " + ctrl, e);
-            return 0;
-        }
+        // 只先讀任務 ID（體積很小），再逐筆載入 BLOB，同一時間記憶體中最多只有一筆完整記錄
+        List<UUID> candidateIds = queryCandidateIds(worldName, ctrl, capacity + activeTaskIds.size());
+        if (candidateIds == null) return 0;
 
-        for (TaskRecord rec : records) {
-            if (activeTaskIds.contains(rec.taskId)) {
-                delete(rec.taskId);
+        for (UUID candidateId : candidateIds) {
+            if (restored >= capacity) break;
+            if (info.isDisposed()) break;
+            if (info.getAutoCraftingSessions().size() >= NetworkInfo.getMaxCraftingSessions()) break;
+
+            if (activeTaskIds.contains(candidateId)) {
+                delete(candidateId);
                 continue;
             }
+
+            TaskRecord rec = loadRecord(candidateId);
+            if (rec == null) continue;
 
             try {
                 CraftingRecipe recipe = CraftTaskSerializer.deserializeRecipe(rec.recipeData);
                 if (recipe == null) {
                     logger.warning("Cannot restore task " + rec.taskId + ": recipe deserialization failed");
-                    delete(rec.taskId);
+                    quarantine(rec.taskId);
                     continue;
                 }
 
                 List<CraftStep> steps = CraftTaskSerializer.deserializeSteps(rec.stepsData);
                 if (steps == null || steps.isEmpty()) {
                     logger.warning("Cannot restore task " + rec.taskId + ": steps deserialization failed");
-                    delete(rec.taskId);
+                    quarantine(rec.taskId);
                     continue;
                 }
 
@@ -323,6 +327,9 @@ public class CraftTaskPersistence {
                     delete(rec.taskId);
                     restored++;
                     logger.info("Restored craft task " + rec.taskId);
+                } else {
+                    // 網路已失效等原因無法啟動：保留記錄，留待下次再試，並停止本批
+                    break;
                 }
             } catch (Exception e) {
                 logger.log(Level.WARNING, "Failed to restore task " + rec.taskId + ", returning materials", e);
@@ -331,6 +338,76 @@ public class CraftTaskPersistence {
             }
         }
         return restored;
+    }
+
+    private List<UUID> queryCandidateIds(String worldName, Location ctrl, int limit) {
+        List<UUID> ids = new ArrayList<>();
+        try (Connection conn = connMgr.getReadConnection();
+                PreparedStatement ps = conn.prepareStatement(
+                        "SELECT task_id FROM ae_v3_craft_tasks WHERE controller_world = ? AND controller_x = ? "
+                                + "AND controller_y = ? AND controller_z = ? AND is_suspended = 1 "
+                                + "ORDER BY created_at ASC, task_id ASC LIMIT ?")) {
+            ps.setString(1, worldName);
+            ps.setInt(2, ctrl.getBlockX());
+            ps.setInt(3, ctrl.getBlockY());
+            ps.setInt(4, ctrl.getBlockZ());
+            ps.setInt(5, Math.max(1, limit));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    try {
+                        ids.add(UUID.fromString(rs.getString(1)));
+                    } catch (IllegalArgumentException e) {
+                        logger.warning("Skipping craft task with invalid id: " + rs.getString(1));
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            logger.log(Level.SEVERE, "Failed to query suspended tasks for " + worldName + " " + ctrl, e);
+            return null;
+        }
+        return ids;
+    }
+
+    private TaskRecord loadRecord(UUID taskId) {
+        try (Connection conn = connMgr.getReadConnection();
+                PreparedStatement ps =
+                        conn.prepareStatement("SELECT * FROM ae_v3_craft_tasks WHERE task_id = ? AND is_suspended = 1")) {
+            ps.setString(1, taskId.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) return null;
+                TaskRecord rec = new TaskRecord();
+                rec.taskId = taskId;
+                rec.recipeData = rs.getBytes("recipe_data");
+                rec.taskCount = rs.getLong("task_count");
+                rec.stepsData = rs.getBytes("steps_data");
+                rec.depsData = rs.getBytes("deps_data");
+                rec.completedIdx = rs.getString("completed_idx");
+                rec.storageData = rs.getBytes("storage_data");
+                rec.globalFail = rs.getInt("global_fail");
+                rec.cancelFail = rs.getInt("cancel_fail");
+                rec.isCancelling = rs.getInt("is_cancelling") != 0;
+                rec.createdAt = rs.getLong("created_at");
+                return rec;
+            }
+        } catch (SQLException e) {
+            logger.log(Level.SEVERE, "Failed to load suspended task " + taskId, e);
+            return null;
+        }
+    }
+
+    /**
+     * 無法反序列化的任務不再刪除：標記 is_suspended = 2 並把 suspended_at 設為 0，
+     * 之後不會被恢復查詢選中，也不會被 cleanupExpired 清掉，原始 BLOB 保留供人工處理。
+     */
+    private void quarantine(UUID taskId) {
+        try (Connection conn = connMgr.getWriteConnection();
+                PreparedStatement ps = conn.prepareStatement(
+                        "UPDATE ae_v3_craft_tasks SET is_suspended = 2, suspended_at = 0 WHERE task_id = ?")) {
+            ps.setString(1, taskId.toString());
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            logger.log(Level.SEVERE, "Failed to quarantine craft task " + taskId, e);
+        }
     }
 
     public void backupAll() {

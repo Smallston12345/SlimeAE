@@ -110,6 +110,42 @@ public class FluffyBarrelStorage implements IStorage {
     }
 
     @Override
+    public boolean hasVolatileTier() {
+        return true;
+    }
+
+    /** 與 {@link #getTier} 的判斷條件一一對應: 有效性、是否為空、存放物品的材質。 */
+    @Override
+    public boolean acceptsOnlyTierMaterial() {
+        return true;
+    }
+
+    @Override
+    public int getTierMaterial() {
+        try {
+            if (blockMenu == null || barrel == null || !isBlockValid() || barrel.getStored(block) <= 0)
+                return TIER_MATERIAL_NONE;
+            ItemStack storedItem = barrel.getStoredItem(block);
+            if (storedItem == null || storedItem.getType().isAir()) return TIER_MATERIAL_NONE;
+            return storedItem.getType().ordinal();
+        } catch (Exception e) {
+            return TIER_MATERIAL_UNKNOWN;
+        }
+    }
+
+    @Override
+    public long getTierStamp() {
+        try {
+            if (blockMenu == null || barrel == null || !isBlockValid() || barrel.getStored(block) <= 0) return -1L;
+            ItemStack storedItem = barrel.getStoredItem(block);
+            if (storedItem == null || storedItem.getType().isAir()) return -1L;
+            return storedItem.getType().ordinal() + 1L;
+        } catch (Exception e) {
+            return -1L;
+        }
+    }
+
+    @Override
     public int getTier(@Nonnull ItemKey itemStack) {
         try {
             if (blockMenu == null || barrel == null || !isBlockValid() || barrel.getStored(block) <= 0) return -1;

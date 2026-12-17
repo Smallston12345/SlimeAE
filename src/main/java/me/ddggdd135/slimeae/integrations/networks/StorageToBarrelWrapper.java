@@ -15,7 +15,13 @@ public class StorageToBarrelWrapper extends BarrelIdentity {
     protected final IStorage storage;
 
     public StorageToBarrelWrapper(@Nonnull Location location, @Nonnull IStorage storage, @Nonnull ItemKey key) {
-        super(location, key.getItemStack(), storage.getStorageUnsafe().getOrDefault(key, 0L), BarrelType.UNKNOWN);
+        // NetworksExpansion 2.1.138 起建構子多了 limit 參數；AE 存儲視為無上限（Networks 只對特定桶類型讀取 limit）
+        super(
+                location,
+                key.getItemStack(),
+                storage.getStorageUnsafe().getOrDefault(key, 0L),
+                Long.MAX_VALUE,
+                BarrelType.UNKNOWN);
         this.storage = storage;
     }
 

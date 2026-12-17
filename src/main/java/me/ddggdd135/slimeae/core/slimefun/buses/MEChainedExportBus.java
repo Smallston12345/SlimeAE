@@ -8,10 +8,6 @@ import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun4.implementation.handlers.SimpleBlockBreakHandler;
 import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
-import java.util.ArrayList;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.annotation.OverridingMethodsMustInvokeSuper;
@@ -25,18 +21,17 @@ import me.ddggdd135.slimeae.api.interfaces.IBlockDataAdapter;
 import me.ddggdd135.slimeae.api.interfaces.ISettingSlotHolder;
 import me.ddggdd135.slimeae.api.operations.ExportOperation;
 import me.ddggdd135.slimeae.core.NetworkInfo;
+import me.ddggdd135.slimeae.tasks.ChainedBusDrainer;
 import me.ddggdd135.slimeae.core.items.MenuItems;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 
 public class MEChainedExportBus extends MEChainedBus implements ISettingSlotHolder {
-    private static final Set<Location> PENDING_SYNC_LOCATIONS = ConcurrentHashMap.newKeySet();
-    private static final AtomicBoolean DRAIN_SCHEDULED = new AtomicBoolean(false);
+    private static final ChainedBusDrainer DRAINER = new ChainedBusDrainer("MEChainedExportBus", MEChainedExportBus::processPending);
     private final MEChainedExportBusDataAdapter adapter = new MEChainedExportBusDataAdapter();
     private static final int[] SETTING_SLOTS = {3, 4, 5, 12, 13, 14, 21, 22, 23};
     private static final int[] BORDER_SLOTS = {
@@ -51,6 +46,7 @@ public class MEChainedExportBus extends MEChainedBus implements ISettingSlotHold
             public void onBlockBreak(@Nonnull Block b) {
                 cleanupCaches(b.getLocation());
                 ISettingSlotHolder.cache.remove(b.getLocation());
+                ExportOperation.forgetChainedPlan(b.getLocation());
                 BlockMenu blockMenu = StorageCacheUtils.getMenu(b.getLocation());
                 if (blockMenu == null) return;
 
@@ -80,10 +76,7 @@ public class MEChainedExportBus extends MEChainedBus implements ISettingSlotHold
             return;
         }
 
-        PENDING_SYNC_LOCATIONS.add(block.getLocation());
-        if (DRAIN_SCHEDULED.compareAndSet(false, true)) {
-            Bukkit.getScheduler().runTask(SlimeAEPlugin.getInstance(), MEChainedExportBus::drainPendingSync);
-        }
+        DRAINER.enqueue(block.getLocation(), networkInfo);
     }
 
     @Override
@@ -92,50 +85,41 @@ public class MEChainedExportBus extends MEChainedBus implements ISettingSlotHold
         ExportOperation.executeChained(context, block, this);
     }
 
-    private static void drainPendingSync() {
-        try {
-            var locations = new ArrayList<>(PENDING_SYNC_LOCATIONS);
-            PENDING_SYNC_LOCATIONS.clear();
-
-            for (Location location : locations) {
-                SlimefunBlockData data = StorageCacheUtils.getBlock(location);
-                if (data == null) {
-                    continue;
-                }
-
-                SlimefunItem item = SlimefunItem.getById(data.getSfId());
-                if (!(item instanceof MEChainedExportBus bus)) {
-                    continue;
-                }
-
-                BlockMenu blockMenu = data.getBlockMenu();
-                if (blockMenu == null) {
-                    continue;
-                }
-
-                NetworkInfo info = SlimeAEPlugin.getNetworkData().getNetworkInfo(location);
-                if (info == null) {
-                    continue;
-                }
-
-                Block block = location.getBlock();
-                int totalMultiplier = bus.computeAccelerationMultiplier(block, bus, data);
-                BusTickContext context = new BusTickContext.Builder()
-                        .block(block)
-                        .blockMenu(blockMenu)
-                        .networkInfo(info)
-                        .direction(bus.getDirection(blockMenu))
-                        .chainDistance(bus.getDistance(location))
-                        .tickMultiplier(totalMultiplier)
-                        .build();
-                bus.onMEBusTick(block, bus, data, context);
-            }
-        } finally {
-            DRAIN_SCHEDULED.set(false);
-            if (!PENDING_SYNC_LOCATIONS.isEmpty() && DRAIN_SCHEDULED.compareAndSet(false, true)) {
-                Bukkit.getScheduler().runTask(SlimeAEPlugin.getInstance(), MEChainedExportBus::drainPendingSync);
-            }
+    private static void processPending(Location location, int owedTicks) {
+        SlimefunBlockData data = StorageCacheUtils.getBlock(location);
+        if (data == null) {
+            return;
         }
+
+        SlimefunItem item = SlimefunItem.getById(data.getSfId());
+        if (!(item instanceof MEChainedExportBus bus)) {
+            return;
+        }
+
+        BlockMenu blockMenu = data.getBlockMenu();
+        if (blockMenu == null) {
+            return;
+        }
+
+        NetworkInfo info = SlimeAEPlugin.getNetworkData().getNetworkInfo(location);
+        if (info == null) {
+            return;
+        }
+
+        Block block = location.getBlock();
+        // 排隊期間累積的 tick 一併補做 (P4), 讓每分鐘搬運量不因分攤而下降
+        int accel = bus.computeAccelerationMultiplier(block, bus, data);
+        ChainedBusDrainer.noteMultiplier(accel);
+        int totalMultiplier = accel * Math.max(1, owedTicks);
+        BusTickContext context = new BusTickContext.Builder()
+                .block(block)
+                .blockMenu(blockMenu)
+                .networkInfo(info)
+                .direction(bus.getDirection(blockMenu))
+                .chainDistance(bus.getDistance(location))
+                .tickMultiplier(totalMultiplier)
+                .build();
+        bus.onMEBusTick(block, bus, data, context);
     }
 
     @Override

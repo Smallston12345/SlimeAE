@@ -10,8 +10,8 @@ import io.github.thebusybiscuit.slimefun4.core.handlers.BlockBreakHandler;
 import io.github.thebusybiscuit.slimefun4.implementation.handlers.SimpleBlockBreakHandler;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.inventory.InvUtils;
 import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.IntStream;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -30,6 +30,7 @@ import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ClickAction;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
+import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -37,6 +38,50 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 public class MECraftingTerminal extends METerminal implements IRecipeCompletableWithGuide {
+    /**
+     * 每個合成終端最近一次的匹配結果。
+     * matchRecipe 會被 tick、GUI 刷新以及每次點擊反覆調用，
+     * 合成網格沒有變化時直接復用上次結果，避免重複走配方匹配。
+     * 未匹配到配方（null）同樣會被緩存，否則放著一堆湊不出配方的材料時每 tick 都要白掃一遍。
+     */
+    private static final Map<Location, CraftMatchCache> craftMatchCacheMap = new ConcurrentHashMap<>();
+
+    /** grid 為合成網格快照，recipe 可能為 null（表示這個網格湊不出配方）。 */
+    private record CraftMatchCache(ItemStack[] grid, CraftingRecipe recipe) {
+        private boolean matches(ItemStack[] current) {
+            if (current.length != grid.length) return false;
+            for (int i = 0; i < grid.length; i++) {
+                ItemStack cached = grid[i];
+                ItemStack now = current[i];
+                boolean cachedAir = cached == null || cached.getType().isAir();
+                boolean nowAir = now == null || now.getType().isAir();
+
+                if (cachedAir || nowAir) {
+                    if (cachedAir != nowAir) return false;
+                    continue;
+                }
+                // 數量也要比對：配方匹配時 isItemSimilar 帶 checkAmount，數量變化可能改變匹配結果
+                if (cached.getAmount() != now.getAmount()) return false;
+                if (!cached.isSimilar(now)) return false;
+            }
+            return true;
+        }
+
+        private static CraftMatchCache of(ItemStack[] current, @Nullable CraftingRecipe recipe) {
+            ItemStack[] snapshot = new ItemStack[current.length];
+            for (int i = 0; i < current.length; i++) {
+                ItemStack item = current[i];
+                // 必須拷貝：getItemInSlot 返回的是庫存中的活引用，doCraft 會直接改它的數量
+                snapshot[i] = item == null ? null : item.clone();
+            }
+            return new CraftMatchCache(snapshot, recipe);
+        }
+    }
+
+    public static void clearCraftMatchCache(@Nonnull Location location) {
+        craftMatchCacheMap.remove(location);
+    }
+
     public MECraftingTerminal(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
         super(itemGroup, item, recipeType, recipe);
     }
@@ -218,18 +263,23 @@ public class MECraftingTerminal extends METerminal implements IRecipeCompletable
         return recipe.getOutput()[0].clone();
     }
 
-    public CraftingRecipe matchRecipe(@Nonnull Block block) {
-        BlockMenu inv = StorageCacheUtils.getMenu(block.getLocation());
+    @Nullable public CraftingRecipe matchRecipe(@Nonnull Block block) {
+        Location location = block.getLocation();
+        BlockMenu inv = StorageCacheUtils.getMenu(location);
         if (inv == null) return null;
 
-        ItemStack[] inputs;
-        List<ItemStack> inputList = new ArrayList<>();
-        for (int slot : getCraftSlots()) {
-            inputList.add(inv.getItemInSlot(slot));
+        int[] craftSlots = getCraftSlots();
+        ItemStack[] inputs = new ItemStack[craftSlots.length];
+        for (int i = 0; i < craftSlots.length; i++) {
+            inputs[i] = inv.getItemInSlot(craftSlots[i]);
         }
 
-        inputs = inputList.toArray(ItemStack[]::new);
-        return RecipeUtils.getRecipe(inputs, RecipeUtils.CRAFTING_TABLE_TYPES);
+        CraftMatchCache cached = craftMatchCacheMap.get(location);
+        if (cached != null && cached.matches(inputs)) return cached.recipe();
+
+        CraftingRecipe recipe = RecipeUtils.getRecipe(inputs, RecipeUtils.CRAFTING_TABLE_TYPES);
+        craftMatchCacheMap.put(location, CraftMatchCache.of(inputs, recipe));
+        return recipe;
     }
 
     @Override
@@ -238,6 +288,7 @@ public class MECraftingTerminal extends METerminal implements IRecipeCompletable
 
             @Override
             public void onBlockBreak(@Nonnull Block b) {
+                clearCraftMatchCache(b.getLocation());
                 BlockMenu blockMenu = StorageCacheUtils.getMenu(b.getLocation());
 
                 if (blockMenu != null) {

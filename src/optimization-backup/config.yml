@@ -1,0 +1,138 @@
+#自動更新
+auto-update: false
+#自動保存間隔(s)
+auto-save-period: 300
+
+#調試模式
+debug: false
+
+#接入蓬鬆科技
+support-fluffy-machines: true
+
+# 自動合成相關設置
+auto-crafting:
+  # 每個網絡最大同時進行的自動合成任務數
+  max-tasks: 32
+  # 每個自動合成任務最大物品數量
+  max-amount: 100000
+  # 每個自動合成任務每tick最大設備處理數
+  max-devices-per-tick: 16384
+  # 合成卡冷卻時間(tick)
+  crafting-card-cooldown: 200
+  # 並行合成設置
+  parallel:
+    enabled: true
+    max-parallelism: 16
+  # 持久化設置
+  persistence:
+    enabled: true
+    # 定期備份間隔(秒), 0=不定期備份
+    backup-interval-seconds: 60
+
+# 鏈式總線相關設置
+chained-bus:
+  async: true
+
+# 網絡交換機設置
+networks-expansion-switch:
+  allow-networks-to-ae: true
+  allow-ae-to-networks: false
+
+# ME清除器設置
+me-cleaner:
+  default: 131072
+
+# ME合成觸發器設置
+me-crafting-trigger:
+  default: 64
+
+# ME標準發信器
+level-emitter:
+  default: 64
+
+# ME材質轉換機設置
+reskin-machine:
+  # 是否啓用材質轉換功能
+  enable: true
+  # 是否允許使用玩家頭顱紋理
+  allow-skull-textures: true
+  # 額外禁用的材質列表(除內置黑名單外)
+  material-blacklist: []
+  # 允許被轉換的SlimeAE物品ID列表(留空則允許所有IMEObject物品)
+  allowed-targets: []
+
+# 存儲元件Lore前綴
+# 支持&顏色代碼和&#RRGGBB十六進制顏色, 例如: &b, &e, &#EEDC82
+storage-cell-lore-prefix: "&#EEDC82"
+
+# 創造存儲元件
+enable_creative_cell: true
+
+#自動合成-addon
+#無盡
+enable_InfinityExpansion: true
+#星系
+enable_Galactifun: true
+#黑曜石科技
+enable_ObsidianExpansion: true
+#抑鬱花園
+enable_ExoticGarden: true
+#網絡拓展
+enable_NetworksExpansion: true
+#網絡量子工作台
+enable_NTW_QUANTUM_WORKBENCH: true
+#終界科技
+enable_TranscEndence: true
+#邏輯
+enable_LogiTech: true
+#亂序矩陣合成台
+enable_FinalTECH: true
+#亂序不合理合成台
+enable_FinalTECH_BedrockCraftTable: true
+
+# 世界生成設置
+world-gen:
+  # 是否啓用礦石生成
+  enable-ore-gen: true 
+
+storage:
+  # 數據庫類型: sqlite / mysql
+  backend: sqlite
+  # 是否使用獨立數據庫連接池（推薦開啓）
+  # 設為 false 則回退到共享 Slimefun 連接池
+  independent-pool: false
+
+  sqlite:
+    file: "plugins/SlimeAEPlugin/data/ae_storage.db"
+    wal-mode: true
+    busy-timeout: 5000
+    read-pool-size: 3
+    strict-journal-ordering: false
+
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "slimeae"
+    username: "root"
+    password: ""
+    pool-size: 5
+
+  journal-retention-minutes: 30
+  archive:
+    enabled: true
+    retention-days: 7
+    max-rows: 2000000
+
+  journal-flush-batch-size: 2000
+  checkpoint-interval: 60
+  checkpoint-threshold: 5000
+  auto-save-period: 10
+  flush-on-cell-unload: false
+  startup-verify-level: 1
+  # 備份
+  backup:
+    enabled: true
+    interval-hours: 24
+    max-backups: 7
+
+  migration-mode: auto

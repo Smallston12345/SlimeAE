@@ -63,6 +63,9 @@ public class SlimeAEItems {
             "ME_UNIT",
             new AdvancedCustomItemStack(
                     Material.BLACK_STAINED_GLASS, "{#Starship}ME單元", "", "{#Bright_Red}此物品性能極差 僅供測試使用"));
+    public static final SlimefunItemStack BENCH_BUFFER = new SlimefunItemStack(
+            "SLIMEAE_BENCH_BUFFER",
+            new AdvancedCustomItemStack(Material.BARREL, "{#Bright_Red}SlimeAE 壓測緩衝箱", "", "&7僅由 /ae bench 放置, 用於效能壓測"));
     public static final SlimefunItemStack ME_INTERFACE = new SlimefunItemStack(
             "ME_INTERFACE",
             new AdvancedCustomItemStack(
@@ -424,7 +427,7 @@ public class SlimeAEItems {
     public static final SlimefunItemStack FLUIX_DUST = new SlimefunItemStack(
             "FLUIX_DUST", new AdvancedCustomItemStack(Material.BLAZE_POWDER, "{#Fuchsia_Pink}福魯伊克斯粉"));
     public static final SlimefunItemStack QUARTZ_DUST =
-            new SlimefunItemStack("QUARTZ_DUST", new AdvancedCustomItemStack(Material.SUGAR, "{#ffffff}下界石英粉"));
+            new SlimefunItemStack("QUARTZ_DUST", new AdvancedCustomItemStack(Material.SUGAR, "{#ffffff}地獄石英粉"));
     public static final SlimefunItemStack SKY_STONE_DUST = new SlimefunItemStack(
             "SKY_STONE_DUST", new AdvancedCustomItemStack(Material.GUNPOWDER, "{#Bright_Gray}隕石粉"));
     public static final SlimefunItemStack FLUIX_PEARL =
@@ -681,7 +684,7 @@ public class SlimeAEItems {
             new AdvancedCustomItemStack(Material.DIAMOND_HOE, "{#Zumthor}賽特斯石英扳手", "", "&e右鍵可將大部分AE設備拆卸為掉落物形式"));
     public static final SlimefunItemStack QUARTZ_WRENCH = new SlimefunItemStack(
             "QUARTZ_WRENCH",
-            new AdvancedCustomItemStack(Material.IRON_HOE, "&f下界石英扳手", "", "&e手持扳手右鍵可將大部分AE設備拆卸為掉落物形式"));
+            new AdvancedCustomItemStack(Material.IRON_HOE, "&f地獄石英扳手", "", "&e手持扳手右鍵可將大部分AE設備拆卸為掉落物形式"));
     public static final SlimefunItemStack NETWORK_TOOL = new SlimefunItemStack(
             "NETWORK_TOOL",
             new AdvancedCustomItemStack(
@@ -763,6 +766,10 @@ public class SlimeAEItems {
                 .register(plugin);
         new MEUnit(SlimeAEItemGroups.MACHINE, ME_UNIT, RecipeType.NULL, new ItemStack[] {
                     null, null, null, new AdvancedCustomItemStack(Material.BARRIER, "&c&l調試物品")
+                })
+                .register(plugin);
+        new me.ddggdd135.slimeae.core.slimefun.BenchBuffer(SlimeAEItemGroups.MACHINE, BENCH_BUFFER, RecipeType.NULL, new ItemStack[] {
+                    null, null, null, new AdvancedCustomItemStack(Material.BARRIER, "&c&l壓測用物品")
                 })
                 .register(plugin);
         new MEInterface(SlimeAEItemGroups.MACHINE, ME_INTERFACE, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[] {

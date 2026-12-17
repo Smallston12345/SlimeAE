@@ -17,12 +17,23 @@ public class NetworksStorage extends StorageCollection {
         this.networkRoot = networkRoot;
 
         Set<Location> barrels = new HashSet<>();
-        for (BarrelIdentity barrelIdentity : networkRoot.getInputAbleBarrels()) {
-            barrels.add(barrelIdentity.getLocation());
+        // Networks 在網路尚未掃描完成或正在刷新時，這些 getter 可能回傳 null，必須容錯
+        Set<BarrelIdentity> inputBarrels = networkRoot.getInputAbleBarrels();
+        if (inputBarrels != null) {
+            for (BarrelIdentity barrelIdentity : inputBarrels) {
+                if (barrelIdentity != null && barrelIdentity.getLocation() != null) {
+                    barrels.add(barrelIdentity.getLocation());
+                }
+            }
         }
 
-        for (BarrelIdentity barrelIdentity : networkRoot.getOutputAbleBarrels()) {
-            barrels.add(barrelIdentity.getLocation());
+        Set<BarrelIdentity> outputBarrels = networkRoot.getOutputAbleBarrels();
+        if (outputBarrels != null) {
+            for (BarrelIdentity barrelIdentity : outputBarrels) {
+                if (barrelIdentity != null && barrelIdentity.getLocation() != null) {
+                    barrels.add(barrelIdentity.getLocation());
+                }
+            }
         }
 
         for (Location location : barrels) {
@@ -31,8 +42,10 @@ public class NetworksStorage extends StorageCollection {
 
         Set<Location> drawers = new HashSet<>();
 
-        drawers.addAll(networkRoot.getInputAbleCargoStorageUnitDatas().values());
-        drawers.addAll(networkRoot.getOutputAbleCargoStorageUnitDatas().values());
+        var inputDrawers = networkRoot.getInputAbleCargoStorageUnitDatas();
+        if (inputDrawers != null) drawers.addAll(inputDrawers.values());
+        var outputDrawers = networkRoot.getOutputAbleCargoStorageUnitDatas();
+        if (outputDrawers != null) drawers.addAll(outputDrawers.values());
 
         for (Location location : drawers) {
             if (NetworksDrawer.getStorageData(location) == null) continue;

@@ -105,6 +105,7 @@ public class MEStorageCellCache implements IStorage {
 
         if (storages.containsKey(key) && storages.getKey(key) == 0) {
             storages.removeKey(key);
+            CellKeyEpochs.bump(key);
         }
     }
 
@@ -136,6 +137,7 @@ public class MEStorageCellCache implements IStorage {
             stored += toAdd;
             storageData.setStored(stored);
             storages.putKey(key, amount + toAdd);
+            if (amount == 0) CellKeyEpochs.bump(key); // 此元件新增了一種物品 -> getTier 改變
             itemStack.setAmount((int) (itemStack.getAmount() - toAdd));
             trim(key);
             SlimeAEPlugin.getStorageCellStorageDataController()
@@ -174,6 +176,7 @@ public class MEStorageCellCache implements IStorage {
             stored += toAdd;
             storageData.setStored(stored);
             storages.putKey(key, amount + toAdd);
+            if (amount == 0) CellKeyEpochs.bump(key); // 此元件新增了一種物品 -> getTier 改變
             itemInfo.setAmount(itemInfo.getAmount() - toAdd);
             trim(key);
             SlimeAEPlugin.getStorageCellStorageDataController()
@@ -248,6 +251,7 @@ public class MEStorageCellCache implements IStorage {
                         itemStacks.addItem(request.getKey(), amount);
                         stored -= amount;
                         storages.removeKey(request.getKey());
+                        CellKeyEpochs.bump(request.getKey());
                     }
 
                     long remaining = storages.getOrDefault(request.getKey(), 0L);

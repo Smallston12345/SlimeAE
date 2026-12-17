@@ -1,7 +1,7 @@
 package me.ddggdd135.slimeae.integrations;
 
 import com.balugaq.netex.api.data.SuperRecipe;
-import com.ytdd9527.networksexpansion.core.items.machines.AbstractManualCrafter;
+import com.ytdd9527.networksexpansion.core.machines.AbstractManualCrafter;
 import com.ytdd9527.networksexpansion.implementation.ExpansionItemStacks;
 import com.ytdd9527.networksexpansion.implementation.machines.manual.ExpansionWorkbench;
 import io.github.sefiraat.networks.slimefun.NetworksSlimefunItemStacks;
@@ -28,8 +28,37 @@ public final class NetworksExpansionRecipeRegistration {
                 SlimefunItem.getByItem(NetworksSlimefunItemStacks.NETWORK_QUANTUM_WORKBENCH));
     }
 
+    private static volatile Boolean abstractManualCrafterAvailable;
+
+    /**
+     * NetworksExpansion 2.1.138 起 AbstractManualCrafter 位於 core.machines（舊版在 core.items.machines）；若已安裝的版本不同仍可能找不到（版本不符時會丟 NoClassDefFoundError），
+     * 所以先檢查類別是否存在並快取結果，不存在就視為「不是」，讓配方查詢走原本的其他分支。
+     */
+    private static boolean isAbstractManualCrafterAvailable() {
+        Boolean available = abstractManualCrafterAvailable;
+        if (available == null) {
+            try {
+                Class.forName(
+                        "com.ytdd9527.networksexpansion.core.machines.AbstractManualCrafter",
+                        false,
+                        NetworksExpansionRecipeRegistration.class.getClassLoader());
+                available = true;
+            } catch (ClassNotFoundException | LinkageError e) {
+                available = false;
+            }
+            abstractManualCrafterAvailable = available;
+        }
+        return available;
+    }
+
     public static boolean isAbstractManualCrafter(SlimefunItem slimefunItem) {
-        return slimefunItem instanceof AbstractManualCrafter;
+        if (!isAbstractManualCrafterAvailable()) return false;
+        try {
+            return slimefunItem instanceof AbstractManualCrafter;
+        } catch (LinkageError e) {
+            abstractManualCrafterAvailable = false;
+            return false;
+        }
     }
 
     public static List<ItemStack[]> getInputs(SlimefunItem slimefunItem) {
